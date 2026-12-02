@@ -694,40 +694,48 @@ html.dark .choice-btn.picked{ background:#33301c; }
 
 <!-- ================= الرقمنة ================= -->
 <section id="section-digitization" class="tab-section hidden-i">
-  <h1 class="text-xl font-extrabold mb-1">رقمنة النقاط والمسح الذكي</h1>
-  <p class="muted text-sm mb-4">ثلاث خطوات: الاستيراد، التحقق والتحرير، ثم التصدير. المعدل = المتوسط الحسابي البسيط لعلامات المواد (كما هو معتمد في المنصة).</p>
+  <h1 class="text-xl font-extrabold mb-1">رقمنة النقاط وحجزها في الوثيقة الرسمية</h1>
+  <p class="muted text-sm mb-3">استورد وثيقة حجز النقاط الرسمية كما هي، رحّل النقاط من الكشف الورقي بصورة أو ملف PDF، ثم صدّر نفس الوثيقة بعد ملء خلايا العلامات والتقديرات فقط — جاهزة للحجز على الأرضية الرقمية لوزارة التربية.</p>
+  <div class="card mb-4" style="border-color:var(--c-ok);">
+    <div class="font-extrabold mb-1">🔒 الخصوصية بالتصميم — الملف لا يُحفظ ولا يُغيَّر</div>
+    <p class="text-sm">يُقرأ الملف المستورَد في ذاكرة الصفحة فقط: لا يُحفظ في تخزين المنصة، ولا يُرسل إلى أي جهة، ولا تُمسّ بنيته ولا صفوفه المخفية ولا رموزه الآلية ولا حمايته. عند التصدير تُكتب خلايا العلامات والتقديرات فقط داخل بايتات نفس الملف وبنفس اسمه، مع تحقق داخلي يثبت أن لا خلية أخرى تغيّرت. العلامات تعيش في جدول الرقمنة وحده، وبيانات التجربة في المنصة وهمية موسومة «(مثال)».</p>
+  </div>
   <div class="grid md:grid-cols-3 gap-3 mb-4">
     <div class="card">
-      <div class="font-extrabold mb-2">١ — استيراد إكسيل الرقمنة</div>
-      <button class="btn btn-brand w-full" id="dig-import-btn">اختيار ملف إكسيل</button>
+      <div class="font-extrabold mb-2">١ — استيراد الوثيقة الرسمية (إكسيل)</div>
+      <button class="btn btn-brand w-full" id="dig-import-btn">اختيار ملف إكسيل رسمي</button>
       <input type="file" id="dig-import" class="hidden-i" accept=".xlsx,.xls,.csv">
-      <button class="btn btn-ghost w-full mt-2" id="dig-template-btn">تنزيل قالب إكسيل</button>
-      <p class="muted mt-2" style="font-size:.78rem;" id="dig-file-info">لا يوجد ملف مستورد بعد — تُعرض بيانات وهمية موسومة «(مثال)» للتجربة.</p>
+      <button class="btn btn-ghost w-full mt-2" id="dig-discard-btn">إفراغ ذاكرة الجلسة</button>
+      <p class="muted mt-2" style="font-size:.78rem;" id="dig-file-info">لا توجد وثيقة في ذاكرة الجلسة — تُعرض بيانات وهمية موسومة «(مثال)» للتجربة.</p>
     </div>
     <div class="card">
-      <div class="font-extrabold mb-2">٢ — قراءة صورة بالذكاء الاصطناعي</div>
-      <button class="btn btn-brand w-full" id="dig-scan-btn">اختيار صورة كشف نقاط</button>
-      <input type="file" id="dig-scan" class="hidden-i" accept="image/*">
-      <p class="muted mt-2" style="font-size:.78rem;">قراءة بالذكاء الاصطناعي (تحتاج إنترنت ومفتاحاً) — لا يُرحَّل أي سطر قبل تحققك البشري سطراً بسطر.</p>
+      <div class="font-extrabold mb-2">٢ — ترحيل النقاط من كشف ورقي</div>
+      <button class="btn btn-brand w-full" id="dig-scan-btn">اختيار صورة أو ملف PDF</button>
+      <input type="file" id="dig-scan" class="hidden-i" accept="image/*,application/pdf,.pdf">
+      <p class="muted mt-2" style="font-size:.78rem;">قراءة بالذكاء الاصطناعي (Gemini Vision بمفتاحك المحفوظ على جهازك) — جدول تحقق بشري إلزامي قبل أي ترحيل: مطابقة باللقب والاسم والرقم، وتطبيع الأرقام المشرقية، والتحقق أن كل علامة بين 0 و10، والصفوف غير المطابقة تُعلَّم ولا تُسقط بصمت.</p>
     </div>
     <div class="card">
-      <div class="font-extrabold mb-2">٣ — التصدير</div>
-      <button class="btn btn-brand w-full" id="dig-export-btn">تصدير إكسيل الرقمنة</button>
-      <button class="btn btn-ghost w-full mt-2" id="dig-add-row">+ إضافة تلميذ يدوياً</button>
-      <p class="muted mt-2" style="font-size:.78rem;">يُصدَّر الملف بنفس البنية المستوردة مع العلامات والمعدلات والتقديرات المحدّثة.</p>
+      <div class="font-extrabold mb-2">٣ — التصدير الجراحي دون تغيير الملف</div>
+      <button class="btn btn-brand w-full" id="dig-export-btn">تصدير الوثيقة الرسمية (نفس الملف والاسم)</button>
+      <button class="btn btn-ghost w-full mt-2" id="dig-appr-btn">إدراج التقديرات والملاحظات آلياً</button>
+      <button class="btn btn-ghost w-full mt-2" id="dig-export-new-btn">تصدير الجدول كملف جديد</button>
+      <p class="muted mt-2" style="font-size:.78rem;">التصدير الجراحي يكتب العلامات والمعدلات والتقديرات في خلاياها فقط ويحافظ على كل الأوراق والخلايا المدمجة والصفوف المخفية والرموز الآلية والحماية والتنسيقات. «ملف جديد» يبني إكسيلاً منفصلاً للاطلاع فقط — ليس الوثيقة الرسمية.</p>
     </div>
   </div>
   <div class="card">
     <div class="flex items-center gap-2 flex-wrap mb-3">
-      <div class="font-extrabold">جدول النقاط</div>
-      <input class="inp" id="dig-search" placeholder="بحث بالاسم أو رقم التعريف…" style="max-width:280px;">
+      <div class="font-extrabold">جدول الرقمنة</div>
+      <input class="inp" id="dig-search" placeholder="بحث بالاسم أو الرقم…" style="max-width:280px;">
       <span class="chip" id="dig-count"></span>
-      <button class="btn btn-danger mr-auto hidden-i" id="dig-clear" style="min-height:44px;">تفريغ الجدول</button>
+      <button class="btn btn-ghost mr-auto" id="dig-map-btn" style="min-height:44px;">ربط الأعمدة (مادة + سنة)</button>
+      <button class="btn btn-ghost" id="dig-add-row" style="min-height:44px;">+ إضافة تلميذ يدوياً</button>
+      <button class="btn btn-danger hidden-i" id="dig-clear" style="min-height:44px;">تفريغ الجدول</button>
     </div>
+    <div id="dig-doc-meta" class="flex gap-2 flex-wrap mb-3"></div>
     <div style="overflow-x:auto;">
       <table class="data" id="dig-table"></table>
     </div>
-    <p class="muted text-sm mt-2">تُقبل الأرقام العربية والمشرقية (مثال: ٨٫٥). التقدير يُقترح آلياً من ملف المادة ويمكن تعديله.</p>
+    <p class="muted text-sm mt-2">تُقبل الأرقام العربية والمشرقية (مثال: ٨٫٥). معدل التقويم المستمر = متوسط مكوّنات التقويم، ومعدل المادة = (معدل التقويم المستمر + الاختبار) ÷ 2 عند وجود اختبار. التقدير يُدرج آلياً من ملفات التقديرات الستة حسب مجال معدل المادة، ويمكن تعديله يدوياً قبل التصدير فيُثبَّت كما كتبته.</p>
   </div>
 </section>
 
@@ -1295,16 +1303,23 @@ function defaultAppreciations(){
 }
 function sampleStudents(){
   const subs = defaultSubjects();
-  const mk = (name, base) => { const m={}; subs.forEach((s,i)=>{ m[s] = Math.max(1, Math.min(10, +(base + ((i*7)%3) - 1).toFixed(2))); }); return m; };
+  const clamp = v => Math.max(1, Math.min(10, +v.toFixed(2)));
+  const mk = (base) => { const m={}; subs.forEach((s,i)=>{ m[s] = clamp(base + ((i*7)%3) - 1); }); return m; };
+  const row = (id, num, name, birth, base) => {
+    const comp = { oral: clamp(base + 0.5), reading: clamp(base), writing: clamp(base - 0.5), exam: clamp(base + 0.25) };
+    const marks = mk(base);
+    marks['اللغة العربية'] = +(((comp.oral + comp.reading + comp.writing) / 3 + comp.exam) / 2).toFixed(2);
+    return { id, num, name, birth, marks, comp: { 'اللغة العربية': comp }, appr: {}, apprLock: {} };
+  };
   return [
-    {id:'EX-001', name:'تلميذ أول (مثال)', birth:'2015-03-14', marks:mk('x',8.4)},
-    {id:'EX-002', name:'تلميذة ثانية (مثال)', birth:'2015-07-02', marks:mk('x',9.1)},
-    {id:'EX-003', name:'تلميذ ثالث (مثال)', birth:'2014-11-25', marks:mk('x',6.3)},
-    {id:'EX-004', name:'تلميذة رابعة (مثال)', birth:'2015-01-19', marks:mk('x',7.2)},
-    {id:'EX-005', name:'تلميذ خامس (مثال)', birth:'2015-09-08', marks:mk('x',5.1)},
-    {id:'EX-006', name:'تلميذة سادسة (مثال)', birth:'2014-12-30', marks:mk('x',9.6)},
-    {id:'EX-007', name:'تلميذ سابع (مثال)', birth:'2015-05-21', marks:mk('x',4.2)},
-    {id:'EX-008', name:'تلميذة ثامنة (مثال)', birth:'2015-04-11', marks:mk('x',7.8)}
+    row('EX-001', 1, 'تلميذ أول (مثال)', '2015-03-14', 8.4),
+    row('EX-002', 2, 'تلميذة ثانية (مثال)', '2015-07-02', 9.1),
+    row('EX-003', 3, 'تلميذ ثالث (مثال)', '2014-11-25', 6.3),
+    row('EX-004', 4, 'تلميذة رابعة (مثال)', '2015-01-19', 7.2),
+    row('EX-005', 5, 'تلميذ خامس (مثال)', '2015-09-08', 5.1),
+    row('EX-006', 6, 'تلميذة سادسة (مثال)', '2014-12-30', 9.6),
+    row('EX-007', 7, 'تلميذ سابع (مثال)', '2015-05-21', 4.2),
+    row('EX-008', 8, 'تلميذة ثامنة (مثال)', '2015-04-11', 7.8)
   ];
 }
 function defaultSubjects(){
@@ -1323,7 +1338,8 @@ function defaultState(){
     org: { directorate: 'مديرية التربية لولاية خنشلة', school: 'مدرسة 08 ماي 45 أولاد رشاش', whatsapp: '' },
     teachers: [ {name:'أستاذ (مثال)', sections:['5أ1 (مثال)']}, {name:'أستاذة (مثال)', sections:['4أ2 (مثال)']} ],
     appreciations: defaultAppreciations(),
-    dig: { fileName:'', subjects: defaultSubjects(), rows: sampleStudents() },
+    dig: { fileName:'', subjects: defaultSubjects(), rows: sampleStudents(), doc: defaultDigDoc() },
+    digMaps: {},
     exam: null,
     bank: [],
     contests: [],
@@ -2802,39 +2818,174 @@ function renderAppreciations(){
   });
 }
 
-/* ================= الرقمنة ================= */
+/* ================= الرقمنة والحجز في الوثيقة الرسمية ================= */
+/* جلسة الملف الرسمي تعيش في ذاكرة الصفحة فقط (digSession): بايتات الملف لا تُحفظ
+   في أي تخزين ولا تُرسل لأي جهة، وتُنسى نهائياً عند تحديث الصفحة أو إفراغ الجلسة. */
+let digSession = null;
+
+const DIG_SUBJECTS = ['اللغة العربية','الرياضيات','اللغة الفرنسية','اللغة الإنجليزية','التربية الإسلامية','التربية العلمية والتكنولوجية','التربية المدنية','التاريخ والجغرافيا','التربية التشكيلية','التربية الموسيقية','التربية البدنية والصحية'];
+/* خانات الأعمدة القابلة للربط — الترتيب مهم عند التداخل (المعدلات قبل العلامة العامة) */
+const DIG_SLOT_DEFS = [
+  { key:'contAvg', label:'معدل التقويم المستمر', computed:true, match:['تقويم مستمر','معدل التقويم'] },
+  { key:'subjAvg', label:'معدل المادة', computed:true, match:['معدل المادة','معدل الماده'] },
+  { key:'exam', label:'الاختبار', match:['اختبار','امتحان'] },
+  { key:'oral', label:'التعبير والتواصل الشفهي', match:['تعبير','تواصل','شفهي','شفوي'] },
+  { key:'reading', label:'القراءة والمحفوظات', match:['قراءة','محفوظات'] },
+  { key:'writing', label:'الإنتاج الكتابي', match:['انتاج','كتابي'] },
+  { key:'numbers', label:'الأعداد والحساب', match:['اعداد','حساب'] },
+  { key:'measure', label:'المقادير والقياس', match:['مقادير','قياس'] },
+  { key:'data', label:'تنظيم المعطيات', match:['معطيات'] },
+  { key:'geometry', label:'الفضاء والهندسة', match:['فضاء','هندسة'] },
+  { key:'appr', label:'التقدير / الملاحظة', match:['تقدير','ملاحظة','ملاحظات'] },
+  { key:'mark', label:'العلامة', match:['علامة','نقطة'] }
+];
+function digSlotDef(key){ return DIG_SLOT_DEFS.find(d=> d.key===key) || null; }
+function digNormLabel(s){
+  return String(s||'')
+    .replace(/[\u064B-\u065F\u0670]/g,'')
+    .replace(/\u0640/g,'')
+    .replace(/[إأآ]/g,'ا')
+    .replace(/ى/g,'ي')
+    .replace(/\s*\/\s*10\s*$/,'')
+    .replace(/\s*\(\s*10\s*\)\s*$/,'')
+    .replace(/[:：]\s*$/,'')
+    .replace(/\s+/g,' ')
+    .trim();
+}
+function digCellText(v){
+  if(v===null||v===undefined) return '';
+  if(v instanceof Date) return isNaN(v) ? '' : v.toISOString().slice(0,10);
+  return String(v).trim();
+}
+function defaultDigDoc(){
+  return { subject:'اللغة العربية', level:'السنة الخامسة', term:'الفصل الأول', schoolYear:'2025 - 2026', group:'فوج 1 (مثال)',
+    comps:[ {key:'oral',label:'التعبير والتواصل الشفهي'}, {key:'reading',label:'القراءة والمحفوظات'}, {key:'writing',label:'الإنتاج الكتابي'}, {key:'exam',label:'الاختبار'} ] };
+}
+function digDoc(){ if(!state.dig.doc) state.dig.doc = defaultDigDoc(); return state.dig.doc; }
+function digMapKey(subject, level){ return String(subject||'') + '|' + String(level||''); }
+function digDefaultCompKeys(subject){
+  const s = String(subject||'');
+  if(s.includes('عربي')) return ['oral','reading','writing','exam'];
+  if(s.includes('رياضي')) return ['numbers','measure','data','geometry','exam'];
+  return ['mark'];
+}
+function digCompOf(row, subj){ if(!row.comp) row.comp = {}; if(!row.comp[subj]) row.comp[subj] = {}; return row.comp[subj]; }
+function digContAvg(row, subj){
+  const doc = digDoc();
+  const comp = (row.comp||{})[subj] || {};
+  const keys = doc.comps.filter(c=> c.key!=='exam').map(c=> c.key);
+  const vals = keys.map(k=> parseMark(comp[k])).filter(v=> v!==null);
+  if(!vals.length) return null;
+  return vals.reduce((a,b)=>a+b,0)/vals.length;
+}
+function digSubjAvg(row, subj){
+  const comp = (row.comp||{})[subj] || {};
+  const ca = digContAvg(row, subj);
+  const ex = parseMark(comp.exam);
+  if(ca===null && ex===null) return null;
+  if(ca===null) return ex;
+  if(ex===null) return ca;
+  return (ca + ex)/2;
+}
+function digApprOf(row, subj){
+  const stored = (row.appr||{})[subj];
+  if(stored) return stored;
+  return suggestAppreciation(subj, digSubjAvg(row, subj), row.id + row.name) || '';
+}
+function digSyncRow(row, subj){
+  const avg = digSubjAvg(row, subj);
+  if(avg===null) delete row.marks[subj]; else row.marks[subj] = +avg.toFixed(2);
+  if(!(row.apprLock||{})[subj]){
+    if(!row.appr) row.appr = {};
+    const sug = suggestAppreciation(subj, avg, row.id + row.name);
+    if(sug) row.appr[subj] = sug; else delete row.appr[subj];
+  }
+}
+function digAutoAppreciations(){
+  const subj = digDoc().subject;
+  let n = 0;
+  state.dig.rows.forEach(row=>{
+    if((row.apprLock||{})[subj]) return;
+    const sug = suggestAppreciation(subj, digSubjAvg(row, subj), row.id + row.name);
+    if(!row.appr) row.appr = {};
+    if(sug){ row.appr[subj] = sug; n++; } else delete row.appr[subj];
+  });
+  markDirty(); renderDigTable();
+  toast('أُدرجت التقديرات آلياً لـ ' + n + ' تلميذاً من ملف تقديرات «' + (state.appreciations[subjectProfileKey(subj)]||{}).label + '» — التقديرات المثبّتة يدوياً لم تُمسّ.');
+}
+
+/* ---------- عرض الجدول والجلسة ---------- */
+function renderDigSession(){
+  const info = $('#dig-file-info');
+  if(info){
+    info.textContent = digSession
+      ? ('الوثيقة في ذاكرة الجلسة فقط: ' + digSession.fileName + ' — الورقة «' + digSession.sheetName + '»، صف الترويسة ' + digSession.headerRow + '. لن تُحفظ ولن تُغيَّر؛ عند التصدير تُكتب خلايا العلامات والتقديرات فقط.')
+      : 'لا توجد وثيقة في ذاكرة الجلسة — تُعرض بيانات وهمية موسومة «(مثال)» للتجربة.';
+  }
+  const meta = $('#dig-doc-meta');
+  if(meta){
+    const doc = digDoc();
+    meta.innerHTML =
+      '<span class="chip">المادة: ' + escapeHtml(doc.subject||'—') + '</span>' +
+      '<span class="chip">المستوى: ' + escapeHtml(doc.level||'—') + '</span>' +
+      '<span class="chip">' + escapeHtml(doc.term||'—') + '</span>' +
+      '<span class="chip">السنة الدراسية: ' + escapeHtml(doc.schoolYear||'—') + '</span>' +
+      '<span class="chip">الفوج التربوي: ' + escapeHtml(doc.group||'—') + '</span>' +
+      (digSession ? '<span class="chip">جلسة ملف رسمي نشطة — التصدير الجراحي متاح</span>' : '<span class="chip">وضع يدوي / مثال — استورد الوثيقة الرسمية للتصدير الجراحي</span>');
+  }
+}
 function renderDigTable(){
+  renderDigSession();
   const table = $('#dig-table');
-  const subjects = state.dig.subjects;
+  const doc = digDoc();
+  const subj = doc.subject;
+  const comps = doc.comps || [];
+  const hasExam = comps.some(c=> c.key==='exam');
   const q = normalizeDigits($('#dig-search').value||'').toLowerCase();
-  const rows = state.dig.rows.filter(r=> !q || r.name.toLowerCase().includes(q) || String(r.id).toLowerCase().includes(q));
+  const rows = state.dig.rows.filter(r=> !q || r.name.toLowerCase().includes(q) || String(r.id).toLowerCase().includes(q) || String(r.num||'').includes(q));
   $('#dig-count').textContent = rows.length + ' تلميذاً';
-  let html = '<thead><tr><th>رقم التعريف</th><th>الاسم واللقب</th><th>تاريخ الميلاد</th>' +
-    subjects.map(s=>'<th>' + escapeHtml(s) + '</th>').join('') +
-    '<th>المعدل</th><th>التقدير</th><th></th></tr></thead><tbody>';
+  let html = '<thead><tr><th>الرقم</th><th>اللقب والاسم</th><th>تاريخ الميلاد</th>' +
+    comps.map(c=>'<th>' + escapeHtml(c.label) + ' /10</th>').join('') +
+    (hasExam ? '<th>معدل التقويم المستمر</th>' : '') +
+    '<th>معدل المادة</th><th>التقدير والملاحظة</th><th></th></tr></thead><tbody>';
   rows.forEach(r=>{
-    const avg = computeStudentAvg(r);
-    html += '<tr><td>' + escapeHtml(r.id) + '</td>' +
-      '<td><input class="inp" data-row="' + r.id + '" data-f="name" value="' + escapeHtml(r.name) + '"></td>' +
-      '<td><input class="inp" type="date" data-row="' + r.id + '" data-f="birth" value="' + escapeHtml(r.birth||'') + '"></td>' +
-      subjects.map(s=>'<td><input class="inp" inputmode="decimal" style="min-width:74px;" data-row="' + r.id + '" data-sub="' + escapeHtml(s) + '" value="' + (r.marks[s] ?? '') + '"></td>').join('') +
-      '<td><b>' + (avg===null?'—':fmt(avg)) + '</b></td>' +
-      '<td>' + escapeHtml(suggestAppreciation(subjects[0], avg, r.id + r.name)) + '</td>' +
+    const comp = (r.comp||{})[subj] || {};
+    const ca = digContAvg(r, subj);
+    const avg = digSubjAvg(r, subj);
+    const birthVal = /^\d{4}-\d{2}-\d{2}$/.test(r.birth||'') ? r.birth : '';
+    html += '<tr><td>' + escapeHtml(r.num!==undefined && r.num!=='' ? r.num : r.id) + '</td>' +
+      '<td><input class="inp" data-row="' + escapeHtml(r.id) + '" data-f="name" value="' + escapeHtml(r.name) + '"></td>' +
+      '<td><input class="inp" type="date" data-row="' + escapeHtml(r.id) + '" data-f="birth" value="' + birthVal + '"></td>' +
+      comps.map(c=>'<td><input class="inp" inputmode="decimal" style="min-width:74px;" data-row="' + escapeHtml(r.id) + '" data-comp="' + escapeHtml(c.key) + '" value="' + (comp[c.key] ?? '') + '"></td>').join('') +
+      (hasExam ? '<td data-ca><b>' + (ca===null?'—':fmt(ca)) + '</b></td>' : '') +
+      '<td data-avg><b>' + (avg===null?'—':fmt(avg)) + '</b></td>' +
+      '<td><input class="inp" style="min-width:170px;" data-row="' + escapeHtml(r.id) + '" data-f="appr" value="' + escapeHtml(digApprOf(r, subj)) + '" title="يُدرج آلياً من ملفات التقديرات — تعديلك هنا يثبّته"></td>' +
       '<td><button class="icon-btn" data-del-row="' + escapeHtml(r.id) + '" title="حذف التلميذ" aria-label="حذف التلميذ">✕</button></td></tr>';
   });
   html += '</tbody>';
-  table.innerHTML = html || '<tbody><tr><td>لا توجد بيانات — استورد ملف إكسيل أو أضف تلميذاً يدوياً.</td></tr></tbody>';
+  table.innerHTML = rows.length ? html : '<tbody><tr><td>لا توجد بيانات — استورد الوثيقة الرسمية أو أضف تلميذاً يدوياً.</td></tr></tbody>';
   $$('#dig-table input').forEach(inp=>{
     inp.onchange = ()=>{
       const row = state.dig.rows.find(r=> String(r.id) === inp.dataset.row); if(!row) return;
-      if(inp.dataset.sub){ const v = parseMark(inp.value); if(v===null) delete row.marks[inp.dataset.sub]; else row.marks[inp.dataset.sub] = v; }
+      if(inp.dataset.comp){
+        const comp = digCompOf(row, subj);
+        const v = parseMark(inp.value);
+        if(v===null) delete comp[inp.dataset.comp]; else comp[inp.dataset.comp] = v;
+        digSyncRow(row, subj);
+      }
       else if(inp.dataset.f === 'name') row.name = inp.value.trim();
       else if(inp.dataset.f === 'birth') row.birth = inp.value;
+      else if(inp.dataset.f === 'appr'){
+        if(!row.appr) row.appr = {};
+        if(!row.apprLock) row.apprLock = {};
+        row.appr[subj] = inp.value.trim();
+        row.apprLock[subj] = true;
+      }
       markDirty();
-      const tr = inp.closest('tr');
-      const avg = computeStudentAvg(row);
-      tr.children[3 + subjects.length].innerHTML = '<b>' + (avg===null?'—':fmt(avg)) + '</b>';
-      tr.children[4 + subjects.length].textContent = suggestAppreciation(subjects[0], avg, row.id + row.name);
+      const tr = inp.closest('tr'); if(!tr) return;
+      const caEl = tr.querySelector('[data-ca]'); if(caEl){ const ca = digContAvg(row, subj); caEl.innerHTML = '<b>' + (ca===null?'—':fmt(ca)) + '</b>'; }
+      const avgEl = tr.querySelector('[data-avg]'); if(avgEl){ const avg = digSubjAvg(row, subj); avgEl.innerHTML = '<b>' + (avg===null?'—':fmt(avg)) + '</b>'; }
+      if(inp.dataset.comp){ const ap = tr.querySelector('input[data-f="appr"]'); if(ap && !(row.apprLock||{})[subj]) ap.value = digApprOf(row, subj); }
     };
   });
   $$('#dig-table [data-del-row]').forEach(b=> b.onclick = async ()=>{
@@ -2846,107 +2997,456 @@ function renderDigTable(){
       toast('حُذف التلميذ ' + row.name + '.', { undo: ()=>{ state.dig.rows.splice(idx,0,row); markDirty(); renderDigTable(); }, ms:8000 });
     }
   });
-  $('#dig-file-info').textContent = state.dig.fileName ? ('الملف المستورد: ' + state.dig.fileName) : 'لا يوجد ملف مستورد بعد — تُعرض بيانات وهمية موسومة «(مثال)» للتجربة.';
 }
+
+/* ---------- كشف بنية الوثيقة الرسمية ---------- */
+function digFindHeader(aoa){
+  for(let r=0;r<aoa.length;r++){
+    const cells = (aoa[r]||[]).map(c=> digNormLabel(digCellText(c)));
+    let fam = -1, nam = -1;
+    cells.forEach((c,ci)=>{
+      if(fam<0 && (c==='اللقب' || c.endsWith(' اللقب') || c.includes('اللقب'))) fam = ci;
+      else if(nam<0 && (c==='الاسم' || c.includes('الاسم'))) nam = ci;
+    });
+    if(fam>=0 && nam>=0) return { row:r, fam, nam };
+  }
+  return null;
+}
+function digAfter(text, kw, stops){
+  const i = text.indexOf(kw); if(i<0) return '';
+  let s = text.slice(i + kw.length).replace(/^[\s:：]+/,'');
+  let cut = s.length;
+  (stops||[]).forEach(st=>{ const j = s.indexOf(st); if(j>=0 && j<cut) cut = j; });
+  return s.slice(0, cut).trim();
+}
+function digParseMeta(aoa, headerRow){
+  const parts = [];
+  for(let r=0;r<headerRow;r++) (aoa[r]||[]).forEach(c=>{ const t = digCellText(c); if(t) parts.push(t); });
+  const all = parts.join(' | ');
+  const meta = { term:'', schoolYear:'', group:'', subject:'', level:'' };
+  const yr = all.match(/([0-9]{4})\s*[-–\/]\s*([0-9]{4})/);
+  if(yr) meta.schoolYear = yr[1] + ' - ' + yr[2];
+  const tm = all.match(/الفصل\s*:?\s*(الأول|الثاني|الثالث|الاول|1|2|3)/);
+  if(tm) meta.term = 'الفصل ' + ({'الأول':'الأول','الاول':'الأول','1':'الأول','الثاني':'الثاني','2':'الثاني','الثالث':'الثالث','3':'الثالث'})[tm[1]];
+  const lv = all.match(/السنة\s*(الأولى|الثانية|الثالثة|الرابعة|الخامسة|الاولى|1|2|3|4|5)/);
+  if(lv) meta.level = 'السنة ' + ({'الأولى':'الأولى','الاولى':'الأولى','1':'الأولى','الثانية':'الثانية','2':'الثانية','الثالثة':'الثالثة','3':'الثالثة','الرابعة':'الرابعة','4':'الرابعة','الخامسة':'الخامسة','5':'الخامسة'})[lv[1]];
+  meta.group = digAfter(all, 'الفوج التربوي', ['مادة','السنة الدراسية','الفصل','|']).replace(/[:：]$/,'').trim();
+  let subjRaw = digAfter(all, 'مادة', ['الفصل','السنة الدراسية','الفوج','|']);
+  if(subjRaw){
+    const hit = DIG_SUBJECTS.find(s=> subjRaw.includes(s) || s.includes(subjRaw));
+    meta.subject = hit || subjRaw.slice(0, 40);
+  }
+  return meta;
+}
+function digAutoSlot(label, mapKey){
+  const n = digNormLabel(label);
+  const saved = (state.digMaps||{})[mapKey];
+  if(saved && saved[n]) return saved[n];
+  if(n === 'المعدل') return 'subjAvg';
+  for(const def of DIG_SLOT_DEFS){ if(def.match.some(m=> n.includes(digNormLabel(m)))) return def.key; }
+  /* عمود مسمّى باسم المادة نفسها (مواد العلامة الواحدة) = خانة العلامة */
+  const subjName = String(mapKey||'').split('|')[0];
+  if(n && (n === digNormLabel(subjName) || DIG_SUBJECTS.some(s=> digNormLabel(s) === n))) return 'mark';
+  return null;
+}
+function digDocCompsFromCols(markCols){
+  return markCols
+    .filter(mc=> mc.slot && !['contAvg','subjAvg','appr','__ignore'].includes(mc.slot))
+    .map(mc=> ({ key: mc.slot, label: mc.slot.startsWith('c:') ? digNormLabel(mc.label) || mc.label : (digSlotDef(mc.slot) ? digSlotDef(mc.slot).label : mc.label) }));
+}
+
+/* ---------- ربط الأعمدة يدوياً (يُحفظ لكل مادة + سنة) ---------- */
+function openDigMapping(cols, mapKey, onSave){
+  const opts = DIG_SLOT_DEFS.map(d=>'<option value="' + d.key + '">' + escapeHtml(d.label) + '</option>').join('') +
+    '<option value="__custom">مكوّن جديد باسم هذا العمود</option><option value="__ignore">تجاهل هذا العمود</option>';
+  const body = cols.map((mc,i)=>
+    '<div class="flex items-center gap-2 flex-wrap mb-2"><span class="font-bold" style="min-width:180px;">' + escapeHtml(mc.label) + '</span>' +
+    '<select class="inp" data-map-i="' + i + '" style="max-width:300px;">' + opts + '</select></div>').join('');
+  const bg = openModal(
+    '<div class="font-extrabold text-lg mb-2">ربط أعمدة الوثيقة بمكوّنات المنصة</div>' +
+    '<p class="text-sm mb-3">هذه الأعمدة لم تُطابَق آلياً من تسمياتها. اربط كل عمود بمكوّنه الصحيح — يُحفظ الربط لـ (' + escapeHtml(mapKey.replace('|',' + ')) + ') ويُستعمل في الاستيرادات القادمة، ويمكنك تعديله في أي وقت من زر «ربط الأعمدة».</p>' +
+    body +
+    '<div class="flex gap-2 mt-3 flex-wrap"><button class="btn btn-brand" id="map-save">حفظ الربط ومتابعة</button><button class="btn btn-ghost" id="map-cancel">إلغاء</button></div>',
+    { wide:true }
+  );
+  cols.forEach((mc,i)=>{ const sel = bg.querySelector('[data-map-i="' + i + '"]'); if(sel) sel.value = mc.slot || '__custom'; });
+  $('#map-cancel', bg).onclick = closeModal;
+  $('#map-save', bg).onclick = ()=>{
+    const chosen = cols.map((mc,i)=> bg.querySelector('[data-map-i="' + i + '"]').value);
+    const seen = {};
+    for(let i=0;i<chosen.length;i++){
+      const v = chosen[i];
+      if(v!=='__custom' && v!=='__ignore'){
+        if(seen[v]){ toast('الخانة «' + (digSlotDef(v)||{}).label + '» رُبطت بعمودين — صحّح الربط قبل الحفظ.', {error:true}); return; }
+        seen[v] = true;
+      }
+    }
+    if(!state.digMaps) state.digMaps = {};
+    if(!state.digMaps[mapKey]) state.digMaps[mapKey] = {};
+    cols.forEach((mc,i)=>{
+      const v = chosen[i];
+      mc.slot = v==='__custom' ? ('c:' + digNormLabel(mc.label)) : v;
+      state.digMaps[mapKey][digNormLabel(mc.label)] = mc.slot;
+    });
+    markDirty(); closeModal();
+    if(onSave) onSave();
+  };
+}
+function digEditMapping(){
+  if(!digSession) return toast('ربط الأعمدة يُحرَّر أثناء استيراد الوثيقة الرسمية أو أثناء جلسة ملف نشطة.', {error:true, ms:8000});
+  const doc = digDoc();
+  openDigMapping(digSession.cols.marks, digMapKey(doc.subject, doc.level), ()=>{
+    state.dig.doc.comps = digDocCompsFromCols(digSession.cols.marks);
+    markDirty(); renderDigTable();
+    toast('حُدّث ربط الأعمدة وحُفظ لهذه المادة والسنة.');
+  });
+}
+
+/* ---------- الاستيراد الذكي المرن ---------- */
 async function importDigExcel(file){
   if(typeof XLSX === 'undefined') return toast('مكتبة الإكسيل غير متاحة.', {error:true});
-  const buf = await file.arrayBuffer();
-  const wb = XLSX.read(buf, { type: 'array' });
-  const ws = wb.Sheets[wb.SheetNames[0]];
-  const json = XLSX.utils.sheet_to_json(ws, { defval: '' });
-  if(!json.length) return toast('الملف فارغ أو بلا ترويسة معروفة.', {error:true});
-  const keys = Object.keys(json[0]);
-  const findKey = (...words) => keys.find(k => words.some(w => String(k).includes(w)));
-  const idKey = findKey('التعريف','رقم','ID','id');
-  const nameKey = findKey('الاسم','اللقب','Name','name');
-  const birthKey = findKey('الميلاد','تاريخ','Birth');
-  if(!nameKey) return toast('تعذّر العثور على عمود الاسم في الملف — تحقق من الترويسة.', {error:true});
-  const known = state.dig.subjects;
-  const subjectKeys = keys.filter(k => k!==idKey && k!==nameKey && k!==birthKey);
-  const subjects = subjectKeys.map(k=>{
-    const hit = known.find(s => String(k).includes(s) || s.includes(String(k)));
-    return hit || String(k);
+  const isXlsx = /\.xlsx$/i.test(file.name);
+  let buf;
+  try{ buf = await file.arrayBuffer(); }catch(e){ return toast('تعذّرت قراءة الملف.', {error:true}); }
+  let wb;
+  try{ wb = XLSX.read(buf, { type:'array', cellDates:true }); }catch(e){ return toast('تعذّرت قراءة الملف كإكسيل: ' + e.message, {error:true, ms:9000}); }
+  let found = null;
+  for(const sn of wb.SheetNames){
+    const aoa = XLSX.utils.sheet_to_json(wb.Sheets[sn], { header:1, defval:'', raw:true });
+    const h = digFindHeader(aoa);
+    if(h){ found = { sheetName: sn, aoa, h }; break; }
+  }
+  if(!found) return toast('تعذّر العثور على صف ترويسة الأعمدة (اللقب / الاسم) في أي ورقة — تحقق أن الملف هو وثيقة حجز النقاط الرسمية.', {error:true, ms:10000});
+  const { sheetName, aoa, h } = found;
+  const meta = digParseMeta(aoa, h.row);
+  const prevDoc = digDoc();
+  const subject = meta.subject || prevDoc.subject;
+  const level = meta.level || prevDoc.level;
+  const mapKey = digMapKey(subject, level);
+  /* تصنيف الأعمدة من التسميات — لا رقم صف ولا رقم عمود مثبّتاً */
+  const cols = { num:-1, fam:h.fam, nam:h.nam, birth:-1, marks:[] };
+  (aoa[h.row]||[]).forEach((c,ci)=>{
+    if(ci===cols.fam || ci===cols.nam) return;
+    const raw = digCellText(c); if(!raw) return;
+    const n = digNormLabel(raw);
+    if(n.includes('الميلاد') || n.includes('الازدياد')){ cols.birth = ci; return; }
+    if(n==='الرقم' || n==='رقم' || n.includes('رقم التسجيل')){ cols.num = ci; return; }
+    cols.marks.push({ ci, label: raw, slot: digAutoSlot(raw, mapKey) });
   });
-  const rows = json.map((r, i)=>{
-    const marks = {};
-    subjectKeys.forEach((k, si)=>{ const v = parseMark(r[k]); if(v!==null) marks[subjects[si]] = v; });
-    let birth = r[birthKey];
-    if(typeof birth === 'number') birth = excelSerialToDate(birth);
-    return { id: String(r[idKey] ?? ('S' + (i+1))), name: String(r[nameKey] ?? ''), birth: birth ? String(birth).slice(0,10) : '', marks };
-  }).filter(r=> r.name);
-  if(!rows.length) return toast('لم تُقرأ أي أسطر صالحة من الملف.', {error:true});
-  pushInternalBackup('قبل استيراد إكسيل');
-  state.dig = { fileName: file.name, subjects: subjects.length ? subjects : state.dig.subjects, rows };
-  markDirty(); renderDigTable(); renderDashboard();
-  toast('تم استيراد ' + rows.length + ' تلميذاً من ' + file.name + '.');
+  const finish = ()=>{
+    pushInternalBackup('قبل استيراد وثيقة رسمية');
+    const doc = { subject, level, term: meta.term || prevDoc.term, schoolYear: meta.schoolYear || prevDoc.schoolYear, group: meta.group || prevDoc.group, comps: digDocCompsFromCols(cols.marks) };
+    if(!doc.comps.length) doc.comps = digDefaultCompKeys(subject).map(k=> ({ key:k, label:(digSlotDef(k)||{}).label || k }));
+    state.dig.doc = doc;
+    state.dig.fileName = file.name;
+    const rowOf = {};
+    let added = 0, merged = 0, skipped = 0;
+    for(let r = h.row + 1; r < aoa.length; r++){
+      const rowArr = aoa[r] || [];
+      const fam = digCellText(rowArr[cols.fam]);
+      const nam = digCellText(rowArr[cols.nam]);
+      if(!fam && !nam){ skipped++; continue; }
+      if(digNormLabel(fam).includes('مجموع') || digNormLabel(nam).includes('مجموع')){ skipped++; continue; }
+      const fullName = (fam + ' ' + nam).trim();
+      let num = cols.num>=0 ? digCellText(rowArr[cols.num]) : '';
+      const numInt = parseInt(normalizeDigits(num), 10);
+      let birth = '';
+      if(cols.birth>=0){
+        const bv = rowArr[cols.birth];
+        if(typeof bv === 'number') birth = excelSerialToDate(bv);
+        else birth = digCellText(bv);
+      }
+      let row = state.dig.rows.find(x=> (numInt && x.num===numInt) || digNormLabel(x.name) === digNormLabel(fullName));
+      if(row){ merged++; }
+      else{
+        row = { id: 'R' + (r+1), num: isNaN(numInt) ? (state.dig.rows.length + added + 1) : numInt, name: fullName, birth: birth, marks:{}, comp:{}, appr:{}, apprLock:{} };
+        state.dig.rows.push(row); added++;
+      }
+      if(birth && !row.birth) row.birth = birth;
+      rowOf[row.id] = r + 1; /* رقم صف الإكسيل (1-based) للكتابة الجراحية */
+      const comp = digCompOf(row, subject);
+      cols.marks.forEach(mc=>{
+        if(!mc.slot || mc.slot==='__ignore') return;
+        const cell = rowArr[mc.ci];
+        if(mc.slot==='appr'){ const t = digCellText(cell); if(t){ row.appr[subject] = t; row.apprLock[subject] = true; } return; }
+        if(mc.slot==='contAvg' || mc.slot==='subjAvg') return;
+        const v = parseMark(cell);
+        if(v!==null) comp[mc.slot] = v;
+      });
+      digSyncRow(row, subject);
+    }
+    digSession = isXlsx ? { fileName: file.name, buf, sheetName, headerRow: h.row + 1, cols, rowOf } : null;
+    markDirty(); renderDigTable(); renderDashboard();
+    toast('قُرئت الوثيقة في الذاكرة فقط (' + sheetName + '): ' + (added+merged) + ' تلميذاً (' + added + ' جديداً، ' + merged + ' مطابقاً)، ' + cols.marks.length + ' عمود علامات. الملف لم يُحفظ ولم يُغيَّر.' + (isXlsx ? '' : ' تنبيه: التصدير الجراحي يتطلب ملف .xlsx رسمياً.'), { ms: 10000 });
+  };
+  const unmatched = cols.marks.filter(mc=> !mc.slot);
+  if(unmatched.length) openDigMapping(unmatched, mapKey, finish);
+  else finish();
 }
-function exportDigExcel(){
-  if(typeof XLSX === 'undefined') return toast('مكتبة الإكسيل غير متاحة.', {error:true});
-  const subjects = state.dig.subjects;
-  const data = state.dig.rows.map(r=>{
-    const o = { 'رقم التعريف': r.id, 'الاسم واللقب': r.name, 'تاريخ الميلاد': r.birth||'' };
-    subjects.forEach(s=> o[s] = r.marks[s] ?? '');
-    const avg = computeStudentAvg(r);
-    o['المعدل'] = avg===null ? '' : +avg.toFixed(2);
-    o['التقدير'] = suggestAppreciation(subjects[0], avg, r.id + r.name);
-    return o;
-  });
-  const ws = XLSX.utils.json_to_sheet(data);
-  const wb = XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(wb, ws, 'الرقمنة');
-  XLSX.writeFile(wb, 'رقمنة-النتائج-' + todayISO() + '.xlsx');
-  toast('تم تصدير إكسيل الرقمنة بالمعدلات والتقديرات.');
-}
-function downloadDigTemplate(){
-  if(typeof XLSX === 'undefined') return toast('مكتبة الإكسيل غير متاحة.', {error:true});
-  const subjects = state.dig.subjects;
-  const head = {}; head['رقم التعريف']=''; head['الاسم واللقب']=''; head['تاريخ الميلاد']='';
-  subjects.forEach(s=> head[s]='');
-  const ex = Object.assign({}, head); ex['رقم التعريف']='EX-001'; ex['الاسم واللقب']='تلميذ (مثال)'; ex['تاريخ الميلاد']='2015-01-01';
-  subjects.forEach(s=> ex[s]=8);
-  const ws = XLSX.utils.json_to_sheet([ex]);
-  const wb = XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(wb, ws, 'الرقمنة');
-  XLSX.writeFile(wb, 'قالب-الرقمنة.xlsx');
-}
-async function scanMarksImage(file){
+
+/* ---------- ترحيل ذكي من صورة أو PDF مع تحقق بشري إلزامي ---------- */
+async function scanMarksFile(file){
   if(!state.apiKey) return toast('القراءة بالذكاء الاصطناعي تحتاج مفتاحاً — اضبطه من زر المفتاح في الترويسة.', {error:true});
+  const isPdf = /pdf/i.test(file.type||'') || /\.pdf$/i.test(file.name);
   const b64 = await new Promise(res=>{ const r = new FileReader(); r.onload = ()=> res(String(r.result).split(',')[1]); r.readAsDataURL(file); });
-  toast('جارٍ قراءة الصورة بالذكاء الاصطناعي…');
+  toast('جارٍ قراءة الكشف بالذكاء الاصطناعي…');
   try{
-    const prompt = 'اقرأ كشف النقاط في الصورة. المواد الممكنة: ' + state.dig.subjects.join('، ') + '. أعد JSON فقط: {"rows":[{"id":"رقم التعريف","name":"الاسم","birth":"YYYY-MM-DD أو فارغ","marks":{"اسم المادة": العلامة}}]} — العلامات من 10. ما لم تقرأه بوضوح اتركه غائباً ولا تخترع أرقاماً.';
-    const { text } = await geminiCall([{text: prompt}, { inlineData: { mimeType: file.type || 'image/jpeg', data: b64 } }], { json: true });
+    const doc = digDoc();
+    const labels = doc.comps.map(c=> c.label);
+    const prompt = 'اقرأ كشف النقاط الورقي في المرفق (صورة أو PDF) لمادة «' + doc.subject + '». أعمدة العلامات المطلوبة حصراً: ' + labels.join('، ') + '. ' +
+      'أعد JSON فقط بهذا الشكل: {"rows":[{"num":1,"family":"اللقب","name":"الاسم","marks":{"' + (labels[0]||'العلامة') + '": 8.5}}]} — ' +
+      'العلامات أرقام من 0 إلى 10 كما هي مكتوبة (حوّل الأرقام المشرقية إلى غربية). الخلية الفارغة أو غير الواضحة: احذف مفتاحها ولا تخترع رقماً أبداً. أعد كل الصفوف المقروءة حتى لو لم تتأكد من اسم صاحبها.';
+    const { text } = await geminiCall([{text: prompt}, { inlineData: { mimeType: isPdf ? 'application/pdf' : (file.type || 'image/jpeg'), data: b64 } }], { json: true });
     const parsed = parseGeminiJSON(text);
-    const rows = (parsed.rows||[]).map((r,i)=>({ id: String(r.id || ('SCAN-' + (i+1))), name: String(r.name||''), birth: String(r.birth||'').slice(0,10), marks: r.marks||{}, _read: true }));
-    if(!rows.length) return toast('لم تُقرأ أي أسطر من الصورة.', {error:true});
+    const rows = (parsed.rows||[]).filter(r=> r && (r.family || r.name || r.num!==undefined));
+    if(!rows.length) return toast('لم تُقرأ أي أسطر من المرفق.', {error:true});
     reviewScannedRows(rows);
   }catch(e){ toast('فشلت القراءة: ' + e.message, {error:true, ms:9000}); }
 }
-function reviewScannedRows(rows){
-  const subjects = state.dig.subjects;
-  const body = rows.map((r,i)=>
-    '<tr><td><input class="inp" data-sr="' + i + '" data-f="name" value="' + escapeHtml(r.name) + '"></td>' +
-    subjects.map(s=>'<td><input class="inp" style="min-width:70px;" data-sr="' + i + '" data-sub="' + escapeHtml(s) + '" value="' + (r.marks[s] ?? '') + '" placeholder="ما قُرئ"></td>').join('') + '</tr>').join('');
+function digValidateMark(v){
+  if(v===null||v===undefined||String(v).trim()==='') return { state:'empty' };
+  const n = parseFloat(normalizeDigits(v).replace(',','.'));
+  if(isNaN(n)) return { state:'invalid', raw: v };
+  if(n < 0 || n > 10) return { state:'range', raw: v, value: n };
+  return { state:'ok', value: n };
+}
+function reviewScannedRows(readRows){
+  const doc = digDoc();
+  const subj = doc.subject;
+  const comps = doc.comps;
+  const entries = readRows.map((rr,i)=>{
+    const fam = String(rr.family||'').trim();
+    const nam = String(rr.name||'').trim();
+    const full = (fam + ' ' + nam).trim();
+    const numInt = parseInt(normalizeDigits(rr.num), 10);
+    let target = null, how = '';
+    if(!isNaN(numInt)) target = state.dig.rows.find(r=> r.num === numInt) || null;
+    if(target) how = 'بالرقم';
+    if(!target && full){
+      target = state.dig.rows.find(r=> digNormLabel(r.name) === digNormLabel(full)) ||
+               state.dig.rows.find(r=> digNormLabel(r.name) === digNormLabel(nam + ' ' + fam)) || null;
+      if(target) how = 'بالاسم';
+    }
+    const marks = {};
+    comps.forEach(c=>{
+      let raw;
+      if(rr.marks){
+        if(rr.marks[c.label] !== undefined) raw = rr.marks[c.label];
+        else if(rr.marks[c.key] !== undefined) raw = rr.marks[c.key];
+        else { const k = Object.keys(rr.marks).find(k=> digNormLabel(k) === digNormLabel(c.label)); if(k) raw = rr.marks[k]; }
+      }
+      marks[c.key] = digValidateMark(raw);
+    });
+    const nameWarn = target && full && digNormLabel(target.name) !== digNormLabel(full) && digNormLabel(target.name) !== digNormLabel(nam + ' ' + fam);
+    return { i, fam, nam, full, num: isNaN(numInt) ? '' : numInt, target, how, marks, nameWarn };
+  });
+  const targetOpts = state.dig.rows.map(r=>'<option value="' + escapeHtml(r.id) + '">' + escapeHtml((r.num!==undefined&&r.num!==''? r.num + ' — ' : '') + r.name) + '</option>').join('');
+  const body = entries.map(e=>{
+    const status = e.target
+      ? '<span class="chip">مطابق ' + e.how + (e.nameWarn ? ' — تحقق من الاسم!' : '') + '</span>'
+      : '<span class="chip" style="border-color:var(--c-danger);color:var(--c-danger);">غير مطابق ⚠</span>';
+    const link = e.target
+      ? '<span class="text-sm">' + escapeHtml(e.target.name) + '</span>'
+      : '<select class="inp" data-link="' + e.i + '" style="max-width:230px;"><option value="__skip">تجاهل هذا السطر (قرارك)</option><option value="__new">إضافته كتلميذ جديد</option>' + targetOpts + '</select>';
+    return '<tr' + (e.target ? '' : ' style="background:rgba(179,53,43,.07);"') + '>' +
+      '<td>' + status + '</td><td>' + escapeHtml(e.num) + '</td>' +
+      '<td><input class="inp" data-sr="' + e.i + '" data-f="fullname" value="' + escapeHtml(e.full) + '"></td>' +
+      '<td>' + link + '</td>' +
+      comps.map(c=>{
+        const m = e.marks[c.key];
+        const bad = m.state==='invalid' || m.state==='range';
+        const val = m.state==='ok' ? m.value : (bad ? m.raw : '');
+        return '<td><input class="inp" inputmode="decimal" style="min-width:70px;' + (bad ? 'border-color:var(--c-danger);' : '') + '" data-sr="' + e.i + '" data-comp="' + escapeHtml(c.key) + '" value="' + escapeHtml(val) + '" placeholder="ما قُرئ" title="' + (m.state==='range' ? 'خارج المجال 0–10 — صحّحها أو احذفها' : m.state==='invalid' ? 'قيمة غير رقمية — صحّحها أو احذفها' : '') + '"></td>';
+      }).join('') + '</tr>';
+  }).join('');
   const bg = openModal(
-    '<div class="font-extrabold text-lg mb-2">التحقق البشري قبل الترحيل</div>' +
-    '<p class="text-sm mb-3">راجع كل سطر وصحّح ما يلزم — خانة «ما قُرئ» الفارغة تعني أن الذكاء الاصطناعي لم يقرأ علامة واضحة. لن يُرحَّل شيء قبل ضغطك «ترحيل».</p>' +
-    '<div style="overflow-x:auto;"><table class="data"><thead><tr><th>الاسم</th>' + subjects.map(s=>'<th>' + escapeHtml(s) + '</th>').join('') + '</tr></thead><tbody>' + body + '</tbody></table></div>' +
+    '<div class="font-extrabold text-lg mb-2">التحقق البشري قبل الترحيل — ' + escapeHtml(subj) + '</div>' +
+    '<p class="text-sm mb-3">راجع كل سطر وصحّح ما يلزم. الصفوف المعلَّمة «غير مطابق» لن تُرحَّل إلا بقرارك الصريح (ربط بتلميذ أو إضافة كجديد أو تجاهل). الخلايا الحمراء خارج المجال 0–10 أو غير رقمية وتُرفض عند الترحيل إن بقيت كما هي. لن يُرحَّل شيء قبل ضغطك «ترحيل».</p>' +
+    '<div style="overflow-x:auto;"><table class="data"><thead><tr><th>الحالة</th><th>الرقم</th><th>اللقب والاسم كما قُرئا</th><th>الربط بجدول الرقمنة</th>' + comps.map(c=>'<th>' + escapeHtml(c.label) + '</th>').join('') + '</tr></thead><tbody>' + body + '</tbody></table></div>' +
     '<div class="flex gap-2 mt-3 flex-wrap"><button class="btn btn-brand" id="scan-merge">ترحيل الأسطر المراجعة</button><button class="btn btn-ghost" id="scan-cancel">إلغاء</button></div>',
     { wide: true }
   );
   $('#scan-cancel', bg).onclick = closeModal;
   $('#scan-merge', bg).onclick = ()=>{
-    $$('#modal-root input[data-sr]').forEach(inp=>{
-      const row = rows[+inp.dataset.sr];
-      if(inp.dataset.sub){ const v = parseMark(inp.value); if(v===null) delete row.marks[inp.dataset.sub]; else row.marks[inp.dataset.sub] = v; }
-      else row.name = inp.value.trim();
+    let merged = 0, cells = 0, rejected = 0, ignored = 0, added = 0;
+    entries.forEach(e=>{
+      let row = e.target;
+      const linkSel = bg.querySelector('[data-link="' + e.i + '"]');
+      if(!row && linkSel){
+        if(linkSel.value === '__skip'){ ignored++; return; }
+        if(linkSel.value === '__new'){
+          const nameInp = bg.querySelector('input[data-sr="' + e.i + '"][data-f="fullname"]');
+          row = { id: 'R' + Date.now().toString(36) + e.i, num: e.num || (state.dig.rows.length + 1), name: (nameInp ? nameInp.value.trim() : '') || e.full || 'تلميذ جديد', birth:'', marks:{}, comp:{}, appr:{}, apprLock:{} };
+          state.dig.rows.push(row); added++;
+        } else {
+          row = state.dig.rows.find(r=> String(r.id) === linkSel.value) || null;
+          if(!row){ ignored++; return; }
+        }
+      }
+      if(!row){ ignored++; return; }
+      const comp = digCompOf(row, subj);
+      let touched = false;
+      comps.forEach(c=>{
+        const inp = bg.querySelector('input[data-sr="' + e.i + '"][data-comp="' + c.key + '"]');
+        if(!inp) return;
+        const raw = inp.value.trim();
+        if(raw === '') return;
+        const chk = digValidateMark(raw);
+        if(chk.state !== 'ok'){ rejected++; return; }
+        comp[c.key] = chk.value; cells++; touched = true;
+      });
+      if(touched){ digSyncRow(row, subj); merged++; }
     });
-    rows.forEach(r=>{ delete r._read; const ex = state.dig.rows.find(x=> String(x.id)===String(r.id)); if(ex){ ex.marks = Object.assign({}, ex.marks, r.marks); if(r.name) ex.name = r.name; } else state.dig.rows.push(r); });
     markDirty(); renderDigTable(); closeModal();
-    toast('رُحّلت ' + rows.length + ' أسطر بعد تحققك.');
+    toast('اكتمل الترحيل بعد تحققك: ' + merged + ' تلميذاً، ' + cells + ' علامة في أماكنها الصحيحة' +
+      (added ? '، ' + added + ' تلميذ جديد' : '') +
+      (rejected ? '، رُفضت ' + rejected + ' خلية غير صالحة' : '') +
+      (ignored ? '، تُرك ' + ignored + ' سطر غير مطابق بقرارك' : '') + '.', { ms: 10000 });
   };
 }
 
+/* ---------- التصدير الجراحي داخل بايتات الملف الأصلي ---------- */
+function digColLetter(ci){ let s = ''; ci++; while(ci > 0){ const m = (ci - 1) % 26; s = String.fromCharCode(65 + m) + s; ci = Math.floor((ci - 1) / 26); } return s; }
+function digColIndex(letters){ let n = 0; for(let i=0;i<letters.length;i++) n = n * 26 + (letters.charCodeAt(i) - 64); return n - 1; }
+function digXmlEscape(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function digXmlUnescape(s){ return String(s).replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&'); }
+function digSetCell(xml, ref, val, isText){
+  const build = attrs => {
+    const a = attrs.replace(/\s+r="[^"]*"/,'').replace(/\s+t="[^"]*"/,'');
+    if(isText) return '<c r="' + ref + '"' + a + ' t="inlineStr"><is><t xml:space="preserve">' + digXmlEscape(val) + '</t></is></c>';
+    return '<c r="' + ref + '"' + a + '><v>' + val + '</v></c>';
+  };
+  const cellRe = new RegExp('<c(?=[^>]*\\br="' + ref + '")([^>]*?)(/>|>([\\s\\S]*?)</c>)');
+  const m = xml.match(cellRe);
+  if(m){
+    if(m[3] && m[3].indexOf('<f') >= 0) return { xml, ok:false, formula:true };
+    return { xml: xml.replace(cellRe, ()=> build(m[1])), ok:true };
+  }
+  const rowNum = parseInt(ref.replace(/^[A-Z]+/, ''), 10);
+  const colIdx = digColIndex(ref.replace(/\d+$/, ''));
+  const rowRe = new RegExp('<row(?=[^>]*\\br="' + rowNum + '")([^>]*?)(/>|>([\\s\\S]*?)</row>)');
+  const rm = xml.match(rowRe);
+  if(!rm) return { xml, ok:false };
+  const rowAttrs = rm[1].replace(/\s+r="[^"]*"/,'');
+  if(rm[2] === '/>') return { xml: xml.replace(rowRe, ()=> '<row r="' + rowNum + '"' + rowAttrs + '>' + build('') + '</row>'), ok:true };
+  const inner = rm[3] || '';
+  const cellScan = /<c(?=[^>]*\br="([A-Z]+)\d+")[^>]*?(?:\/>|>[\s\S]*?<\/c>)/g;
+  let cm, insertAt = -1;
+  while((cm = cellScan.exec(inner))){ if(digColIndex(cm[1]) > colIdx){ insertAt = cm.index; break; } }
+  const newInner = insertAt >= 0 ? inner.slice(0, insertAt) + build('') + inner.slice(insertAt) : inner + build('');
+  return { xml: xml.replace(rowRe, ()=> '<row r="' + rowNum + '"' + rowAttrs + '>' + newInner + '</row>'), ok:true };
+}
+async function digSheetPath(zip, sheetName){
+  const wbFile = zip.file('xl/workbook.xml');
+  const relsFile = zip.file('xl/_rels/workbook.xml.rels');
+  if(!wbFile || !relsFile) return null;
+  const wbXml = await wbFile.async('string');
+  const relsXml = await relsFile.async('string');
+  let rid = null;
+  (wbXml.match(/<sheet[^>]*>/g) || []).forEach(t=>{
+    const nm = t.match(/name="([^"]*)"/), idm = t.match(/r:id="([^"]*)"/);
+    if(nm && idm && digXmlUnescape(nm[1]) === sheetName) rid = idm[1];
+  });
+  if(!rid) return null;
+  let path = null;
+  (relsXml.match(/<Relationship[^>]*>/g) || []).forEach(t=>{
+    const idm = t.match(/Id="([^"]*)"/), tg = t.match(/Target="([^"]*)"/);
+    if(idm && tg && idm[1] === rid){
+      let p = tg[1];
+      if(p.charAt(0) === '/') p = p.slice(1);
+      else if(!p.startsWith('xl/')) p = 'xl/' + p.replace(/^\.\//, '');
+      path = p;
+    }
+  });
+  return path;
+}
+async function digVerifyExport(origBuf, blob, sheetName, targets){
+  try{
+    const wbA = XLSX.read(origBuf.slice(0), { type:'array' });
+    const wbB = XLSX.read(await blob.arrayBuffer(), { type:'array' });
+    if(wbA.SheetNames.join('|') !== wbB.SheetNames.join('|')) return { ok:false, msg:'تغيّرت قائمة الأوراق' };
+    for(const sn of wbA.SheetNames){
+      const A = wbA.Sheets[sn], B = wbB.Sheets[sn];
+      const refs = new Set(Object.keys(A).concat(Object.keys(B)).filter(k=> k.charAt(0) !== '!'));
+      for(const ref of refs){
+        const va = A[ref] ? A[ref].v : undefined;
+        const vb = B[ref] ? B[ref].v : undefined;
+        if(String(va===undefined?'':va) !== String(vb===undefined?'':vb)){
+          if(sn !== sheetName || !targets.has(ref)) return { ok:false, msg:'تغيّرت خلية غير مستهدفة (' + sn + '!' + ref + ')' };
+        }
+      }
+    }
+    return { ok:true, msg:'التحقق الداخلي: تغيّرت ' + targets.size + ' خلية مستهدفة فقط — كل الأوراق الأخرى وكل الخلايا والصفوف المخفية والرموز الآلية مطابقة للأصل.' };
+  }catch(e){ return { ok:false, msg:'تعذّر التحقق الداخلي: ' + e.message }; }
+}
+async function exportDigSurgical(){
+  if(typeof JSZip === 'undefined') return toast('مكتبة الضغط غير متاحة.', {error:true});
+  if(typeof XLSX === 'undefined') return toast('مكتبة الإكسيل غير متاحة.', {error:true});
+  if(!digSession) return toast('لا توجد وثيقة رسمية في ذاكرة هذه الجلسة — استورد ملف الإكسيل الرسمي أولاً. (الملف لا يُحفظ أبداً، لذا أعد استيراده بعد تحديث الصفحة أو إفراغ الجلسة.)', {error:true, ms:10000});
+  const doc = digDoc();
+  const subj = doc.subject;
+  let zip;
+  try{ zip = await JSZip.loadAsync(digSession.buf.slice(0)); }catch(e){ return toast('تعذّرت قراءة بايتات الملف الأصلي من الذاكرة.', {error:true}); }
+  const path = await digSheetPath(zip, digSession.sheetName);
+  if(!path || !zip.file(path)) return toast('تعذّر تحديد ورقة الحجز داخل الملف الأصلي.', {error:true});
+  let xml = await zip.file(path).async('string');
+  const writes = [];
+  state.dig.rows.forEach(row=>{
+    const er = digSession.rowOf[row.id];
+    if(!er) return;
+    const comp = (row.comp||{})[subj] || {};
+    digSession.cols.marks.forEach(mc=>{
+      if(!mc.slot || mc.slot === '__ignore') return;
+      let val = null, isText = false;
+      if(mc.slot === 'contAvg'){ const v = digContAvg(row, subj); if(v !== null) val = +v.toFixed(2); }
+      else if(mc.slot === 'subjAvg'){ const v = digSubjAvg(row, subj); if(v !== null) val = +v.toFixed(2); }
+      else if(mc.slot === 'appr'){ const t = digApprOf(row, subj); if(t){ val = t; isText = true; } }
+      else { const v = parseMark(comp[mc.slot]); if(v !== null) val = Math.round(v * 100) / 100; }
+      if(val === null) return;
+      writes.push({ ref: digColLetter(mc.ci) + er, val, isText });
+    });
+  });
+  if(!writes.length) return toast('لا توجد علامات أو تقديرات لكتابتها بعد — أدخل النقاط في الجدول أولاً.', {error:true, ms:8000});
+  const targets = new Set();
+  let formulaSkips = 0, failed = 0;
+  writes.forEach(w=>{
+    const res = digSetCell(xml, w.ref, w.val, w.isText);
+    if(res.ok){ xml = res.xml; targets.add(w.ref); }
+    else if(res.formula) formulaSkips++;
+    else failed++;
+  });
+  if(!targets.size) return toast('تعذّرت كتابة أي خلية داخل الملف الأصلي — لم يُصدَّر شيء.', {error:true, ms:9000});
+  zip.file(path, xml);
+  const blob = await zip.generateAsync({ type:'blob', mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', compression:'DEFLATE' });
+  const verdict = await digVerifyExport(digSession.buf, blob, digSession.sheetName, targets);
+  if(!verdict.ok) return toast('أُلغي التصدير حفاظاً على الوثيقة: ' + verdict.msg, {error:true, ms:12000});
+  downloadBlob(blob, digSession.fileName);
+  toast('صُدّرت الوثيقة الرسمية بنفس اسمها «' + digSession.fileName + '» — نفس الوثيقة الرسمية جاهزة للحجز على الأرضية الرقمية لوزارة التربية. ' + verdict.msg +
+    (formulaSkips ? ' تُركت ' + formulaSkips + ' خلية ذات صيغة كما هي.' : '') +
+    (failed ? ' تعذّرت ' + failed + ' خلية.' : ''), { ms: 14000 });
+}
+
+/* ---------- تصدير الجدول كملف جديد (للاطلاع فقط — ليس الوثيقة الرسمية) ---------- */
+function exportDigExcel(){
+  if(typeof XLSX === 'undefined') return toast('مكتبة الإكسيل غير متاحة.', {error:true});
+  const doc = digDoc();
+  const subj = doc.subject;
+  const data = state.dig.rows.map(r=>{
+    const comp = (r.comp||{})[subj] || {};
+    const o = { 'الرقم': r.num!==undefined && r.num!=='' ? r.num : r.id, 'اللقب والاسم': r.name, 'تاريخ الميلاد': r.birth||'' };
+    doc.comps.forEach(c=> o[c.label + ' /10'] = comp[c.key] ?? '');
+    const ca = digContAvg(r, subj), avg = digSubjAvg(r, subj);
+    if(doc.comps.some(c=> c.key==='exam')) o['معدل التقويم المستمر'] = ca===null ? '' : +ca.toFixed(2);
+    o['معدل المادة'] = avg===null ? '' : +avg.toFixed(2);
+    o['التقدير'] = digApprOf(r, subj);
+    return o;
+  });
+  const ws = XLSX.utils.json_to_sheet(data);
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, 'الرقمنة');
+  XLSX.writeFile(wb, 'رقمنة-' + subj + '-' + todayISO() + '.xlsx');
+  toast('تم تصدير الجدول كملف جديد للاطلاع — الوثيقة الرسمية تُصدَّر من زر «تصدير الوثيقة الرسمية».');
+}
 /* ================= التحليل والأوائل ================= */
 let charts = {};
 function makeChart(id, cfg){
@@ -3189,6 +3689,7 @@ function renderAll(){
   applySessionUI();
   renderDashboard();
   renderDigTable();
+  renderAnalytics();
   renderAppreciations();
   renderCert();
   renderBank();
@@ -3371,19 +3872,23 @@ function init(){
   /* الرقمنة */
   $('#dig-import-btn').onclick = ()=> $('#dig-import').click();
   $('#dig-import').onchange = e=>{ if(e.target.files[0]) importDigExcel(e.target.files[0]); e.target.value=''; };
-  $('#dig-template-btn').onclick = downloadDigTemplate;
   $('#dig-scan-btn').onclick = ()=> $('#dig-scan').click();
-  $('#dig-scan').onchange = e=>{ if(e.target.files[0]) scanMarksImage(e.target.files[0]); e.target.value=''; };
-  $('#dig-export-btn').onclick = exportDigExcel;
-  $('#dig-add-row').onclick = ()=>{ state.dig.rows.push({ id:'S' + (state.dig.rows.length+1), name:'تلميذ جديد', birth:'', marks:{} }); markDirty(); renderDigTable(); };
+  $('#dig-scan').onchange = e=>{ if(e.target.files[0]) scanMarksFile(e.target.files[0]); e.target.value=''; };
+  $('#dig-export-btn').onclick = exportDigSurgical;
+  $('#dig-export-new-btn').onclick = exportDigExcel;
+  $('#dig-appr-btn').onclick = digAutoAppreciations;
+  $('#dig-map-btn').onclick = digEditMapping;
+  $('#dig-discard-btn').onclick = ()=>{ digSession = null; renderDigSession(); toast('أُفرغت ذاكرة الجلسة — الملف الأصلي لم يُحفظ ولم يُغيَّر في أي مكان.'); };
+  $('#dig-add-row').onclick = ()=>{ state.dig.rows.push({ id:'S' + Date.now().toString(36), num: state.dig.rows.length + 1, name:'تلميذ جديد', birth:'', marks:{}, comp:{}, appr:{}, apprLock:{} }); markDirty(); renderDigTable(); };
   $('#dig-search').oninput = debounce(renderDigTable, 250);
   $('#dig-clear').onclick = async ()=>{
     if(!requireOwner()) return;
     if(await confirmAction('تفريغ جدول الرقمنة', 'كل التلاميذ والعلامات الحالية (' + state.dig.rows.length + ' تلميذاً)')){
-      const backup = state.dig.rows; state.dig.rows = []; markDirty(); renderDigTable();
+      const backup = state.dig.rows; state.dig.rows = []; digSession = null; markDirty(); renderDigTable();
       toast('فُرّغ الجدول.', { undo: ()=>{ state.dig.rows = backup; markDirty(); renderDigTable(); }, ms:8000 });
     }
   };
+
   /* التحليل والشهادات والتقديرات */
   $('#an-honor-btn').onclick = honorTop5;
   $('#an-report-btn').onclick = pedagogicalReport;
