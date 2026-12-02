@@ -257,6 +257,47 @@ html.dark .choice-btn.picked{ background:#33301c; }
 .slide-stage .sl-body{ font-size:clamp(1rem,2.8vw,1.25rem); line-height:2; max-width:46rem; white-space:pre-wrap; }
 .slide-progress{ height:8px; border-radius:99px; background:var(--c-surface2); overflow:hidden; }
 .slide-progress > div{ height:100%; background:var(--c-brand); transition:width .3s; }
+
+/* ===== إصلاحات الرقمنة: تنبيهات قصيرة ===== */
+.toast > span{ display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+@media(max-width:640px){ #toast-wrap{ top:.75rem; bottom:auto; } }
+/* ===== جدول الرقمنة: تثبيت الترويسة وأعمدة الهوية (RTL — التثبيت بـ right) ===== */
+#dig-table{ border-collapse:separate; border-spacing:0; }
+#dig-table thead th{ position:sticky; top:0; z-index:3; background:var(--c-surface2); }
+#dig-table th.dig-stick-num, #dig-table td.dig-stick-num{ position:sticky; right:0; z-index:2; background:var(--c-surface); min-width:48px; width:48px; text-align:center; box-shadow:-3px 0 5px -3px rgba(0,0,0,.25); }
+#dig-table th.dig-stick-name, #dig-table td.dig-stick-name{ position:sticky; right:48px; z-index:2; background:var(--c-surface); box-shadow:-3px 0 5px -3px rgba(0,0,0,.25); }
+#dig-table thead th.dig-stick-num, #dig-table thead th.dig-stick-name{ z-index:4; background:var(--c-surface2); }
+#dig-table td input.dig-mark-inp{ width:64px; min-width:64px; padding:.45rem .25rem; text-align:center; font-size:1rem; }
+#dig-table td input.dig-name-inp{ min-width:150px; }
+.dig-sid-short{ display:inline-block; max-width:96px; overflow:hidden; white-space:nowrap; cursor:pointer; font-weight:700; direction:ltr; }
+.dig-mic-btn{ width:32px; height:32px; min-width:32px; border-radius:.5rem; border:1px solid var(--c-line); background:var(--c-surface2); cursor:pointer; font-size:.85rem; line-height:1; padding:0; }
+.dig-mic-btn.listening{ background:var(--c-danger); color:#fff; border-color:var(--c-danger); }
+.voice-pending{ background:#fff6cf !important; border-color:var(--c-warn) !important; }
+html.dark .voice-pending{ background:#4a3d12 !important; }
+.dig-view-toggle{ display:inline-flex; border:1px solid var(--c-line); border-radius:.75rem; overflow:hidden; }
+.dig-view-toggle button{ min-height:44px; padding:.4rem 1.1rem; font-weight:800; background:var(--c-surface); color:var(--c-muted); border:0; cursor:pointer; }
+.dig-view-toggle button.active{ background:var(--c-brand); color:#fff; }
+/* بطاقات التلاميذ (وضع البطاقات على الهاتف) */
+.dig-card{ background:var(--c-surface); border:1px solid var(--c-line); border-radius:1rem; padding:.8rem; margin-bottom:.7rem; }
+.dig-card .dig-card-name{ display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; font-weight:800; }
+.dig-card-grid{ display:grid; grid-template-columns:1fr 1fr; gap:.55rem; }
+.dig-card-grid label{ display:block; font-size:.75rem; font-weight:700; color:var(--c-muted); }
+.dig-card-grid input{ min-height:44px; }
+.dig-del-btn{ width:44px; height:44px; flex:none; }
+/* نافذة التحقق البشري: بطاقات عمودية على الهاتف بلا تمرير أفقي */
+.scan-actions{ position:sticky; bottom:0; background:var(--c-surface); padding:.6rem 0 .2rem; z-index:5; }
+.only-mobile{ display:none; }
+@media(max-width:640px){
+  .scan-review-wrap{ overflow-x:visible !important; }
+  .scan-review-table, .scan-review-table tbody, .scan-review-table tr, .scan-review-table td{ display:block; width:100%; }
+  .scan-review-table thead{ display:none; }
+  .scan-review-table tr{ border:1px solid var(--c-line); border-radius:1rem; margin-bottom:.8rem; padding:.6rem; background:var(--c-surface); }
+  .scan-review-table td{ border:0 !important; padding:.3rem .1rem; }
+  .scan-review-table td input, .scan-review-table td select{ width:100% !important; max-width:100% !important; min-height:44px; }
+  .scan-review-table .rv-comps{ display:grid; grid-template-columns:1fr 1fr; gap:.4rem; }
+  .only-mobile{ display:block; font-size:.72rem; font-weight:800; color:var(--c-muted); margin-bottom:.15rem; }
+  #dig-table td input.dig-appr-inp{ min-width:110px; }
+}
 </style>
 </head>
 <body>
@@ -713,6 +754,9 @@ html.dark .choice-btn.picked{ background:#33301c; }
       <div class="font-extrabold mb-2">٢ — ترحيل النقاط من كشف ورقي</div>
       <button class="btn btn-brand w-full" id="dig-scan-btn">اختيار صورة أو ملف PDF</button>
       <input type="file" id="dig-scan" class="hidden-i" accept="image/*,application/pdf,.pdf">
+      <button class="btn btn-ghost w-full mt-2" id="dig-manual-btn">✍️ إدخال يدوي من صورة (وضع مساعَد)</button>
+      <input type="file" id="dig-manual-file" class="hidden-i" accept="image/*">
+      <button class="btn btn-ghost w-full mt-2" id="dig-guide-btn">؟ مساعدة — خطوات الرقمنة</button>
       <p class="muted mt-2" style="font-size:.78rem;">الكشف الواحد يجمع نقاط كل المواد: القراءة بالذكاء الاصطناعي (Gemini Vision بمفتاحك المحفوظ على جهازك) توزّع كل علامة في شيت مادتها — العربية بمكوّناتها والرياضيات بمكوّناتها وكل مادة بعلامتها — مع جدول تحقق بشري إلزامي قبل أي ترحيل يبيّن وجهة كل علامة: مطابقة بالرقم التعريفي المدرسي أولاً ثم الرقم ثم الاسم وتاريخ الميلاد، وتطبيع الأرقام المشرقية، والتحقق أن كل علامة بين 0 و10، والمواد بلا شيت مطابق تُعلَّم لربطها أو إنشاء شيتها.</p>
     </div>
     <div class="card">
@@ -727,16 +771,31 @@ html.dark .choice-btn.picked{ background:#33301c; }
     <div class="flex items-center gap-2 flex-wrap mb-3">
       <div class="font-extrabold">جدول الرقمنة</div>
       <input class="inp" id="dig-search" placeholder="بحث بالاسم أو الرقم أو الرقم التعريفي…" style="max-width:280px;">
+      <button class="btn btn-soft dig-mic-main" id="dig-voice-row" style="min-height:44px;" title="إملاء صوتي صفاً بصف — قل الأرقام مكوّناً بعد مكوّن">🎙 إملاء صف</button>
+      <button class="btn btn-soft dig-mic-main" id="dig-voice-edit" style="min-height:44px;" title="أمر صوتي لتعديل علامة تلميذ">🎙 تعديل صوتي</button>
       <span class="chip" id="dig-count"></span>
+      <span class="chip hidden-i" id="dig-count-total"></span>
       <button class="btn btn-ghost mr-auto" id="dig-map-btn" style="min-height:44px;">ربط الأعمدة (مادة + سنة)</button>
       <button class="btn btn-ghost" id="dig-add-row" style="min-height:44px;">+ إضافة تلميذ يدوياً</button>
+      <button class="btn btn-ghost hidden-i" id="dig-clear-samples" style="min-height:44px;">مسح بيانات المثال</button>
       <button class="btn btn-danger hidden-i" id="dig-clear" style="min-height:44px;">تفريغ الجدول</button>
     </div>
-    <div id="dig-doc-meta" class="flex gap-2 flex-wrap mb-3"></div>
-    <div id="dig-sheet-switch" class="flex gap-2 flex-wrap items-center mb-3"></div>
-    <div style="overflow-x:auto;">
+    <p class="text-sm mb-2" id="dig-voice-note" style="font-weight:700;">الإدخال الصوتي يعمل في متصفح Chrome ويحتاج اتصالاً بالإنترنت — يُرسل الصوت إلى خدمة التعرف في Google عبر المتصفح، ولا يُحفظ أي تسجيل في المنصة. إن انقطع الاتصال أو لم يدعم المتصفح الصوت، يبقى الإدخال اليدوي متاحاً.</p>
+    <p class="text-sm mb-3" style="font-weight:800;border:1px dashed var(--c-warn);border-radius:.75rem;padding:.5rem .7rem;">العلامة من 0 إلى 10 بخطوة 0.25 فقط — مثل 8.25 و9.5؛ تُرفض 8.3 وأي قيمة فوق 10.</p>
+    <div id="dig-doc-meta" class="flex gap-2 flex-wrap mb-2"></div>
+    <div id="dig-sheet-switch" class="mb-3"></div>
+    <div class="flex items-center gap-2 flex-wrap mb-3">
+      <div class="dig-view-toggle" role="group" aria-label="طريقة العرض">
+        <button type="button" id="dig-view-table">جدول</button>
+        <button type="button" id="dig-view-cards">بطاقات</button>
+      </div>
+      <span class="muted text-sm">طريقة العرض على الشاشات الضيقة: البطاقات أسهل للإدخال باللمس.</span>
+    </div>
+    <div style="overflow-x:auto;" id="dig-table-wrap">
       <table class="data" id="dig-table"></table>
     </div>
+    <div id="dig-cards" class="hidden-i"></div>
+    <div id="dig-voice-log" class="mt-3"></div>
     <p class="muted text-sm mt-2">مدخلات الهوية الأربعة ثابتة لا تتغير — الرقم التعريفي المدرسي، الرقم، اللقب والاسم، تاريخ الميلاد — وهي مفتاح التلميذ في الجدول عبر كل الفصول والسنوات والشيتات، وتُكتب في الوثيقة الرسمية عند التصدير الجراحي. تُقبل الأرقام العربية والمشرقية (مثال: ٨٫٥). معدل التقويم المستمر = متوسط مكوّنات التقويم، ومعدل المادة = (معدل التقويم المستمر + الاختبار) ÷ 2 عند وجود اختبار. التقدير يُدرج آلياً من ملفات التقديرات الستة حسب مجال معدل المادة، ويمكن تعديله يدوياً قبل التصدير فيُثبَّت كما كتبته.</p>
   </div>
 </section>
@@ -1205,6 +1264,30 @@ function parseMark(v){
   if(isNaN(n)) return null;
   return Math.min(10, Math.max(0, n));
 }
+/* تطبيع مركزي لتاريخ الميلاد: يقبل تسلسل إكسيل وDate وYYYY-MM-DD وDD/MM/YYYY وDD-MM-YYYY
+   والأرقام المشرقية — ويعيد ISO (YYYY-MM-DD) فقط أو '' */
+function normalizeBirth(v){
+  if(v===null||v===undefined||v==='') return '';
+  if(v instanceof Date) return isNaN(v) ? '' : v.toISOString().slice(0,10);
+  if(typeof v === 'number'){ const s = excelSerialToDate(v); if(s) return s; }
+  let s = normalizeDigits(String(v)).trim();
+  if(!s) return '';
+  if(typeof v === 'number' || /^\d{5}(\.\d+)?$/.test(s)){ const ser = excelSerialToDate(parseFloat(s)); if(ser) return ser; }
+  let m = s.match(/^(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})/);
+  if(m) return m[1] + '-' + m[2].padStart(2,'0') + '-' + m[3].padStart(2,'0');
+  m = s.match(/^(\d{1,2})[-\/](\d{1,2})[-\/](\d{4})/);
+  if(m) return m[3] + '-' + m[2].padStart(2,'0') + '-' + m[1].padStart(2,'0');
+  return '';
+}
+/* معرّف صف مضمون التفرد: عدّاد متزايد + عشوائي (بدل Date.now وحده) */
+let digIdCounter = 0;
+function digNewId(prefix){
+  digIdCounter++;
+  let rnd = '';
+  try{ const a = new Uint32Array(2); crypto.getRandomValues(a); rnd = a[0].toString(36) + a[1].toString(36); }
+  catch(e){ rnd = Math.random().toString(36).slice(2,10); }
+  return (prefix||'R') + digIdCounter.toString(36) + '-' + rnd;
+}
 function excelSerialToDate(n){
   if(typeof n!=='number'||n<20000||n>80000) return '';
   const d = new Date(Math.round((n-25569)*86400*1000));
@@ -1305,24 +1388,24 @@ function defaultAppreciations(){
 }
 function sampleStudents(){
   const subs = defaultSubjects();
-  const clamp = v => Math.max(1, Math.min(10, +v.toFixed(2)));
+  const clamp = v => Math.max(1, Math.min(10, Math.round(v * 4) / 4));
   const mk = (base) => { const m={}; subs.forEach((s,i)=>{ m[s] = clamp(base + ((i*7)%3) - 1); }); return m; };
   const row = (id, num, name, birth, base) => {
     const comp = { oral: clamp(base + 0.5), reading: clamp(base), writing: clamp(base - 0.5), exam: clamp(base + 0.25) };
     const marks = mk(base);
     marks['اللغة العربية'] = +(((comp.oral + comp.reading + comp.writing) / 3 + comp.exam) / 2).toFixed(2);
     const store = {}; store[digCtxKey(defaultDigDoc())] = comp;
-    return { id, sid: '100000000' + num, num, name, birth, marks, comp: store, appr: {}, apprLock: {} };
+    return { id, sid: '100000000' + num, num, name, birth, marks, comp: store, appr: {}, apprLock: {}, isSample: true };
   };
   return [
-    row('EX-001', 1, 'تلميذ أول (مثال)', '2015-03-14', 8.4),
-    row('EX-002', 2, 'تلميذة ثانية (مثال)', '2015-07-02', 9.1),
-    row('EX-003', 3, 'تلميذ ثالث (مثال)', '2014-11-25', 6.3),
-    row('EX-004', 4, 'تلميذة رابعة (مثال)', '2015-01-19', 7.2),
-    row('EX-005', 5, 'تلميذ خامس (مثال)', '2015-09-08', 5.1),
-    row('EX-006', 6, 'تلميذة سادسة (مثال)', '2014-12-30', 9.6),
-    row('EX-007', 7, 'تلميذ سابع (مثال)', '2015-05-21', 4.2),
-    row('EX-008', 8, 'تلميذة ثامنة (مثال)', '2015-04-11', 7.8)
+    row('EX-001', 1, 'تلميذ أول (مثال)', '2015-03-14', 8.5),
+    row('EX-002', 2, 'تلميذة ثانية (مثال)', '2015-07-02', 9.25),
+    row('EX-003', 3, 'تلميذ ثالث (مثال)', '2014-11-25', 6.25),
+    row('EX-004', 4, 'تلميذة رابعة (مثال)', '2015-01-19', 7.25),
+    row('EX-005', 5, 'تلميذ خامس (مثال)', '2015-09-08', 5.0),
+    row('EX-006', 6, 'تلميذة سادسة (مثال)', '2014-12-30', 9.5),
+    row('EX-007', 7, 'تلميذ سابع (مثال)', '2015-05-21', 4.25),
+    row('EX-008', 8, 'تلميذة ثامنة (مثال)', '2015-04-11', 7.75)
   ];
 }
 function defaultSubjects(){
@@ -1341,7 +1424,7 @@ function defaultState(){
     org: { directorate: 'مديرية التربية لولاية خنشلة', school: 'مدرسة 08 ماي 45 أولاد رشاش', whatsapp: '' },
     teachers: [ {name:'أستاذ (مثال)', sections:['5أ1 (مثال)']}, {name:'أستاذة (مثال)', sections:['4أ2 (مثال)']} ],
     appreciations: defaultAppreciations(),
-    dig: { fileName:'', subjects: defaultSubjects(), rows: sampleStudents(), doc: defaultDigDoc(), docs: null, activeCtx: '' },
+    dig: { fileName:'', subjects: defaultSubjects(), rows: sampleStudents(), doc: defaultDigDoc(), docs: null, activeCtx: '', voiceLog: [], guideSeen: false },
     digMaps: {},
     exam: null,
     bank: [],
@@ -1413,8 +1496,13 @@ function toast(msg, opts){
   const el = document.createElement('div');
   el.className = 'toast' + (opts.error ? ' err' : '');
   const span = document.createElement('span'); span.textContent = msg; el.appendChild(span);
+  if(opts.details){
+    const d = document.createElement('button'); d.textContent = 'تفاصيل';
+    d.onclick = ()=>{ openModal('<div class="font-extrabold text-lg mb-2">تفاصيل</div><p class="text-sm" style="white-space:pre-wrap;line-height:1.9;">' + escapeHtml(opts.details) + '</p><div class="flex gap-2 mt-3"><button class="btn btn-brand" onclick="closeModal()">إغلاق</button></div>'); };
+    el.appendChild(d);
+  }
   if(opts.undo){
-    const b = document.createElement('button'); b.textContent = 'تراجع';
+    const b = document.createElement('button'); b.textContent = opts.undoLabel || 'تراجع';
     b.onclick = ()=>{ opts.undo(); dismiss(); };
     el.appendChild(b);
   }
@@ -1422,7 +1510,9 @@ function toast(msg, opts){
   const dismiss = ()=>{ el.remove(); };
   x.onclick = dismiss; el.appendChild(x);
   wrap.appendChild(el);
-  setTimeout(dismiss, opts.ms || (opts.error ? 8000 : 4500));
+  let ms = opts.ms || (opts.error ? 8000 : 4500);
+  if(opts.error) ms = Math.min(ms, 8000);
+  setTimeout(dismiss, ms);
   return el;
 }
 
@@ -1632,6 +1722,7 @@ function switchTab(tab){
     b.setAttribute('aria-selected', on ? 'true' : 'false');
   });
   if(tab==='dashboard') renderDashboard();
+  if(tab==='digitization' && state.dig && !state.dig.guideSeen) setTimeout(()=>{ try{ openDigGuide(); }catch(e){} }, 400);
   if(tab==='analytics') renderAnalytics();
   if(tab==='registrations') renderRegistrations();
   if(tab==='bank') renderBank();
@@ -2832,8 +2923,8 @@ const DIG_SLOT_DEFS = [
   { key:'contAvg', label:'معدل التقويم المستمر', computed:true, match:['تقويم مستمر','معدل التقويم'] },
   { key:'subjAvg', label:'معدل المادة', computed:true, match:['معدل المادة','معدل الماده'] },
   { key:'exam', label:'الاختبار', match:['اختبار','امتحان'] },
-  { key:'oral', label:'التعبير والتواصل الشفهي', match:['تعبير','تواصل','شفهي','شفوي'] },
-  { key:'reading', label:'القراءة والمحفوظات', match:['قراءة','محفوظات'] },
+  { key:'oral', label:'التعبير والتواصل الشفهي', match:['تعبير وتواصل','ت وت','تعبير','تواصل','شفهي','شفوي'] },
+  { key:'reading', label:'القراءة والمحفوظات', match:['قراءة ومحفوظات','ق مح','ق ومح','قراءة','محفوظات'] },
   { key:'writing', label:'الإنتاج الكتابي', match:['انتاج','كتابي'] },
   { key:'numbers', label:'الأعداد والحساب', match:['اعداد','حساب'] },
   { key:'measure', label:'المقادير والقياس', match:['مقادير','قياس'] },
@@ -2864,16 +2955,32 @@ function defaultDigDoc(){
   return { subject:'اللغة العربية', level:'السنة الخامسة', term:'الفصل الأول', schoolYear:'2025 - 2026', group:'فوج 1 (مثال)',
     comps:[ {key:'oral',label:'التعبير والتواصل الشفهي'}, {key:'reading',label:'القراءة والمحفوظات'}, {key:'writing',label:'الإنتاج الكتابي'}, {key:'exam',label:'الاختبار'} ] };
 }
-/* مفتاح سياق الشيت: المادة + المستوى + الفصل + الفوج — بيانات كل شيت تُحفظ منفصلة بهذا المفتاح */
+/* مفتاح سياق الشيت: المادة + المستوى + الفصل + الفوج + السنة الدراسية — بيانات كل شيت تُحفظ منفصلة بهذا المفتاح */
 function digCtxKey(doc){
-  return [doc.subject||'', doc.level||'', doc.term||'', doc.group||''].join('|');
+  return [doc.subject||'', doc.level||'', doc.term||'', doc.group||'', doc.schoolYear||''].join('|');
+}
+/* مفتاح الفوج للمطابقة المقيدة: المستوى + الفوج + السنة الدراسية */
+function digCohortKey(doc){
+  return [doc && doc.level||'', doc && doc.group||'', doc && doc.schoolYear||''].join('|');
+}
+function digRowInCohort(row, cohortKey){
+  if(!cohortKey) return true;
+  if(row._cohort && row._cohort === cohortKey) return true;
+  const stores = [row.comp||{}, row.appr||{}];
+  for(const st of stores){
+    for(const ctx of Object.keys(st)){
+      const d = (state.dig.docs||[]).find(x=> x.ctx === ctx);
+      if(d && digCohortKey(d) === cohortKey) return true;
+    }
+  }
+  return false;
 }
 function digEnsureDocs(){
   if(!state.dig.docs || !state.dig.docs.length){
     state.dig.docs = [ state.dig.doc ? JSON.parse(JSON.stringify(state.dig.doc)) : defaultDigDoc() ];
   }
   state.dig.docs.forEach(d=>{
-    if(!d.comps || !d.comps.length) d.comps = digDefaultCompKeys(d.subject).map(k=> ({ key:k, label:(digSlotDef(k)||{}).label || k }));
+    if(!d.comps) d.comps = [];
     d.ctx = digCtxKey(d);
   });
   if(!state.dig.activeCtx || !state.dig.docs.some(d=> d.ctx === state.dig.activeCtx)) state.dig.activeCtx = state.dig.docs[0].ctx;
@@ -2887,55 +2994,96 @@ function digSetActiveCtx(ctx){
   state.dig.activeCtx = ctx; state.dig.doc = d;
   if(digSession && digSession.sheets.some(s=> s.ctx === ctx)) digSession.activeCtx = ctx;
 }
-/* ترحيل بيانات قديمة كانت مخزَّنة بمفتاح اسم المادة وحده إلى مفاتيح سياق الشيتات */
+/* ترحيل بيانات قديمة: مفاتيح سياق بلا سنة دراسية (4 أجزاء) أو باسم المادة وحده تُرحَّل
+   إلى مفاتيح السياق الجديدة (5 أجزاء)، وتواريخ الميلاد تُطبَّع إلى ISO، والمعرّفات
+   القديمة غير الفريدة تُستبدل، وأرقام الصفوف الفاسدة تُعاد ترقيمها 1..N داخل كل فوج */
 function digMigrateLegacy(){
   digEnsureDocs();
+  if(!state.dig.voiceLog) state.dig.voiceLog = [];
+  if(state.dig.guideSeen === undefined) state.dig.guideSeen = false;
+  const seenIds = {};
   state.dig.rows.forEach(row=>{
+    if(row.isSample && row.comp){
+      /* بيانات مثال مخزنة من إصدار أقدم قد تخالف خطوة 0.25 — تُقاس عليها عند التحميل */
+      Object.values(row.comp).forEach(store=>{ if(store) Object.keys(store).forEach(k=>{ const v = parseMark(store[k]); if(v !== null) store[k] = Math.round(v * 4) / 4; }); });
+    }
     if(row.sid === undefined) row.sid = '';
+    row.birth = normalizeBirth(row.birth);
+    if(!row.id || seenIds[row.id]) row.id = digNewId('R');
+    seenIds[row.id] = true;
     ['comp','appr','apprLock'].forEach(field=>{
       const store = row[field]; if(!store) return;
       Object.keys(store).forEach(k=>{
-        if(k.includes('|')) return;
-        const doc = state.dig.docs.find(d=> d.subject === k) || Object.assign(defaultDigDoc(), { subject: k });
+        const parts = k.split('|');
+        if(parts.length === 5) return;
+        let doc = null;
+        if(parts.length === 4) doc = state.dig.docs.find(d=> [d.subject,d.level,d.term,d.group].join('|') === k);
+        if(!doc && !k.includes('|')) doc = state.dig.docs.find(d=> d.subject === k) || Object.assign(defaultDigDoc(), { subject: k });
+        if(!doc) return;
         const ctx = digCtxKey(doc);
         if(store[ctx] === undefined) store[ctx] = store[k];
+        if(ctx !== k) delete store[k];
       });
     });
   });
+  digRenumberRows();
+}
+/* إعادة ترقيم أرقام الصفوف الفاسدة: بصمة الفساد هي التكرار أو قيم غير صالحة
+   أو قفزات مضاعفة (1،3،5…79 لملف من 40 تلميذاً) — عندها يُعاد الترقيم 1..N بترتيب الأرقام الحالية */
+function digRenumberRows(){
+  const real = state.dig.rows.filter(r=> !r.isSample);
+  if(!real.length) return;
+  const nums = real.map(r=> parseInt(normalizeDigits(r.num),10));
+  if(nums.every((n,i)=> n === i + 1)) return;
+  const valid = nums.filter(n=> !isNaN(n));
+  const hasDup = new Set(valid).size !== valid.length;
+  const hasInvalid = nums.some(n=> isNaN(n) || n < 1);
+  const hasDoubleStep = Math.max(...valid) > real.length + 5;
+  if(!hasDup && !hasInvalid && !hasDoubleStep) return;
+  const order = real.map((r,i)=>({ r, n: isNaN(nums[i]) ? Number.MAX_SAFE_INTEGER : nums[i], i })).sort((a,b)=> (a.n - b.n) || (a.i - b.i));
+  order.forEach((o,idx)=>{ o.r.num = idx + 1; });
 }
 /* هوية التلميذ الثابتة: الرقم التعريفي المدرسي + الاسم واللقب + تاريخ الميلاد (+ الرقم) */
 function digNormId(v){
   return normalizeDigits(String(v===null||v===undefined ? '' : v)).replace(/[^0-9A-Za-z]/g,'').toUpperCase();
 }
-/* المطابقة بهوية التلميذ: الرقم التعريفي المدرسي أولاً، ثم الاسم + تاريخ الميلاد، ثم الاسم، ثم الرقم */
-function digFindRow(ident){
+/* المطابقة بهوية التلميذ — مقيدة بالفوج (المستوى + الفوج + السنة الدراسية):
+   الرقم التعريفي للهوية عموماً، أما الاسم+الميلاد والرقم فداخل الفوج فقط.
+   الاسم وحده لا يدمج أبداً: يعيد مرشحاً «يحتاج مراجعة». تعدد المرشحين = «غامض».
+   تعارض الرقم التعريفي على صف مطابق يُبلَّغ ولا يُتجاهل. صفوف المثال مستبعدة دائماً. */
+function digFindRow(ident, cohortKey){
+  const pool = state.dig.rows.filter(r=> !r.isSample);
   const sid = digNormId(ident.sid);
+  const withConflict = (row, how, status)=>{
+    if(row && sid && digNormId(row.sid) && digNormId(row.sid) !== sid)
+      return { row, how, status: 'conflict', conflict: true };
+    return { row, how, status };
+  };
   if(sid){
-    const bySid = state.dig.rows.find(r=> digNormId(r.sid) === sid);
-    if(bySid) return { row: bySid, how: 'بالرقم التعريفي المدرسي' };
+    const hits = pool.filter(r=> digNormId(r.sid) === sid);
+    if(hits.length === 1) return { row: hits[0], how: 'بالرقم التعريفي المدرسي', status: 'sid' };
+    if(hits.length > 1) return { row: null, how: '', status: 'ambiguous', candidates: hits };
   }
   const full = String(ident.name||'').trim();
-  const birth = String(ident.birth||'').trim();
+  const birth = normalizeBirth(ident.birth);
+  const inCohort = pool.filter(r=> digRowInCohort(r, cohortKey));
   if(full && birth){
-    const byNB = state.dig.rows.find(r=> digNormLabel(r.name) === digNormLabel(full) && String(r.birth||'').trim() === birth);
-    if(byNB) return { row: byNB, how: 'بالاسم وتاريخ الميلاد' };
+    const hits = inCohort.filter(r=> digNormLabel(r.name) === digNormLabel(full) && normalizeBirth(r.birth) === birth);
+    if(hits.length === 1) return withConflict(hits[0], 'بالاسم وتاريخ الميلاد', 'nb');
+    if(hits.length > 1) return { row: null, how: '', status: 'ambiguous', candidates: hits };
   }
   if(full){
-    const byName = state.dig.rows.find(r=> digNormLabel(r.name) === digNormLabel(full));
-    if(byName) return { row: byName, how: 'بالاسم' };
-    const parts = full.split(/\s+/);
-    if(parts.length > 1){
-      const swapped = parts.slice(1).join(' ') + ' ' + parts[0];
-      const bySwap = state.dig.rows.find(r=> digNormLabel(r.name) === digNormLabel(swapped));
-      if(bySwap) return { row: bySwap, how: 'بالاسم' };
-    }
+    const hits = inCohort.filter(r=> digNormLabel(r.name) === digNormLabel(full));
+    if(hits.length === 1) return { row: null, how: 'بالاسم فقط', status: 'nameonly', candidate: hits[0] };
+    if(hits.length > 1) return { row: null, how: '', status: 'ambiguous', candidates: hits };
   }
   const numInt = parseInt(normalizeDigits(ident.num), 10);
   if(!isNaN(numInt)){
-    const byNum = state.dig.rows.find(r=> r.num === numInt);
-    if(byNum) return { row: byNum, how: 'بالرقم' };
+    const hits = inCohort.filter(r=> parseInt(normalizeDigits(r.num),10) === numInt);
+    if(hits.length === 1) return withConflict(hits[0], 'بالرقم', 'num');
+    if(hits.length > 1) return { row: null, how: '', status: 'ambiguous', candidates: hits };
   }
-  return { row: null, how: '' };
+  return { row: null, how: '', status: 'none' };
 }
 function digMapKey(subject, level){ return String(subject||'') + '|' + String(level||''); }
 function digDefaultCompKeys(subject){
@@ -2995,40 +3143,99 @@ function digAutoAppreciations(){
 }
 
 /* ---------- عرض الجدول والجلسة ---------- */
+let digFileInfoFull = '';
+let digFilterType = '', digFilterYear = '', digFilterTerm = '';
+function digDocType(doc){
+  const keys = (doc.comps||[]).map(c=> c.key);
+  const hasExam = keys.includes('exam');
+  const others = keys.filter(k=> k !== 'exam');
+  if(hasExam && others.length) return { k:'cont', label:'بتقويم مستمر' };
+  if(hasExam) return { k:'examonly', label:'اختبار فقط' };
+  return { k:'single', label:'علامة واحدة' };
+}
+function digCtxValueCount(ctx){
+  return state.dig.rows.filter(r=> r.comp && r.comp[ctx] && Object.values(r.comp[ctx]).some(v=> v !== '' && v !== null && v !== undefined)).length;
+}
+function digCtxLinkedCount(ctx){
+  return state.dig.rows.filter(r=> r.comp && Object.prototype.hasOwnProperty.call(r.comp, ctx)).length;
+}
 function renderDigSession(){
   const info = $('#dig-file-info');
   if(info){
     if(digSession){
       const names = digSession.sheets.map(s=> '«' + s.sheetName + '» (' + s.docLabel + ')').join('، ');
-      info.textContent = 'الوثيقة في ذاكرة الجلسة فقط: ' + digSession.fileName + ' — ' + digSession.sheets.length + ' ورقة معالَجة وبيانات كل ورقة محفوظة منفصلة: ' + names + '. لن تُحفظ ولن تُغيَّر؛ عند التصدير تُكتب خلايا الهوية والعلامات والتقديرات فقط في كل ورقة في موضعها.';
+      digFileInfoFull = 'الوثيقة في ذاكرة الجلسة فقط: ' + digSession.fileName + ' — ' + digSession.sheets.length + ' ورقة معالَجة وبيانات كل ورقة محفوظة منفصلة: ' + names + '. لن تُحفظ ولن تُغيَّر؛ عند التصدير تُكتب خلايا الهوية والعلامات والتقديرات فقط في كل ورقة في موضعها.';
+      info.innerHTML = '<span>وثيقة في الجلسة: ' + escapeHtml(digSession.fileName) + ' — ' + digSession.sheets.length + ' أوراق معالَجة.</span> <button type="button" class="btn btn-ghost" id="dig-file-info-btn" style="min-height:36px;padding:.15rem .6rem;">تفاصيل</button>';
+      const b = $('#dig-file-info-btn'); if(b) b.onclick = ()=> toast('تفاصيل الوثيقة', { details: digFileInfoFull });
     } else {
+      digFileInfoFull = '';
       info.textContent = 'لا توجد وثيقة في ذاكرة الجلسة — تُعرض بيانات وهمية موسومة «(مثال)» للتجربة.';
     }
   }
+  const cs = $('#dig-clear-samples');
+  if(cs) cs.classList.toggle('hidden-i', !state.dig.rows.some(r=> r.isSample));
+  const doc = digDoc();
   const meta = $('#dig-doc-meta');
   if(meta){
-    const doc = digDoc();
+    const linked = digCtxLinkedCount(doc.ctx);
+    const sheet = digSession ? digSession.sheets.find(s=> s.ctx === doc.ctx) : null;
+    const linkedTxt = sheet ? (Object.keys(sheet.rowOf||{}).length + ' صفاً مربوطاً من ' + state.dig.rows.length) : (linked + ' تلميذاً مرتبطاً بهذا الشيت');
     meta.innerHTML =
-      '<span class="chip">المادة: ' + escapeHtml(doc.subject||'—') + '</span>' +
-      '<span class="chip">المستوى: ' + escapeHtml(doc.level||'—') + '</span>' +
-      '<span class="chip">' + escapeHtml(doc.term||'—') + '</span>' +
-      '<span class="chip">السنة الدراسية: ' + escapeHtml(doc.schoolYear||'—') + '</span>' +
-      '<span class="chip">الفوج التربوي: ' + escapeHtml(doc.group||'—') + '</span>' +
-      (doc.sheetName ? '<span class="chip">ورقة الملف: «' + escapeHtml(doc.sheetName) + '»</span>' : '') +
-      (digSession ? '<span class="chip">جلسة ملف رسمي نشطة — التصدير الجراحي متاح لكل الأوراق المعالَجة</span>' : '<span class="chip">وضع يدوي / مثال — استورد الوثيقة الرسمية للتصدير الجراحي</span>');
+      '<span class="chip" style="font-size:.82rem;padding:.35rem .8rem;">' + escapeHtml(doc.subject||'—') + ' · ' + escapeHtml(doc.level||'—') + ' · ' + escapeHtml(doc.term||'—') + ' · ' + escapeHtml(doc.group||'—') + ' · ' + linkedTxt + '</span>' +
+      (doc.incomplete ? '<span class="chip" style="border-color:var(--c-danger);color:var(--c-danger);">بيانات ناقصة — أكّد المادة والمستوى والفوج من «ربط الأعمدة» قبل المعالجة ⚠</span>' : '') +
+      (!(doc.comps||[]).length ? '<span class="chip" style="border-color:var(--c-warn);color:var(--c-warn);">لم تُكتشف أعمدة علامات — اربط الأعمدة</span>' : '') +
+      (digSession ? '<span class="chip">جلسة ملف رسمي نشطة</span>' : '<span class="chip">وضع يدوي / مثال</span>');
   }
   const sw = $('#dig-sheet-switch');
   if(sw){
-    const docs = digEnsureDocs();
-    if(docs.length > 1 || digSession){
-      sw.innerHTML = '<span class="muted text-sm font-bold">الشيتات (كل شيت بمادته وبياناته المنفصلة):</span>' + docs.map(d=>
-        '<button type="button" class="chip" data-dig-ctx="' + escapeHtml(d.ctx) + '" style="cursor:pointer;min-height:40px;' + (d.ctx === state.dig.activeCtx ? 'background:var(--c-brand);color:#fff;border-color:var(--c-brand);' : '') + '">' +
+    const docs = digEnsureDocs().slice().sort((a,b)=>{
+      const ia = DIG_SUBJECTS.indexOf(a.subject), ib = DIG_SUBJECTS.indexOf(b.subject);
+      return (ia<0?99:ia) - (ib<0?99:ib) || String(a.level).localeCompare(String(b.level)) || String(a.term).localeCompare(String(b.term)) || String(a.group).localeCompare(String(b.group));
+    });
+    const years = Array.from(new Set(docs.map(d=> d.schoolYear||'')));
+    const terms = Array.from(new Set(docs.map(d=> d.term||'')));
+    const filtered = docs.filter(d=>
+      (!digFilterType || digDocType(d).k === digFilterType) &&
+      (!digFilterYear || (d.schoolYear||'') === digFilterYear) &&
+      (!digFilterTerm || (d.term||'') === digFilterTerm));
+    const opts = filtered.map(d=>{
+      const ty = digDocType(d);
+      const compLabels = (d.comps||[]).map(c=> c.label).join('، ');
+      return '<option value="' + escapeHtml(d.ctx) + '"' + (d.ctx === state.dig.activeCtx ? ' selected' : '') + '>' +
         escapeHtml(d.subject||'—') + ' · ' + escapeHtml(d.level||'') + ' · ' + escapeHtml(d.term||'') + ' · ' + escapeHtml(d.group||'') +
-        (d.sheetName ? ' · ورقة «' + escapeHtml(d.sheetName) + '»' : '') + '</button>').join('');
-      $$('#dig-sheet-switch [data-dig-ctx]').forEach(b=> b.onclick = ()=>{ digSetActiveCtx(b.dataset.digCtx); markDirty(); renderDigTable(); });
-    } else sw.innerHTML = '';
+        ' — [' + ty.label + '] — ' + (d.comps||[]).length + ' مكوّنات' + (compLabels ? ' (' + escapeHtml(compLabels) + ')' : '') +
+        ' — ' + digCtxValueCount(d.ctx) + ' تلميذاً</option>';
+    }).join('');
+    sw.innerHTML =
+      '<div class="flex gap-2 flex-wrap items-end">' +
+      '<div><label class="lbl" for="dig-f-type">النوع</label><select class="inp" id="dig-f-type" style="width:auto;"><option value="">الكل</option><option value="cont"' + (digFilterType==='cont'?' selected':'') + '>بتقويم مستمر</option><option value="examonly"' + (digFilterType==='examonly'?' selected':'') + '>اختبار فقط</option><option value="single"' + (digFilterType==='single'?' selected':'') + '>علامة واحدة</option></select></div>' +
+      '<div><label class="lbl" for="dig-f-year">السنة الدراسية</label><select class="inp" id="dig-f-year" style="width:auto;"><option value="">الكل</option>' + years.map(y=>'<option value="' + escapeHtml(y) + '"' + (digFilterYear===y?' selected':'') + '>' + escapeHtml(y||'—') + '</option>').join('') + '</select></div>' +
+      '<div><label class="lbl" for="dig-f-term">الفصل</label><select class="inp" id="dig-f-term" style="width:auto;"><option value="">الكل</option>' + terms.map(tm=>'<option value="' + escapeHtml(tm) + '"' + (digFilterTerm===tm?' selected':'') + '>' + escapeHtml(tm||'—') + '</option>').join('') + '</select></div>' +
+      '<div style="flex:1;min-width:230px;"><label class="lbl" for="dig-doc-select">المادة / الشيت</label><select class="inp" id="dig-doc-select">' + (opts || '<option value="">لا شيت يطابق المرشحات</option>') + '</select></div>' +
+      '</div>' +
+      '<div class="muted text-sm mt-1" id="dig-active-comps">' + ((doc.comps||[]).length ? 'مكوّنات الشيت النشط: ' + doc.comps.map(c=> escapeHtml(c.label)).join(' · ') + ' — نوعه: ' + digDocType(doc).label : 'الشيت النشط بلا مكوّنات مكتشفة.') + '</div>';
+    const ft = $('#dig-f-type'), fy = $('#dig-f-year'), fm = $('#dig-f-term'), sel = $('#dig-doc-select');
+    if(ft) ft.onchange = ()=>{ digFilterType = ft.value; renderDigTable(); };
+    if(fy) fy.onchange = ()=>{ digFilterYear = fy.value; renderDigTable(); };
+    if(fm) fm.onchange = ()=>{ digFilterTerm = fm.value; renderDigTable(); };
+    if(sel) sel.onchange = ()=>{ if(sel.value){ digSetActiveCtx(sel.value); markDirty(); renderDigTable(); } };
   }
 }
+function digViewMode(){
+  const saved = (()=>{ try{ return localStorage.getItem('digViewMode'); }catch(e){ return null; } })();
+  if(saved === 'table' || saved === 'cards') return saved;
+  return window.innerWidth <= 640 ? 'cards' : 'table';
+}
+function digSetViewMode(m){
+  try{ localStorage.setItem('digViewMode', m); }catch(e){}
+  renderDigTable();
+}
+function digSidShort(sid){
+  const s = String(sid||'');
+  if(s.length <= 10) return s;
+  return s.slice(0,4) + '…' + s.slice(-4);
+}
+const DIG_SHORT_LABELS = { oral:'شفهي', reading:'قراءة', writing:'كتابي', exam:'اختبار', numbers:'أعداد', measure:'قياس', data:'معطيات', geometry:'هندسة', mark:'علامة' };
 function renderDigTable(){
   renderDigSession();
   const table = $('#dig-table');
@@ -3036,64 +3243,535 @@ function renderDigTable(){
   const ctx = doc.ctx;
   const comps = doc.comps || [];
   const hasExam = comps.some(c=> c.key==='exam');
+  const hasCont = comps.some(c=> c.key !== 'exam');
+  const showCont = hasExam && hasCont;
+  const mobile = window.innerWidth <= 640;
   const q = normalizeDigits($('#dig-search').value||'').toLowerCase();
   const rows = state.dig.rows.filter(r=> !q || r.name.toLowerCase().includes(q) || String(r.id).toLowerCase().includes(q) || String(r.num||'').includes(q) || String(r.sid||'').toLowerCase().includes(q));
-  $('#dig-count').textContent = rows.length + ' تلميذاً';
-  let html = '<thead><tr><th>الرقم</th><th>الرقم التعريفي المدرسي</th><th>اللقب والاسم</th><th>تاريخ الميلاد</th>' +
-    comps.map(c=>'<th>' + escapeHtml(c.label) + ' /10</th>').join('') +
-    (hasExam ? '<th>معدل التقويم المستمر</th>' : '') +
+  const linkedCount = digCtxLinkedCount(ctx);
+  $('#dig-count').textContent = linkedCount + ' تلميذاً في هذا الشيت';
+  const totalChip = $('#dig-count-total');
+  if(totalChip){
+    const cohorts = new Set(state.dig.docs.map(d=> digCohortKey(d)));
+    const uniq = state.dig.rows.filter(r=> !r.isSample).length;
+    if(cohorts.size > 1){ totalChip.textContent = 'الإجمالي: ' + uniq; totalChip.classList.remove('hidden-i'); }
+    else totalChip.classList.add('hidden-i');
+  }
+  const mode = digViewMode();
+  const vt = $('#dig-view-table'), vc = $('#dig-view-cards');
+  if(vt) vt.classList.toggle('active', mode === 'table');
+  if(vc) vc.classList.toggle('active', mode === 'cards');
+  $('#dig-table-wrap').classList.toggle('hidden-i', mode !== 'table');
+  $('#dig-cards').classList.toggle('hidden-i', mode !== 'cards');
+  const markCell = (r, c, comp)=>{
+    const val = comp[c.key] ?? '';
+    return '<span style="display:inline-flex;gap:.25rem;align-items:center;"><input class="inp dig-mark-inp" inputmode="decimal" data-row="' + escapeHtml(r.id) + '" data-comp="' + escapeHtml(c.key) + '" value="' + escapeHtml(val) + '" placeholder="0–10" title="' + DIG_MARK_RULE + '">'
+      + '<button type="button" class="dig-mic-btn dig-mic-cell" data-mic-row="' + escapeHtml(r.id) + '" data-mic-comp="' + escapeHtml(c.key) + '" title="إملاء صوتي لهذه الخلية" aria-label="إملاء صوتي">🎙</button></span>';
+  };
+  let html = '<thead><tr><th class="dig-stick-num">الرقم</th><th>الرقم التعريفي المدرسي</th><th class="dig-stick-name">اللقب والاسم</th><th>تاريخ الميلاد</th>' +
+    comps.map(c=>'<th title="' + escapeHtml(c.label) + '">' + escapeHtml(mobile && DIG_SHORT_LABELS[c.key] ? DIG_SHORT_LABELS[c.key] : c.label) + ' /10</th>').join('') +
+    (showCont ? '<th>معدل التقويم المستمر</th>' : '') +
     '<th>معدل المادة</th><th>التقدير والملاحظة</th><th></th></tr></thead><tbody>';
   rows.forEach(r=>{
     const comp = (r.comp||{})[ctx] || {};
     const ca = digContAvg(r, ctx);
     const avg = digSubjAvg(r, ctx);
     const birthVal = /^\d{4}-\d{2}-\d{2}$/.test(r.birth||'') ? r.birth : '';
-    html += '<tr><td>' + escapeHtml(r.num!==undefined && r.num!=='' ? r.num : r.id) + '</td>' +
-      '<td><input class="inp" style="min-width:140px;" data-row="' + escapeHtml(r.id) + '" data-f="sid" value="' + escapeHtml(r.sid||'') + '" placeholder="الرقم التعريفي" title="الرقم التعريفي المدرسي — مدخل هوية ثابت يُرحَّل ويُكتب في الوثيقة الرسمية"></td>' +
-      '<td><input class="inp" data-row="' + escapeHtml(r.id) + '" data-f="name" value="' + escapeHtml(r.name) + '"></td>' +
+    const sidLong = String(r.sid||'').length > 10;
+    html += '<tr data-dig-row="' + escapeHtml(r.id) + '"><td class="dig-stick-num">' + escapeHtml(r.num!==undefined && r.num!=='' ? r.num : r.id) + '</td>' +
+      '<td>' + (sidLong ? '<span class="dig-sid-short" data-sid-toggle="' + escapeHtml(r.id) + '" title="' + escapeHtml(r.sid) + '">' + escapeHtml(digSidShort(r.sid)) + '</span>' : '') +
+      '<input class="inp' + (sidLong ? ' hidden-i' : '') + '" style="min-width:120px;" data-row="' + escapeHtml(r.id) + '" data-f="sid" value="' + escapeHtml(r.sid||'') + '" placeholder="الرقم التعريفي" title="الرقم التعريفي المدرسي — مدخل هوية ثابت يُرحَّل ويُكتب في الوثيقة الرسمية"></td>' +
+      '<td class="dig-stick-name"><input class="inp dig-name-inp" data-row="' + escapeHtml(r.id) + '" data-f="name" value="' + escapeHtml(r.name) + '" title="' + escapeHtml(r.name) + '"></td>' +
       '<td><input class="inp" type="date" data-row="' + escapeHtml(r.id) + '" data-f="birth" value="' + birthVal + '"></td>' +
-      comps.map(c=>'<td><input class="inp" inputmode="decimal" style="min-width:74px;" data-row="' + escapeHtml(r.id) + '" data-comp="' + escapeHtml(c.key) + '" value="' + (comp[c.key] ?? '') + '"></td>').join('') +
-      (hasExam ? '<td data-ca><b>' + (ca===null?'—':fmt(ca)) + '</b></td>' : '') +
+      comps.map(c=>'<td>' + markCell(r, c, comp) + '</td>').join('') +
+      (showCont ? '<td data-ca><b>' + (ca===null?'—':fmt(ca)) + '</b></td>' : '') +
       '<td data-avg><b>' + (avg===null?'—':fmt(avg)) + '</b></td>' +
-      '<td><input class="inp" style="min-width:170px;" data-row="' + escapeHtml(r.id) + '" data-f="appr" value="' + escapeHtml(digApprOf(r, ctx)) + '" title="يُدرج آلياً من ملفات التقديرات — تعديلك هنا يثبّته"></td>' +
+      '<td><input class="inp dig-appr-inp" style="min-width:170px;" data-row="' + escapeHtml(r.id) + '" data-f="appr" value="' + escapeHtml(digApprOf(r, ctx)) + '" title="يُدرج آلياً من ملفات التقديرات — تعديلك هنا يثبّته"></td>' +
       '<td><button class="icon-btn" data-del-row="' + escapeHtml(r.id) + '" title="حذف التلميذ" aria-label="حذف التلميذ">✕</button></td></tr>';
   });
   html += '</tbody>';
   table.innerHTML = rows.length ? html : '<tbody><tr><td>لا توجد بيانات — استورد الوثيقة الرسمية أو أضف تلميذاً يدوياً.</td></tr></tbody>';
-  $$('#dig-table input').forEach(inp=>{
+  /* وضع البطاقات */
+  const cardsEl = $('#dig-cards');
+  if(cardsEl){
+    cardsEl.innerHTML = rows.length ? rows.map(r=>{
+      const comp = (r.comp||{})[ctx] || {};
+      const ca = digContAvg(r, ctx);
+      const avg = digSubjAvg(r, ctx);
+      const birthVal = /^\d{4}-\d{2}-\d{2}$/.test(r.birth||'') ? r.birth : '';
+      return '<div class="dig-card" data-dig-row="' + escapeHtml(r.id) + '">' +
+        '<div class="flex items-start gap-2 mb-2"><span class="chip">' + escapeHtml(r.num!==undefined && r.num!=='' ? r.num : r.id) + '</span>' +
+        '<div style="flex:1;min-width:0;"><div class="dig-card-name">' + escapeHtml(r.name) + '</div>' +
+        '<div class="muted text-sm">' + (r.sid ? 'تعريفي: <span class="dig-sid-short" title="' + escapeHtml(r.sid) + '">' + escapeHtml(digSidShort(r.sid)) + '</span>' : 'بلا رقم تعريفي') + (r.birth ? ' · الميلاد: ' + escapeHtml(r.birth) : '') + '</div></div>' +
+        '<button class="icon-btn dig-del-btn" data-del-row="' + escapeHtml(r.id) + '" title="حذف التلميذ" aria-label="حذف التلميذ">✕</button></div>' +
+        '<div class="dig-card-grid">' +
+        '<label>الرقم التعريفي المدرسي<input class="inp" data-row="' + escapeHtml(r.id) + '" data-f="sid" value="' + escapeHtml(r.sid||'') + '" placeholder="الرقم التعريفي"></label>' +
+        '<label>تاريخ الميلاد<input class="inp" type="date" data-row="' + escapeHtml(r.id) + '" data-f="birth" value="' + birthVal + '"></label>' +
+        '<label style="grid-column:1/-1;">اللقب والاسم<input class="inp" data-row="' + escapeHtml(r.id) + '" data-f="name" value="' + escapeHtml(r.name) + '" title="' + escapeHtml(r.name) + '"></label>' +
+        comps.map(c=>'<label>' + escapeHtml(c.label) + '<span style="display:flex;gap:.3rem;"><input class="inp" inputmode="decimal" style="flex:1;" data-row="' + escapeHtml(r.id) + '" data-comp="' + escapeHtml(c.key) + '" value="' + escapeHtml(comp[c.key] ?? '') + '" placeholder="0–10" title="' + DIG_MARK_RULE + '"><button type="button" class="dig-mic-btn dig-mic-cell" data-mic-row="' + escapeHtml(r.id) + '" data-mic-comp="' + escapeHtml(c.key) + '" title="إملاء صوتي لهذه الخلية" aria-label="إملاء صوتي">🎙</button></span></label>').join('') +
+        '</div>' +
+        '<div class="flex gap-2 flex-wrap mt-2 text-sm">' +
+        (showCont ? '<span data-ca>معدل التقويم: <b>' + (ca===null?'—':fmt(ca)) + '</b></span>' : '') +
+        '<span data-avg>معدل المادة: <b>' + (avg===null?'—':fmt(avg)) + '</b></span></div>' +
+        '<label class="block mt-2" style="font-size:.75rem;font-weight:700;color:var(--c-muted);">التقدير والملاحظة<input class="inp" data-row="' + escapeHtml(r.id) + '" data-f="appr" value="' + escapeHtml(digApprOf(r, ctx)) + '"></label>' +
+        '</div>';
+    }).join('') : '<p class="muted text-sm">لا توجد بيانات — استورد الوثيقة الرسمية أو أضف تلميذاً يدوياً.</p>';
+  }
+  bindDigInputs($('#dig-table-wrap'));
+  bindDigInputs($('#dig-cards'));
+  $$('#dig-table [data-sid-toggle], #dig-cards [data-sid-toggle]').forEach(sp=>{
+    sp.onclick = ()=>{
+      const inp = sp.parentElement.querySelector('input[data-f="sid"]');
+      if(inp){ sp.classList.add('hidden-i'); inp.classList.remove('hidden-i'); inp.focus(); inp.select && inp.select(); }
+    };
+  });
+  $$('#dig-table input[data-f="sid"], #dig-cards input[data-f="sid"]').forEach(inp=>{
+    inp.addEventListener('blur', ()=>{
+      const sp = inp.parentElement.querySelector('[data-sid-toggle]');
+      if(sp && String(inp.value||'').length > 10){ sp.textContent = digSidShort(inp.value); sp.title = inp.value; sp.classList.remove('hidden-i'); inp.classList.add('hidden-i'); }
+    });
+  });
+  renderDigVoiceLog();
+}
+/* ربط مدخلات الجدول والبطاقات بمسار واحد: العلامات عبر digApplyMark حصراً */
+function bindDigInputs(scope){
+  if(!scope) return;
+  const doc = digDoc(); const ctx = doc.ctx;
+  $$('input', scope).forEach(inp=>{
+    if(inp.dataset.boundDig) return; inp.dataset.boundDig = '1';
     inp.onchange = ()=>{
       const row = state.dig.rows.find(r=> String(r.id) === inp.dataset.row); if(!row) return;
       if(inp.dataset.comp){
-        const comp = digCompOf(row, ctx);
-        const v = parseMark(inp.value);
-        if(v===null) delete comp[inp.dataset.comp]; else comp[inp.dataset.comp] = v;
-        digSyncRow(row, ctx);
+        const res = digApplyMark(row, ctx, inp.dataset.comp, inp.value);
+        if(!res.ok){
+          const comp = (row.comp||{})[ctx] || {};
+          inp.value = comp[inp.dataset.comp] ?? '';
+          inp.style.borderColor = 'var(--c-danger)';
+          setTimeout(()=>{ inp.style.borderColor = ''; }, 2500);
+          toast(digMarkRejectMsg(res.chk), { error:true });
+          return;
+        }
+        inp.value = res.newVal === '' ? '' : res.newVal;
       }
-      else if(inp.dataset.f === 'name') row.name = inp.value.trim();
-      else if(inp.dataset.f === 'sid') row.sid = inp.value.trim();
-      else if(inp.dataset.f === 'birth') row.birth = inp.value;
+      else if(inp.dataset.f === 'name'){ row.name = inp.value.trim(); markDirty(); }
+      else if(inp.dataset.f === 'sid'){ row.sid = inp.value.trim(); markDirty(); }
+      else if(inp.dataset.f === 'birth'){ row.birth = normalizeBirth(inp.value); markDirty(); }
       else if(inp.dataset.f === 'appr'){
         if(!row.appr) row.appr = {};
         if(!row.apprLock) row.apprLock = {};
         row.appr[ctx] = inp.value.trim();
         row.apprLock[ctx] = true;
+        markDirty();
       }
-      markDirty();
-      const tr = inp.closest('tr'); if(!tr) return;
-      const caEl = tr.querySelector('[data-ca]'); if(caEl){ const ca = digContAvg(row, ctx); caEl.innerHTML = '<b>' + (ca===null?'—':fmt(ca)) + '</b>'; }
-      const avgEl = tr.querySelector('[data-avg]'); if(avgEl){ const avg = digSubjAvg(row, ctx); avgEl.innerHTML = '<b>' + (avg===null?'—':fmt(avg)) + '</b>'; }
-      if(inp.dataset.comp){ const ap = tr.querySelector('input[data-f="appr"]'); if(ap && !(row.apprLock||{})[ctx]) ap.value = digApprOf(row, ctx); }
     };
   });
-  $$('#dig-table [data-del-row]').forEach(b=> b.onclick = async ()=>{
-    const row = state.dig.rows.find(r=> String(r.id) === b.dataset.delRow); if(!row) return;
-    if(await confirmAction('حذف تلميذ من جدول الرقمنة', row.name + ' (' + row.id + ')')){
-      const idx = state.dig.rows.indexOf(row);
-      state.dig.rows.splice(idx,1);
-      markDirty(); renderDigTable();
-      toast('حُذف التلميذ ' + row.name + '.', { undo: ()=>{ state.dig.rows.splice(idx,0,row); markDirty(); renderDigTable(); }, ms:8000 });
+  $$('[data-del-row]', scope).forEach(b=>{
+    if(b.dataset.boundDig) return; b.dataset.boundDig = '1';
+    b.onclick = async ()=>{
+      const row = state.dig.rows.find(r=> String(r.id) === b.dataset.delRow); if(!row) return;
+      if(await confirmAction('حذف تلميذ من جدول الرقمنة', row.name + ' (' + row.id + ')')){
+        const idx = state.dig.rows.indexOf(row);
+        state.dig.rows.splice(idx,1);
+        markDirty(); renderDigTable();
+        toast('حُذف التلميذ ' + row.name + '.', { undo: ()=>{ state.dig.rows.splice(idx,0,row); markDirty(); renderDigTable(); }, ms:8000 });
+      }
+    };
+  });
+  $$('.dig-mic-cell', scope).forEach(b=>{
+    if(b.dataset.boundDig) return; b.dataset.boundDig = '1';
+    if(!DIG_VOICE_SUPPORTED){ b.classList.add('hidden-i'); return; }
+    b.onclick = ()=> digVoiceCell(b.dataset.micRow, b.dataset.micComp, b);
+  });
+}
+/* مسح صفوف المثال (بعد تأكيد) — تُستبعد أصلاً من العدّاد والمطابقة والتصدير */
+async function digClearSamples(silent){
+  const n = state.dig.rows.filter(r=> r.isSample).length;
+  if(!n) return false;
+  if(!silent){
+    const ok = await confirmAction('مسح بيانات المثال', n + ' صفوف موسومة «(مثال)» — تُحذف نهائياً من الجدول ولا تمسّ أي بيانات حقيقية.', 'مسح بيانات المثال');
+    if(!ok) return false;
+  }
+  state.dig.rows = state.dig.rows.filter(r=> !r.isSample);
+  markDirty(); renderDigTable();
+  return true;
+}
+
+
+/* ================= الإدخال الصوتي للعلامات (Chrome + إنترنت — لغة الإملاء: الفصحى ar-SA) =================
+   الصوت يُرسل إلى خدمة التعرف في Google عبر المتصفح، ولا يُحفظ أي تسجيل في المنصة.
+   كل عملية صوتية تمرّ ببطاقة تأكيد قبل أي كتابة، وبالفاحص الموحد، وبدالة digApplyMark. */
+const DIG_VOICE_SUPPORTED = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
+function digVoiceErrToast(err){
+  if(err === 'network') toast('انقطع الاتصال — توقف التعرف الصوتي. أعد المحاولة عند عودة الإنترنت، أو أدخل العلامة يدوياً.', {error:true});
+  else if(err === 'not-allowed'){
+    toast('رُفض إذن الميكروفون — فعّله من إعدادات الموقع في Chrome ثم أعد المحاولة، أو أدخل العلامة يدوياً.', {error:true});
+    const note = $('#dig-voice-note'); if(note) note.textContent = 'رُفض إذن الميكروفون — فعّله من إعدادات الموقع في Chrome ثم أعد المحاولة، أو أدخل العلامة يدوياً.';
+  }
+  else if(err === 'no-speech') toast('لم أسمع شيئاً — أعد الإملاء بصوت أوضح.', {error:true});
+  else if(err === 'unsupported') toast('الإدخال الصوتي غير متاح في هذا المتصفح — استعمل Chrome على Android، والإدخال اليدوي يعمل كالمعتاد.', {error:true});
+  else if(err === 'aborted') return;
+  else toast('تعذّر التعرف الصوتي — أدخل العلامة يدوياً أو أعد المحاولة.', {error:true});
+}
+/* محلّل الأرقام المنطوقة: أرقام مباشرة، كلمات صفر…عشرة، كسور ملحقة، صيغة «فاصلة»، أعشار */
+function digParseSpokenNumber(text){
+  if(!text) return null;
+  const s = normalizeDigits(String(text)).trim();
+  const words = {'صفر':0,'واحد':1,'واحدة':1,'احد':1,'اثنان':2,'اثنين':2,'اثنتان':2,'ثلاثة':3,'ثلاث':3,'اربعة':4,'أربعة':4,'اربع':4,'أربع':4,'خمسة':5,'خمس':5,'ستة':6,'ست':6,'سبعة':7,'سبع':7,'ثمانية':8,'ثماني':8,'تسعة':9,'تسع':9,'عشرة':10,'عشر':10};
+  const wordVal = w => (w in words) ? words[w] : null;
+  const fIdx = s.search(/فاصلة|نقطة/);
+  if(fIdx >= 0){
+    const before = s.slice(0, fIdx).trim();
+    const after = s.slice(fIdx).replace(/فاصلة|نقطة/,'').trim();
+    let intPart = null;
+    const bm = before.match(/(\d+(?:\.\d+)?)\s*$/);
+    if(bm) intPart = parseFloat(bm[1]);
+    else { const bw = before.split(/\s+/).filter(Boolean).pop(); intPart = bw ? wordVal(bw) : null; }
+    let fracDigits = '';
+    after.split(/\s+/).forEach(tok=>{
+      if(/^\d+$/.test(tok)) fracDigits += tok;
+      else { const wv = wordVal(tok); if(wv !== null && wv < 10) fracDigits += String(wv); }
+    });
+    if(intPart !== null && fracDigits) return parseFloat(intPart + '.' + fracDigits);
+    if(intPart !== null) return intPart;
+    return null;
+  }
+  const tm = s.match(/(ثلاثة|ثلاث|اثنان|اثنين|اربعة|أربعة|خمسة|ستة|سبعة|ثمانية|تسعة|واحد|\d)\s*أعشار/);
+  if(tm){
+    let base = null;
+    const stripped = s.replace(tm[0], ' ');
+    const dm0 = stripped.match(/(\d+(?:\.\d+)?)/);
+    if(dm0) base = parseFloat(dm0[1]);
+    else for(const tok of stripped.split(/\s+/)){ const wv = wordVal(tok); if(wv !== null){ base = wv; break; } }
+    const tenth = /^\d$/.test(tm[1]) ? parseInt(tm[1],10) : wordVal(tm[1]);
+    if(base !== null && tenth !== null) return base + tenth / 10;
+  }
+  let frac = 0, neg = false, t2 = s;
+  if(/إلا\s*ربع|الا\s*ربع/.test(t2)){ neg = true; frac = 0.25; t2 = t2.replace(/إلا\s*ربع|الا\s*ربع/g,' '); }
+  else if(/ثلاثة\s*أرباع|ثلاث\s*ارباع|ثلاثة\s*ارباع/.test(t2)){ frac = 0.75; t2 = t2.replace(/ثلاثة\s*أرباع|ثلاث\s*ارباع|ثلاثة\s*ارباع/g,' '); }
+  else if(/ونصف/.test(t2)){ frac = 0.5; t2 = t2.replace(/ونصف/g,' '); }
+  else if(/و\s*نصف/.test(t2)){ frac = 0.5; t2 = t2.replace(/و\s*نصف/g,' '); }
+  else if(/وربع/.test(t2)){ frac = 0.25; t2 = t2.replace(/وربع/g,' '); }
+  else if(/و\s*ربع/.test(t2)){ frac = 0.25; t2 = t2.replace(/و\s*ربع/g,' '); }
+  let base = null;
+  const dm = t2.match(/(\d+(?:\.\d+)?)/);
+  if(dm){ base = parseFloat(dm[1]); if(String(dm[1]).includes('.')) return base; }
+  else for(const tok of t2.split(/\s+/)){ const wv = wordVal(tok); if(wv !== null){ base = wv; break; } }
+  if(base === null) return null;
+  return neg ? base - frac : base + frac;
+}
+/* محرك تعرف مشترك — كل جلسة تبدأ بنقرة مستخدم صريحة */
+function digVoiceListen(opts){
+  opts = opts || {};
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR){ if(opts.onError) opts.onError('unsupported'); return null; }
+  const rec = new SR();
+  rec.lang = 'ar-SA'; rec.interimResults = true; rec.maxAlternatives = 3; rec.continuous = !!opts.continuous;
+  rec.onresult = e=>{
+    for(let i = e.resultIndex; i < e.results.length; i++){
+      const res = e.results[i];
+      const alts = Array.from(res).map(a=> a.transcript);
+      if(res.isFinal){ if(opts.onFinal) opts.onFinal(alts[0], alts); }
+      else if(opts.onInterim) opts.onInterim(alts[0]);
+    }
+  };
+  rec.onerror = e=>{ if(opts.onError) opts.onError(e.error || 'error'); };
+  rec.onend = ()=>{ if(opts.onEnd) opts.onEnd(); };
+  try{ rec.start(); }catch(e){ if(opts.onError) opts.onError('aborted'); return null; }
+  return rec;
+}
+/* بطاقة تأكيد موحّدة قبل أي تطبيق صوتي — بلا استثناء */
+function digVoiceConfirm(cfg){
+  const bg = openModal(
+    '<div class="font-extrabold text-lg mb-2">تأكيد العملية الصوتية</div>' +
+    '<p class="text-sm mb-1">سُمع: «' + escapeHtml(cfg.heard) + '»</p>' +
+    (cfg.value !== null && cfg.value !== undefined
+      ? '<p class="text-sm mb-1">القيمة المفسَّرة: <b>' + escapeHtml(cfg.value) + '</b></p>'
+      : '<p class="text-sm mb-1" style="color:var(--c-danger);font-weight:700;">لم تُفسَّر القيمة رقماً — جرّب بديلاً أو أعد الإملاء.</p>') +
+    '<p class="text-sm mb-1">الخلية المستهدفة: ' + escapeHtml(cfg.targetDesc) + '</p>' +
+    '<p class="text-sm mb-3">القيمة القديمة: ' + (cfg.oldVal === '' || cfg.oldVal === undefined || cfg.oldVal === null ? '— (فارغة)' : escapeHtml(cfg.oldVal)) + ' ← الجديدة: ' + (cfg.value === null || cfg.value === undefined ? '—' : escapeHtml(cfg.value)) + '</p>' +
+    (cfg.alternatives && cfg.alternatives.length ? '<div class="flex gap-2 flex-wrap mb-2">' + cfg.alternatives.map((a,i)=> '<button type="button" class="btn btn-ghost" data-alt="' + i + '">هل قصدت: ' + escapeHtml(a) + '؟</button>').join('') + '</div>' : '') +
+    '<div class="flex gap-2 flex-wrap"><button class="btn btn-brand" id="vc-ok">تأكيد ✓</button><button class="btn btn-ghost" id="vc-retry">إعادة الإملاء ↻</button><button class="btn btn-ghost" id="vc-cancel">إلغاء ✕</button></div>'
+  );
+  $('#vc-cancel', bg).onclick = closeModal;
+  $('#vc-ok', bg).onclick = ()=>{ closeModal(); if(cfg.onConfirm) cfg.onConfirm(); };
+  $('#vc-retry', bg).onclick = ()=>{ closeModal(); if(cfg.onRetry) cfg.onRetry(); };
+  $$('[data-alt]', bg).forEach(b=> b.onclick = ()=>{ const a = cfg.alternatives[+b.getAttribute('data-alt')]; closeModal(); if(cfg.onAlternative) cfg.onAlternative(a); });
+}
+/* سجل العمليات الصوتية (آخر 10) مع التراجع — يُحفظ مع الحفظ التلقائي العادي */
+function digVoiceLogPush(entry){
+  if(!state.dig.voiceLog) state.dig.voiceLog = [];
+  state.dig.voiceLog.unshift(entry);
+  state.dig.voiceLog = state.dig.voiceLog.slice(0, 10);
+  markDirty();
+}
+function renderDigVoiceLog(){
+  const el = $('#dig-voice-log'); if(!el) return;
+  const log = (state.dig && state.dig.voiceLog) || [];
+  if(!log.length){ el.innerHTML = ''; return; }
+  el.innerHTML = '<div class="surface2 rounded-xl p-3"><div class="flex items-center gap-2 flex-wrap mb-2"><span class="font-extrabold text-sm">آخر العمليات الصوتية</span>' +
+    '<button type="button" class="btn btn-ghost mr-auto" id="dig-voice-undo-last" style="min-height:40px;">تراجع عن آخر عملية صوتية</button></div>' +
+    log.map((e,i)=> '<div class="flex items-center gap-2 flex-wrap text-sm mb-1"><span class="muted">' + escapeHtml(e.at) + '</span><span>«' + escapeHtml(e.heard) + '» ← ' + escapeHtml(e.target) + ': ' + (e.oldVal === '' ? '—' : escapeHtml(e.oldVal)) + ' ← <b>' + escapeHtml(e.newVal) + '</b></span><button type="button" class="btn btn-ghost" data-voice-undo="' + i + '" style="min-height:36px;padding:.1rem .6rem;">تراجع</button></div>').join('') + '</div>';
+  const last = $('#dig-voice-undo-last'); if(last) last.onclick = ()=> digVoiceUndo(0);
+  $$('[data-voice-undo]', el).forEach(b=> b.onclick = ()=> digVoiceUndo(+b.getAttribute('data-voice-undo')));
+}
+function digVoiceUndo(i){
+  const log = (state.dig && state.dig.voiceLog) || [];
+  const e = log[i]; if(!e) return;
+  const row = state.dig.rows.find(r=> String(r.id) === String(e.rowId));
+  if(!row){ toast('لم يعد التلميذ موجوداً في الجدول.', {error:true}); return; }
+  const res = digApplyMark(row, e.ctx, e.compKey, e.oldVal === '' ? '' : e.oldVal);
+  if(res.ok){ log.splice(i,1); markDirty(); renderDigTable(); toast('تُراجع عن العملية الصوتية — عادت القيمة السابقة.'); }
+}
+/* تطبيق صوتي أساسي: digApplyMark + تسجيل في السجل (بلا واجهة) */
+function digVoiceApplyCore(row, ctx, compKey, value, heard){
+  const doc = digDocByCtx(ctx) || digDoc();
+  const compLabel = ((doc.comps||[]).find(c=> c.key === compKey)||{}).label || compKey;
+  const oldVal = ((row.comp||{})[ctx]||{})[compKey] ?? '';
+  const res = digApplyMark(row, ctx, compKey, value);
+  if(!res.ok) return false;
+  digVoiceLogPush({ at: new Date().toLocaleTimeString('ar-DZ', {hour:'2-digit', minute:'2-digit'}), heard: heard || '', value, target: 'التلميذ رقم ' + (row.num ?? '') + ' (' + row.name + ') — ' + compLabel, oldVal, newVal: value, rowId: row.id, ctx, compKey });
+  return true;
+}
+function digVoiceApplyAndLog(row, ctx, compKey, value, heard){
+  const doc = digDocByCtx(ctx) || digDoc();
+  const compLabel = ((doc.comps||[]).find(c=> c.key === compKey)||{}).label || compKey;
+  const oldVal = ((row.comp||{})[ctx]||{})[compKey] ?? '';
+  if(!digVoiceApplyCore(row, ctx, compKey, value, heard)) return false;
+  renderDigTable();
+  toast('طُبّقت العلامة صوتياً: ' + value + ' — ' + compLabel + ' — ' + row.name, { ms: 8000, undo: ()=>{
+    digApplyMark(row, ctx, compKey, oldVal === '' ? '' : oldVal);
+    const log = state.dig.voiceLog || []; const ix = log.findIndex(e=> e.rowId === row.id && e.compKey === compKey && e.newVal === value);
+    if(ix >= 0) log.splice(ix,1);
+    markDirty(); renderDigTable();
+  }});
+  return true;
+}
+function digFocusNextEmpty(fromRowId, fromCompKey){
+  const doc = digDoc(); const ctx = doc.ctx;
+  const keys = (doc.comps||[]).map(c=> c.key);
+  const cells = [];
+  state.dig.rows.forEach(r=> keys.forEach(k=> cells.push({ rowId: r.id, key: k })));
+  const start = cells.findIndex(c=> String(c.rowId) === String(fromRowId) && c.key === fromCompKey);
+  for(let i = start + 1; i < cells.length; i++){
+    const r = state.dig.rows.find(x=> String(x.id) === String(cells[i].rowId));
+    const v = ((r.comp||{})[ctx]||{})[cells[i].key];
+    if(v === undefined || v === ''){
+      const inp = document.querySelector('#dig-table input[data-row="' + CSS.escape(String(cells[i].rowId)) + '"][data-comp="' + cells[i].key + '"]:not(.hidden-i)') ||
+                  document.querySelector('#dig-cards input[data-row="' + CSS.escape(String(cells[i].rowId)) + '"][data-comp="' + cells[i].key + '"]');
+      if(inp){ inp.focus(); inp.scrollIntoView({ block:'center', behavior:'smooth' }); }
+      return;
+    }
+  }
+}
+/* نمط إملاء خلية تلو خلية */
+function digVoiceCell(rowId, compKey, btn){
+  if(!DIG_VOICE_SUPPORTED) return digVoiceErrToast('unsupported');
+  const doc = digDoc(); const ctx = doc.ctx;
+  const row = state.dig.rows.find(r=> String(r.id) === String(rowId)); if(!row) return;
+  const compLabel = ((doc.comps||[]).find(c=> c.key === compKey)||{}).label || compKey;
+  if(btn){ btn.classList.add('listening'); btn.textContent = '…'; }
+  const done = ()=>{ if(btn){ btn.classList.remove('listening'); btn.textContent = '🎙'; } };
+  digVoiceListen({ continuous: false,
+    onInterim: txt=>{ if(btn) btn.title = 'أستمع… ' + txt; },
+    onFinal: (txt, alts)=>{
+      done();
+      const val = digParseSpokenNumber(txt);
+      const oldVal = ((row.comp||{})[ctx]||{})[compKey] ?? '';
+      if(val === null){
+        digVoiceConfirm({ heard: txt, value: null, targetDesc: 'التلميذ رقم ' + (row.num ?? '') + ' (' + row.name + '), المكوّن: ' + compLabel, oldVal, alternatives: (alts||[]).slice(1),
+          onRetry: ()=> digVoiceCell(rowId, compKey, btn),
+          onAlternative: alt=>{
+            const v2 = digParseSpokenNumber(alt);
+            if(v2 === null) return toast('لم تُفسَّر أيضاً — أدخل العلامة يدوياً.', {error:true});
+            digVoiceConfirmValue(row, ctx, compKey, compLabel, alt, v2, btn);
+          }});
+        return;
+      }
+      digVoiceConfirmValue(row, ctx, compKey, compLabel, txt, val, btn);
+    },
+    onError: err=>{ done(); digVoiceErrToast(err); },
+    onEnd: done
+  });
+}
+function digVoiceConfirmValue(row, ctx, compKey, compLabel, heard, val, btn){
+  const chk = digValidateMark(String(val));
+  if(chk.state !== 'ok'){
+    toast('سُمع: "' + heard + '" ← فُهمت ' + val + ' — ' + digMarkRejectMsg({ state: chk.state, raw: val }), {error:true});
+    return;
+  }
+  const oldVal = ((row.comp||{})[ctx]||{})[compKey] ?? '';
+  digVoiceConfirm({ heard, value: val, targetDesc: 'التلميذ رقم ' + (row.num ?? '') + ' (' + row.name + '), المكوّن: ' + compLabel, oldVal,
+    onConfirm: ()=>{ if(digVoiceApplyAndLog(row, ctx, compKey, val, heard)) digFocusNextEmpty(row.id, compKey); },
+    onRetry: ()=> digVoiceCell(row.id, compKey, btn)
+  });
+}
+/* نمط إملاء صفاً بصف: قيم معلّقة صفراء، أوامر «تخطَّ/ارجع/إنهاء»، وملخص تأكيد للصف */
+let digRowVoice = null;
+function digVoiceRowStart(){
+  if(!DIG_VOICE_SUPPORTED) return digVoiceErrToast('unsupported');
+  if(digRowVoice){ digRowVoiceStop(false); digRowVoice = null; }
+  const doc = digDoc(); const ctx = doc.ctx;
+  if(!(doc.comps||[]).length) return toast('الشيت النشط بلا مكوّنات — اربط الأعمدة أولاً.', {error:true});
+  let startRow = null;
+  const ae = document.activeElement;
+  if(ae && ae.dataset && ae.dataset.row) startRow = state.dig.rows.find(r=> String(r.id) === String(ae.dataset.row));
+  if(!startRow) startRow = state.dig.rows.find(r=> !r.isSample && (doc.comps||[]).some(c=> { const v = ((r.comp||{})[ctx]||{})[c.key]; return v === undefined || v === ''; })) || state.dig.rows[0];
+  if(!startRow) return toast('لا يوجد تلاميذ في الجدول.', {error:true});
+  digRowVoice = { rowId: startRow.id, ctx, keys: (doc.comps||[]).map(c=> c.key), idx: 0, pending: {}, stopped: false, rec: null };
+  toast('إملاء صف: ' + startRow.name + ' — قل علامة كل مكوّن بالترتيب؛ «تخطَّ» للتخطي، «ارجع» للرجوع، «إنهاء» لملخص الصف.');
+  digRowVoicePaint();
+  digRowVoiceListen();
+}
+function digRowVoiceListen(){
+  const st = digRowVoice; if(!st || st.stopped) return;
+  st.rec = digVoiceListen({ continuous: true,
+    onFinal: txt=> digRowVoiceHandle(txt),
+    onError: err=>{
+      if(err === 'aborted') return;
+      digVoiceErrToast(err);
+      if(err === 'not-allowed' || err === 'network'){ const s2 = digRowVoice; if(s2) s2.stopped = true; }
+    },
+    onEnd: ()=>{ if(digRowVoice && !digRowVoice.stopped) setTimeout(()=> digRowVoiceListen(), 300); }
+  });
+}
+function digRowVoiceStop(showSummary){
+  const st = digRowVoice; if(!st) return;
+  st.stopped = true;
+  try{ if(st.rec) st.rec.stop(); }catch(e){}
+  if(showSummary) setTimeout(()=> digRowVoiceSummary(), 60);
+  else digRowVoice = null;
+}
+function digRowVoicePaint(){
+  const st = digRowVoice; if(!st) return;
+  $$('#dig-table input[data-comp], #dig-cards input[data-comp]').forEach(inp=>{
+    if(inp.dataset.row === String(st.rowId) && st.pending[inp.dataset.comp] !== undefined){
+      inp.value = st.pending[inp.dataset.comp];
+      inp.classList.add('voice-pending');
     }
   });
+}
+function digRowVoiceHandle(txt){
+  const st = digRowVoice; if(!st || st.stopped) return;
+  const t = String(txt||'').trim();
+  if(!t) return;
+  if(/تخط/.test(t)){ st.idx++; digRowVoiceAdvance(); return; }
+  if(/^ارجع/.test(t)){ if(st.idx > 0) st.idx--; digRowVoicePaint(); return; }
+  if(/^(إنهاء|انهاء|تم|خلص|انتهى|انتهيت)/.test(t)){ digRowVoiceStop(true); return; }
+  const key = st.keys[st.idx];
+  if(!key){ digRowVoiceStop(true); return; }
+  const val = digParseSpokenNumber(t);
+  if(val === null){ toast('لم أفهم الرقم في «' + t + '» — أعد إملاء المكوّن الحالي.', {error:true}); return; }
+  const chk = digValidateMark(String(val));
+  if(chk.state !== 'ok'){
+    toast('سُمع: "' + t + '" ← فُهمت ' + val + ' — ' + digMarkRejectMsg({ state: chk.state, raw: val }) + ' أعد إملاء المكوّن نفسه.', {error:true});
+    return;
+  }
+  st.pending[key] = val;
+  st.idx++;
+  digRowVoicePaint();
+  digRowVoiceAdvance();
+}
+function digRowVoiceAdvance(){
+  const st = digRowVoice; if(!st) return;
+  if(st.idx >= st.keys.length){ digRowVoiceStop(true); return; }
+  const doc = digDocByCtx(st.ctx);
+  const comp = ((doc && doc.comps)||[]).find(c=> c.key === st.keys[st.idx]);
+  toast('المكوّن التالي: ' + (comp ? comp.label : st.keys[st.idx]));
+  digRowVoicePaint();
+}
+function digRowVoiceSummary(){
+  const st = digRowVoice;
+  const row = st && state.dig.rows.find(r=> String(r.id) === String(st.rowId));
+  if(!st || !row){ digRowVoice = null; return; }
+  const doc = digDocByCtx(st.ctx);
+  const lines = st.keys.map(k=>{
+    const c = ((doc && doc.comps)||[]).find(x=> x.key === k);
+    return (c ? c.label : k) + ': ' + (st.pending[k] !== undefined ? st.pending[k] : '— (يُترك كما هو)');
+  }).join('\n');
+  const bg = openModal(
+    '<div class="font-extrabold text-lg mb-2">ملخص إملاء الصف — ' + escapeHtml(row.name) + '</div>' +
+    '<p class="text-sm" style="white-space:pre-wrap;line-height:1.9;">' + escapeHtml(lines) + '</p>' +
+    '<div class="flex gap-2 mt-3 flex-wrap"><button class="btn btn-brand" id="vr-ok">تأكيد الصف ✓</button><button class="btn btn-ghost" id="vr-redo">إعادة إملاء خلية</button><button class="btn btn-ghost" id="vr-cancel">إلغاء الصف ✕</button></div>'
+  );
+  $('#vr-ok', bg).onclick = ()=>{
+    closeModal();
+    let n = 0;
+    Object.keys(st.pending).forEach(k=>{ if(digVoiceApplyCore(row, st.ctx, k, st.pending[k], 'إملاء صف')) n++; });
+    digRowVoice = null;
+    markDirty(); renderDigTable();
+    toast('طُبّق صف «' + row.name + '» صوتياً: ' + n + ' علامات.');
+  };
+  $('#vr-cancel', bg).onclick = ()=>{ closeModal(); digRowVoice = null; renderDigTable(); };
+  $('#vr-redo', bg).onclick = ()=>{ closeModal(); st.stopped = false; st.idx = 0; digRowVoicePaint(); digRowVoiceListen(); toast('أعد الإملاء من أول مكوّن — القيم المعلّقة السابقة محفوظة ويمكن تخطّيها.'); };
+}
+/* الأوامر الصوتية للتعديل: [صحّح/غيّر/عدّل/بدّل] [علامة] [التلميذ رقم N | اسم التلميذ] [في المكوّن] إلى <عدد> */
+function digVoiceEditStart(){
+  if(!DIG_VOICE_SUPPORTED) return digVoiceErrToast('unsupported');
+  toast('قل أمر التعديل كاملاً، مثال: «صحّح علامة التلميذ رقم 3 في الاختبار إلى ثمانية وربع».');
+  digVoiceListen({ continuous: false,
+    onFinal: txt=> digVoiceEditCommand(txt),
+    onError: err=> digVoiceErrToast(err)
+  });
+}
+function digVoiceEditConfirm(row, comp, heard, value){
+  const ctx = digDoc().ctx;
+  if(value === null || value === undefined) return toast('لم تُفسَّر القيمة في الأمر «' + heard + '» — لم يتغير شيء.', {error:true});
+  const chk = digValidateMark(String(value));
+  if(chk.state !== 'ok') return toast('سُمع: "' + heard + '" ← فُهمت ' + value + ' — ' + digMarkRejectMsg({ state: chk.state, raw: value }), {error:true});
+  const oldVal = ((row.comp||{})[ctx]||{})[comp.key] ?? '';
+  digVoiceConfirm({ heard, value, targetDesc: 'التلميذ رقم ' + (row.num ?? '') + ' (' + row.name + '), المكوّن: ' + comp.label, oldVal,
+    onConfirm: ()=> digVoiceApplyAndLog(row, ctx, comp.key, value, heard),
+    onRetry: ()=> digVoiceEditStart()
+  });
+}
+function digVoiceEditCommand(txt){
+  const doc = digDoc();
+  const rest = String(txt||'');
+  let value = null;
+  const ilaIdx = rest.lastIndexOf('إلى');
+  if(ilaIdx >= 0) value = digParseSpokenNumber(rest.slice(ilaIdx + 3));
+  if(value === null) value = digParseSpokenNumber(rest);
+  let row = null;
+  const nm = rest.match(/التلميذ\s+رقم\s*(\d+)/) || rest.match(/التلميذ\s*(\d+)/) || rest.match(/رقم\s*(\d+)/);
+  if(nm){
+    const n = parseInt(nm[1], 10);
+    row = state.dig.rows.find(r=> !r.isSample && parseInt(normalizeDigits(r.num), 10) === n) || null;
+  }
+  if(!row){
+    const pm = rest.match(/الصف\s+(الأول|الاول|الثاني|الثالث|الرابع|الخامس)/);
+    if(pm){
+      const ord = {'الأول':1,'الاول':1,'الثاني':2,'الثالث':3,'الرابع':4,'الخامس':5};
+      row = state.dig.rows.filter(r=> !r.isSample)[ord[pm[1]] - 1] || null;
+    }
+  }
+  if(!row){
+    let nameCand = rest.replace(/صحح|صحّح|غيّر|غير|عدّل|عدل|بدّل|بدل|علامة|التلميذ|رقم|في|إلى|الى/g, ' ');
+    (doc.comps||[]).forEach(c=>{ nameCand = nameCand.split(c.label).join(' '); });
+    nameCand = nameCand.replace(/\d+/g, ' ').replace(/فاصلة|نقطة|ونصف|وربع|أعشار/g, ' ').trim();
+    if(nameCand){
+      const hits = state.dig.rows.filter(r=> !r.isSample && digNormLabel(r.name).includes(digNormLabel(nameCand)));
+      if(hits.length === 1) row = hits[0];
+      else if(hits.length > 1) return toast('الاسم «' + nameCand + '» يطابق ' + hits.length + ' تلاميذ — حدّد التلميذ بالرقم.', {error:true});
+    }
+  }
+  if(!row) return toast('لم أجد التلميذ في الأمر «' + rest + '» — لم يتغير شيء.', {error:true});
+  let comp = null;
+  (doc.comps||[]).forEach(c=>{
+    if(comp) return;
+    if(rest.includes(c.label)) { comp = c; return; }
+    const words = c.label.split(/\s+/).filter(w=> w.length > 2);
+    if(words.some(w=> rest.includes(w))) comp = c;
+  });
+  if(!comp){
+    const bg = openModal(
+      '<div class="font-extrabold text-lg mb-2">في أي مكوّن؟</div>' +
+      '<p class="text-sm mb-3">الأمر يخص التلميذ رقم ' + escapeHtml(row.num ?? '') + ' (' + escapeHtml(row.name) + ') — اختر المكوّن المستهدف:</p>' +
+      '<div class="flex gap-2 flex-wrap">' + (doc.comps||[]).map((c,i)=> '<button type="button" class="btn btn-ghost" data-ve-comp="' + i + '">' + escapeHtml(c.label) + '</button>').join('') + '</div>'
+    );
+    $$('[data-ve-comp]', bg).forEach(b=> b.onclick = ()=>{ const c = doc.comps[+b.getAttribute('data-ve-comp')]; closeModal(); digVoiceEditConfirm(row, c, rest, value); });
+    return;
+  }
+  digVoiceEditConfirm(row, comp, rest, value);
 }
 
 /* ---------- كشف بنية الوثيقة الرسمية ---------- */
@@ -3175,10 +3853,39 @@ function digCanonSubjectName(raw){
   const inc = DIG_SUBJECTS.find(s=> digNormLabel(s).includes(n) || n.includes(digNormLabel(s)));
   return inc || String(raw||'').trim().slice(0, 40);
 }
+/* خريطة مرادفات اختصارات الكشف الورقي — تُفحص بعد الربط اليدوي المحفوظ وقبل التعريفات العامة.
+   قيد أمان: الرموز أحادية الحرف لا تُفسَّر إلا من هذا القاموس الصريح («ق» قد تكون قراءة أو قياساً). */
+const DIG_PAPER_SYNONYMS = {
+  'تعبير وتواصل':'oral', 'ت وت':'oral', 'تعبير و تواصل':'oral',
+  'ق مح':'reading', 'ق ومح':'reading', 'ق':'reading', 'مح':'reading',
+  'قراءة ومحفوظات':'reading', 'قراءه ومحفوظات':'reading',
+  'انتاج كتابي':'writing', 'إنتاج كتابي':'writing',
+  'اعداد وحساب':'numbers', 'أعداد وحساب':'numbers',
+  'مقادير وقياس':'measure', 'تنظيم معطيات':'data', 'فضاء وهندسة':'geometry',
+  'اختبار':'exam', 'امتحان':'exam', 'تقويم مستمر':'contAvg', 'معدل المادة':'subjAvg',
+  'العلامة':'mark', 'النقطة':'mark', 'علامة':'mark', 'نقطة':'mark'
+};
+const DIG_TOKEN_DICT = { 'ق':'reading', 'مح':'reading', 'ت':'oral' };
+function digPaperSlot(label){
+  const n = digNormLabel(label);
+  if(DIG_PAPER_SYNONYMS[n]) return DIG_PAPER_SYNONYMS[n];
+  /* توسيع عام: تقسيم على «+» وتفسير كل رمز من القاموس الصريح فقط */
+  if(n.includes('+')){
+    const toks = n.split('+').map(s=> s.trim()).filter(Boolean);
+    if(toks.length > 1 && toks.every(tk=> DIG_TOKEN_DICT[tk])){
+      const slots = toks.map(tk=> DIG_TOKEN_DICT[tk]);
+      if(slots.every(s=> s === slots[0])) return slots[0];
+      if(slots.includes('reading')) return 'reading';
+    }
+  }
+  return null;
+}
 function digAutoSlot(label, mapKey){
   const n = digNormLabel(label);
   const saved = (state.digMaps||{})[mapKey];
   if(saved && saved[n]) return saved[n];
+  const syn = digPaperSlot(label);
+  if(syn) return syn;
   if(n === 'المعدل') return 'subjAvg';
   for(const def of DIG_SLOT_DEFS){ if(def.match.some(m=> n.includes(digNormLabel(m)))) return def.key; }
   /* عمود مسمّى باسم المادة نفسها (مواد العلامة الواحدة) = خانة العلامة */
@@ -3186,10 +3893,22 @@ function digAutoSlot(label, mapKey){
   if(n && (n === digNormLabel(subjName) || DIG_SUBJECTS.some(s=> digNormLabel(s) === n))) return 'mark';
   return null;
 }
+let digDupNotes = [];
 function digDocCompsFromCols(markCols){
-  return markCols
+  digDupNotes = [];
+  const seen = {};
+  const out = [];
+  markCols
     .filter(mc=> mc.slot && !['contAvg','subjAvg','appr','__ignore'].includes(mc.slot))
-    .map(mc=> ({ key: mc.slot, label: mc.slot.startsWith('c:') ? digNormLabel(mc.label) || mc.label : (digSlotDef(mc.slot) ? digSlotDef(mc.slot).label : mc.label) }));
+    .forEach(mc=>{
+      if(seen[mc.slot]){
+        digDupNotes.push('عمودا «' + seen[mc.slot] + '» و«' + mc.label + '» رُبطا بخانة واحدة (' + ((digSlotDef(mc.slot)||{}).label || mc.slot) + ') — اعتُمد الأول، وصحّح من «ربط الأعمدة» إن لزم.');
+        return;
+      }
+      seen[mc.slot] = mc.label;
+      out.push({ key: mc.slot, label: mc.slot.startsWith('c:') ? digNormLabel(mc.label) || mc.label : (digSlotDef(mc.slot) ? digSlotDef(mc.slot).label : mc.label) });
+    });
+  return out;
 }
 
 /* ---------- ربط الأعمدة يدوياً (يُحفظ لكل مادة + سنة) ---------- */
@@ -3201,6 +3920,7 @@ function openDigMapping(cols, mapKey, onSave, onCancel){
     '<select class="inp" data-map-i="' + i + '" style="max-width:300px;">' + opts + '</select></div>').join('');
   const bg = openModal(
     '<div class="font-extrabold text-lg mb-2">ربط أعمدة الوثيقة بمكوّنات المنصة</div>' +
+    '<p class="text-sm mb-2" style="font-weight:800;">' + DIG_MARK_RULE + '</p>' +
     '<p class="text-sm mb-3">هذه الأعمدة لم تُطابَق آلياً من تسمياتها. اربط كل عمود بمكوّنه الصحيح — يُحفظ الربط لـ (' + escapeHtml(mapKey.replace('|',' + ')) + ') ويُستعمل في الاستيرادات القادمة، ويمكنك تعديله في أي وقت من زر «ربط الأعمدة».</p>' +
     body +
     '<div class="flex gap-2 mt-3 flex-wrap"><button class="btn btn-brand" id="map-save">حفظ الربط ومتابعة</button><button class="btn btn-ghost" id="map-cancel">إلغاء</button></div>',
@@ -3239,7 +3959,7 @@ function digEditMapping(){
   openDigMapping(sheet.cols.marks, digMapKey(doc.subject, doc.level), ()=>{
     doc.comps = digDocCompsFromCols(sheet.cols.marks);
     markDirty(); renderDigTable();
-    toast('حُدّث ربط أعمدة الورقة «' + sheet.sheetName + '» وحُفظ لهذه المادة والسنة.');
+    toast('حُدّث ربط أعمدة الورقة «' + sheet.sheetName + '» وحُفظ لهذه المادة والسنة.', digDupNotes.length ? { details: digDupNotes.join('\n') } : {});
   });
 }
 
@@ -3297,43 +4017,53 @@ function digClassifyCols(aoa, h, mapKey){
   }
   return cols;
 }
-/* إدخال بيانات شيت واحد: وثيقته تُحفظ منفصلة بمفتاح سياقه، والتلاميذ يُطابَقون بالهوية الثابتة */
+/* إدخال بيانات شيت واحد: وثيقته تُحفظ منفصلة بمفتاح سياقه، والتلاميذ يُطابَقون بالهوية الثابتة.
+   لا وراثة بيانات وصفية من الشيت السابق أبداً؛ ورقم الصف = ترتيبه داخل شيت فوجه؛
+   والعلامات تمرّ بالفاحص الموحد وتُرفض المخالفة مع تسجيلها بدل قصّها. */
 function digIngestSheet(desc){
   const { sheetName, aoa, h, meta, cols } = desc;
-  const prevDoc = digDoc();
-  const subject = meta.subject || prevDoc.subject;
-  const level = meta.level || prevDoc.level;
-  const doc = { subject, level, term: meta.term || prevDoc.term, schoolYear: meta.schoolYear || prevDoc.schoolYear, group: meta.group || prevDoc.group, comps: digDocCompsFromCols(cols.marks), sheetName };
-  if(!doc.comps.length) doc.comps = digDefaultCompKeys(subject).map(k=> ({ key:k, label:(digSlotDef(k)||{}).label || k }));
+  const subject = meta.subject || '';
+  const level = meta.level || '';
+  const incomplete = !(meta.subject && meta.level && meta.group);
+  let comps = digDocCompsFromCols(cols.marks);
+  const dupNotes = digDupNotes.slice();
+  let usedTemplate = false;
+  if(!comps.length && !cols.marks.length){
+    comps = digDefaultCompKeys(subject).map(k=> ({ key:k, label:(digSlotDef(k)||{}).label || k }));
+    usedTemplate = true;
+  }
+  const doc = { subject: subject || 'مادة غير مكتشفة', level, term: meta.term || '', schoolYear: meta.schoolYear || '', group: meta.group || '', comps, sheetName, incomplete };
   doc.ctx = digCtxKey(doc);
   digEnsureDocs();
   const existing = state.dig.docs.find(d=> d.ctx === doc.ctx);
-  if(existing){ existing.comps = doc.comps; existing.sheetName = sheetName; existing.schoolYear = doc.schoolYear; doc.ctx = existing.ctx; }
+  if(existing){ existing.comps = doc.comps; existing.sheetName = sheetName; existing.incomplete = incomplete; doc.ctx = existing.ctx; }
   else state.dig.docs.push(doc);
   const ctx = doc.ctx;
+  const cohortKey = digCohortKey(doc);
   const rowOf = {};
-  let added = 0, merged = 0, skipped = 0;
+  let added = 0, merged = 0, skipped = 0, conflicts = 0, ambiguous = 0, nameOnly = 0;
+  const rejected = [];
+  let seq = 0;
   for(let r = h.row + 1; r < aoa.length; r++){
     const rowArr = aoa[r] || [];
     const fam = digCellText(rowArr[cols.fam]);
     const nam = digCellText(rowArr[cols.nam]);
     if(!fam && !nam){ skipped++; continue; }
     if(digNormLabel(fam).includes('مجموع') || digNormLabel(nam).includes('مجموع')){ skipped++; continue; }
+    seq++;
     const fullName = (fam + ' ' + nam).trim();
     const sid = cols.sid>=0 ? digCellText(rowArr[cols.sid]) : '';
     const numRaw = cols.num>=0 ? digCellText(rowArr[cols.num]) : '';
     const numInt = parseInt(normalizeDigits(numRaw), 10);
-    let birth = '';
-    if(cols.birth>=0){
-      const bv = rowArr[cols.birth];
-      if(typeof bv === 'number') birth = excelSerialToDate(bv);
-      else birth = digCellText(bv);
-    }
-    const found = digFindRow({ sid, num: numInt, name: fullName, birth });
+    const birth = cols.birth>=0 ? normalizeBirth(rowArr[cols.birth]) : '';
+    const found = digFindRow({ sid, num: numInt, name: fullName, birth }, cohortKey);
+    if(found.status === 'conflict'){ conflicts++; continue; }
+    if(found.status === 'ambiguous'){ ambiguous++; continue; }
     let row = found.row;
+    if(!row && found.status === 'nameonly' && found.candidate){ row = found.candidate; nameOnly++; }
     if(row){ merged++; }
     else{
-      row = { id: 'R' + Date.now().toString(36) + '-' + r, sid: sid || '', num: isNaN(numInt) ? (state.dig.rows.length + added + 1) : numInt, name: fullName, birth: birth, marks:{}, comp:{}, appr:{}, apprLock:{} };
+      row = { id: digNewId('R'), sid: sid || '', num: isNaN(numInt) ? seq : numInt, name: fullName, birth: birth, marks:{}, comp:{}, appr:{}, apprLock:{}, _cohort: cohortKey };
       state.dig.rows.push(row); added++;
     }
     if(sid && !row.sid) row.sid = sid;
@@ -3343,20 +4073,30 @@ function digIngestSheet(desc){
     cols.marks.forEach(mc=>{
       if(!mc.slot || mc.slot==='__ignore') return;
       const cell = rowArr[mc.ci];
-      if(mc.slot==='appr'){ const t = digCellText(cell); if(t){ if(!row.appr) row.appr = {}; if(!row.apprLock) row.apprLock = {}; row.appr[ctx] = t; row.apprLock[ctx] = true; } return; }
+      if(mc.slot==='appr'){ const tx = digCellText(cell); if(tx){ if(!row.appr) row.appr = {}; if(!row.apprLock) row.apprLock = {}; row.appr[ctx] = tx; row.apprLock[ctx] = true; } return; }
       if(mc.slot==='contAvg' || mc.slot==='subjAvg') return;
-      const v = parseMark(cell);
-      if(v!==null) comp[mc.slot] = v;
+      if(cell === '' || cell === null || cell === undefined) return;
+      const chk = digValidateMark(cell);
+      if(chk.state === 'ok') comp[mc.slot] = chk.value;
+      else if(chk.state !== 'empty') rejected.push({ row: seq, col: mc.label, value: digCellText(cell), state: chk.state });
     });
     digSyncRow(row, ctx);
   }
-  return { sheetName, headerRow: h.row + 1, cols, rowOf, ctx, docLabel: subject + ' · ' + level + ' · ' + (meta.term || prevDoc.term) + ' · ' + (meta.group || prevDoc.group), added, merged, skipped };
+  return { sheetName, headerRow: h.row + 1, cols, rowOf, ctx, docLabel: (subject || 'مادة غير مكتشفة') + ' · ' + (level || '—') + ' · ' + (meta.term || '—') + ' · ' + (meta.group || '—'), added, merged, skipped, conflicts, ambiguous, nameOnly, rejected, usedTemplate, dupNotes, incomplete };
 }
 async function digProcessSheets(file, buf, isXlsx, chosen){
   pushInternalBackup('قبل استيراد وثيقة رسمية');
+  const hadSamples = state.dig.rows.some(r=> r.isSample);
+  const hadSession = !!digSession;
   const sheets = [];
   let totalAdded = 0, totalMerged = 0;
+  const reportLines = [];
+  let allRejected = [];
   for(const desc of chosen){
+    if(!(desc.meta.subject && desc.meta.level && desc.meta.group)){
+      const ok = await confirmAction('بيانات الشيت ناقصة', 'الورقة «' + desc.sheetName + '» لم تُكتشف كل بياناتها (المادة/المستوى/الفوج) من عنوانها، ولن تُورث من شيت سابق. تأكيد معالجتها بالمادة «' + (desc.meta.subject || 'غير مكتشفة') + '» والمستوى «' + (desc.meta.level || '—') + '» والفوج «' + (desc.meta.group || '—') + '»؟', 'تأكيد المعالجة');
+      if(!ok) continue;
+    }
     const unmatched = desc.cols.marks.filter(mc=> !mc.slot);
     if(unmatched.length){
       toast('الورقة «' + desc.sheetName + '»: أعمدة لم تُطابَق آلياً — اربطها قبل إدخالها، أو ألغِ لتخطّي هذه الورقة وحدها.');
@@ -3366,17 +4106,37 @@ async function digProcessSheets(file, buf, isXlsx, chosen){
     const res = digIngestSheet(desc);
     sheets.push(res);
     totalAdded += res.added; totalMerged += res.merged;
+    reportLines.push('«' + res.sheetName + '»: ' + res.added + ' جديداً، ' + res.merged + ' مطابقة' +
+      (res.nameOnly ? ' (منها ' + res.nameOnly + ' بالاسم فقط — راجعها في الجدول)' : '') +
+      (res.ambiguous ? '، ' + res.ambiguous + ' غامضة لم تُدخل' : '') +
+      (res.conflicts ? '، ' + res.conflicts + ' تعارض هوية لم تُدخل' : '') +
+      (res.rejected.length ? '، ' + res.rejected.length + ' علامة مرفوضة' : '') +
+      (res.usedTemplate ? ' — استُعمل قالب مكوّنات افتراضي لغياب أعمدة علامات أصلاً' : ''));
+    (res.dupNotes||[]).forEach(n=> reportLines.push(n));
+    allRejected = allRejected.concat(res.rejected.map(x=> ({ sheet: res.sheetName, row: x.row, col: x.col, value: x.value })));
   }
   if(!sheets.length){ toast('لم تُعالج أي ورقة.', {error:true}); return; }
   digSession = isXlsx ? { fileName: file.name, buf, sheets, activeCtx: sheets[0].ctx } : null;
   state.dig.fileName = file.name;
   digSetActiveCtx(sheets[0].ctx);
   markDirty(); renderDigTable(); renderDashboard();
-  toast('قُرئت الوثيقة في الذاكرة فقط: ' + sheets.length + ' ورقة (' + sheets.map(s=> '«' + s.sheetName + '» ' + s.docLabel).join('، ') + ') — ' + (totalAdded + totalMerged) + ' تلميذاً (' + totalAdded + ' جديداً، ' + totalMerged + ' مطابقاً بالهوية). بيانات كل شيت محفوظة منفصلة، والملف لم يُحفظ ولم يُغيَّر.' + (isXlsx ? '' : ' تنبيه: التصدير الجراحي يتطلب ملف .xlsx رسمياً.'), { ms: 12000 });
+  const uniq = state.dig.rows.filter(r=> !r.isSample).length;
+  const incidents = totalAdded + totalMerged;
+  const details = uniq + ' تلميذاً فريداً في ' + sheets.length + ' أوراق (' + incidents + ' صف-ورقة: ' + totalAdded + ' جديداً + ' + totalMerged + ' مطابقة).\n' +
+    reportLines.join('\n') +
+    (allRejected.length ? '\nعلامات مرفوضة (ورقة/صف/عمود/قيمة):\n' + allRejected.slice(0, 40).map(x=> '«' + x.sheet + '» صف ' + x.row + ' — ' + x.col + ': «' + x.value + '»').join('\n') : '') +
+    (hadSession && totalAdded > 0 ? '\nتحذير: أُضيف ' + totalAdded + ' تلميذ جديد من ملف قد يكون سبق استيراده — تحقق من غياب التكرار.' : '') +
+    '\nالملف قُرئ في الذاكرة فقط ولم يُحفظ ولم يُغيَّر.' + (isXlsx ? '' : ' تنبيه: التصدير الجراحي يتطلب ملف .xlsx رسمياً.');
+  toast('استُوردت الوثيقة: ' + sheets.length + ' شيتات، ' + uniq + ' تلميذاً فريداً', { details });
+  if(hadSamples){
+    const cleared = await digClearSamples();
+    if(cleared) toast('مُسحت بيانات المثال بعد أول استيراد حقيقي ناجح.');
+  }
 }
 function openDigSheetPicker(file, buf, isXlsx, descs){
   const rowsHtml = descs.map((d,i)=>{
     if(!d.ok) return '<div class="flex items-center gap-2 flex-wrap mb-2 surface2 rounded-lg p-2"><span class="font-bold">«' + escapeHtml(d.sheetName) + '»</span><span class="chip" style="border-color:var(--c-danger);color:var(--c-danger);">لا صف ترويسة (اللقب/الاسم) — لن تُعالج</span></div>';
+    const incomplete = !(d.meta.subject && d.meta.level && d.meta.group);
     const sidZone = d.cols.sid >= 0
       ? '<span class="chip" data-sid-chip="' + i + '">الرقم التعريفي المدرسي: عمود ' + digColLetter(d.cols.sid) + ' ✓</span>'
       : '<span class="chip" data-sid-chip="' + i + '" style="border-color:var(--c-danger);color:var(--c-danger);">الرقم التعريفي المدرسي: لا عمود — تُستخدم المطابقة بالاسم وتاريخ الميلاد</span>' +
@@ -3384,29 +4144,38 @@ function openDigSheetPicker(file, buf, isXlsx, descs){
         '<option value="">تعيين العمود يدوياً…</option>' +
         (d.aoa[d.h.row]||[]).map((c,ci)=>{
           if(ci===d.cols.fam || ci===d.cols.nam) return '';
-          const t = digCellText(c);
-          return '<option value="' + ci + '">عمود ' + digColLetter(ci) + (t ? ' — ' + escapeHtml(t) : ' (بلا تسمية)') + '</option>';
+          const tx = digCellText(c);
+          return '<option value="' + ci + '">عمود ' + digColLetter(ci) + (tx ? ' — ' + escapeHtml(tx) : ' (بلا تسمية)') + '</option>';
         }).join('') +
         '</select>';
-    return '<label class="flex items-start gap-2 flex-wrap mb-2 surface2 rounded-lg p-2" style="cursor:pointer;">' +
+    return '<div class="mb-2 surface2 rounded-lg p-2">' +
+      '<label class="flex items-start gap-2 flex-wrap" style="cursor:pointer;">' +
       '<input type="checkbox" data-sheet-pick="' + i + '" checked style="width:22px;height:22px;margin-top:2px;">' +
-      '<span class="font-bold">«' + escapeHtml(d.sheetName) + '»</span>' +
-      '<span class="chip">المادة: ' + escapeHtml(d.meta.subject || 'غير مكتشفة — تُستخدم الحالية') + '</span>' +
-      '<span class="chip">المستوى: ' + escapeHtml(d.meta.level || '—') + '</span>' +
-      '<span class="chip">' + escapeHtml(d.meta.term || '—') + '</span>' +
+      '<span style="flex:1;min-width:200px;"><span class="font-bold">«' + escapeHtml(d.sheetName) + '»</span><br>' +
+      '<span class="text-sm">' + escapeHtml(d.meta.subject || 'مادة غير مكتشفة') + ' · ' + escapeHtml(d.meta.level || '—') + ' · ' + escapeHtml(d.meta.term || '—') + '</span>' +
+      (incomplete ? ' <span class="chip" style="border-color:var(--c-danger);color:var(--c-danger);">بيانات ناقصة ⚠</span>' : '') + '</span>' +
+      '<button type="button" class="btn btn-ghost" data-expand="' + i + '" style="min-height:40px;">التفاصيل</button>' +
+      '</label>' +
+      '<div class="hidden-i flex gap-2 flex-wrap mt-2" data-details="' + i + '">' +
       '<span class="chip">الفوج: ' + escapeHtml(d.meta.group || '—') + '</span>' +
+      '<span class="chip">السنة الدراسية: ' + escapeHtml(d.meta.schoolYear || '—') + '</span>' +
       '<span class="chip" data-marks-chip="' + i + '">' + d.cols.marks.length + ' عمود علامات</span>' +
       sidZone +
-      '</label>';
+      '</div></div>';
   }).join('');
   const bg = openModal(
     '<div class="font-extrabold text-lg mb-2">أوراق ملف الإكسيل — اختر ما يُعالج</div>' +
-    '<p class="text-sm mb-3">الملف «' + escapeHtml(file.name) + '» يحوي ' + descs.length + ' ورقة. اكتُشفت (السنة/الفوج/المادة) من سطر عنوان كل ورقة. كل ورقة مختارة تُدخل بياناتها منفصلة في سياقها، والتصدير الجراحي لاحقاً يكتب في كل ورقة في موضعها دون المساس بباقي الأوراق — المختارة وغير المختارة.</p>' +
+    '<p class="text-sm mb-3">الملف «' + escapeHtml(file.name) + '» يحوي ' + descs.length + ' ورقة. اكتُشفت (السنة/الفوج/المادة) من سطر عنوان كل ورقة — ولا يُورث أي بيان من ورقة إلى أخرى. كل ورقة مختارة تُدخل بياناتها منفصلة في سياقها، والتصدير الجراحي لاحقاً يكتب في كل ورقة في موضعها دون المساس بباقي الأوراق.</p>' +
     rowsHtml +
     '<div class="flex gap-2 mt-3 flex-wrap"><button class="btn btn-brand" id="sheets-go">معالجة الأوراق المختارة</button><button class="btn btn-ghost" id="sheets-cancel">إلغاء</button></div>',
     { wide:true }
   );
-  /* تعيين عمود الرقم التعريفي يدوياً لورقة لم يُكتشف فيها: يُسحب من أعمدة العلامات ويُعامَل مدخل هوية */
+  bg.querySelectorAll('[data-expand]').forEach(b=>{
+    b.onclick = ()=>{
+      const det = bg.querySelector('[data-details="' + b.getAttribute('data-expand') + '"]');
+      if(det) det.classList.toggle('hidden-i');
+    };
+  });
   bg.querySelectorAll('[data-sid-pick]').forEach(sel=>{
     sel.addEventListener('change', ()=>{
       const d = descs[+sel.getAttribute('data-sid-pick')];
@@ -3443,8 +4212,8 @@ async function importDigExcel(file){
     const h = digFindHeader(aoa);
     if(!h){ descs.push({ sheetName: sn, ok:false }); continue; }
     const meta = digParseMeta(aoa, h.row);
-    const subject = meta.subject || prevDoc.subject;
-    const level = meta.level || prevDoc.level;
+    const subject = meta.subject || '';
+    const level = meta.level || '';
     descs.push({ sheetName: sn, ok:true, aoa, h, meta, subject, level, cols: digClassifyCols(aoa, h, digMapKey(subject, level)) });
   }
   const valid = descs.filter(d=> d.ok);
@@ -3452,40 +4221,271 @@ async function importDigExcel(file){
   if(descs.length === 1) digProcessSheets(file, buf, isXlsx, valid);
   else openDigSheetPicker(file, buf, isXlsx, descs);
 }
-/* ---------- ترحيل ذكي من صورة أو PDF — كل المواد دفعة واحدة، مع تحقق بشري إلزامي ---------- */
+/* ---------- ترحيل ذكي من صورة أو PDF — سلسلة بدائل، ووضع يدوي مساعَد، ومساعد إرشادي ---------- */
+let digScanSession = null;   /* {file,b64,isPdf,mime,name} — يعيش في ذاكرة الجلسة فقط فلا تُفقد الصورة عند فشل القراءة */
+let digLastScanError = null;
+let digScanOk = false;
+const digSleep = ms => new Promise(r=> setTimeout(r, ms));
+async function digGeminiOnce(model, parts){
+  const ctrl = new AbortController();
+  const timer = setTimeout(()=> ctrl.abort(), 30000);
+  try{
+    const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent', {
+      method: 'POST', signal: ctrl.signal,
+      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': state.apiKey },
+      body: JSON.stringify({ contents: [{ parts }], generationConfig: { responseMimeType: 'application/json', temperature: 0.2 } })
+    });
+    clearTimeout(timer);
+    if(!res.ok){ const e = new Error('HTTP ' + res.status + ' من ' + model); e.status = res.status; throw e; }
+    const data = await res.json();
+    const text = (((data.candidates||[])[0]||{}).content && ((data.candidates||[])[0].content.parts||[]).map(p=> p.text||'').join('')) || '';
+    if(!text){ const e = new Error('رد فارغ من ' + model); e.status = 0; throw e; }
+    return text;
+  }catch(e){
+    clearTimeout(timer);
+    if(e.name === 'AbortError'){ const er = new Error('انتهت مهلة 30 ثانية مع ' + model); er.status = 'timeout'; throw er; }
+    throw e;
+  }
+}
+function digScanPrompt(){
+  return 'اقرأ كشف النقاط الورقي في المرفق (صورة أو PDF). هذا الكشف يجمع في صفحة واحدة نقاط كل المواد لكل تلميذ. لكل تلميذ أعد: الرقم (num) واللقب (family) والاسم (name) فقط — الكشف لا يحوي عموداً للرقم التعريفي المدرسي ولا لتاريخ الميلاد، فلا تطلبهما ولا تخترع لهما أي قيمة ولا تكتبهما في الناتج إطلاقاً. ' +
+    'المواد الممكنة: ' + DIG_SUBJECTS.join('، ') + ' — أعد فقط المواد الظاهرة فعلاً في الكشف. مكوّنات كل مادة كما تظهر في ترويسة الكشف حرفياً بما فيها الاختصارات: مثال «ق +مح» تُعاد «ق +مح» كما هي تماماً ولا توسّع الاختصار من عندك، و«ت وت» تُعاد كما هي. المادة ذات العلامة الواحدة تُعاد قيمتها رقماً واحداً لا كائناً. ' +
+    'العلامات أرقام من 0 إلى 10 بخطوة 0.25 فقط، كما هي مكتوبة (حوّل الأرقام المشرقية إلى غربية). الخلية الفارغة أو غير الواضحة: احذف مفتاحها ولا تخترع رقماً أبداً، والمادة غير الموجودة في الكشف احذف مفتاحها. ' +
+    'أعد JSON فقط بهذا الشكل: {"rows":[{"num":1,"family":"اللقب","name":"الاسم","subjects":{"اللغة العربية":{"التعبير والتواصل الشفهي":8,"ق +مح":7.5,"الإنتاج الكتابي":9,"الاختبار":8},"الرياضيات":{"الأعداد والحساب":9,"الاختبار":8.5},"اللغة الفرنسية":6.5}}]} — أعد كل الصفوف المقروءة حتى لو لم تتأكد من اسم صاحبها.';
+}
 async function scanMarksFile(file){
   if(!state.apiKey) return toast('القراءة بالذكاء الاصطناعي تحتاج مفتاحاً — اضبطه من زر المفتاح في الترويسة.', {error:true});
   const isPdf = /pdf/i.test(file.type||'') || /\.pdf$/i.test(file.name);
   const b64 = await new Promise(res=>{ const r = new FileReader(); r.onload = ()=> res(String(r.result).split(',')[1]); r.readAsDataURL(file); });
-  toast('جارٍ قراءة الكشف بالذكاء الاصطناعي — كل المواد وكل الشيتات…');
-  try{
-    const prompt = 'اقرأ كشف النقاط الورقي في المرفق (صورة أو PDF). هذا الكشف يجمع في صفحة واحدة نقاط كل المواد لكل تلميذ، ولكل تلميذ هوية ثابتة: الرقم التعريفي المدرسي (sid) إن وُجد عموده، والرقم (num)، واللقب (family)، والاسم (name)، وتاريخ الميلاد (birth) بصيغة YYYY-MM-DD إن أمكن قراءته. ' +
-      'المواد الممكنة: ' + DIG_SUBJECTS.join('، ') + ' — أعد فقط المواد الظاهرة فعلاً في الكشف. لكل مادة مكوّناتها كما تظهر في ترويسة الكشف (مثال: اللغة العربية بمكوّناتها: التعبير والتواصل الشفهي، القراءة والمحفوظات، الإنتاج الكتابي، الاختبار — والرياضيات بمكوّناتها: الأعداد والحساب، المقادير والقياس، تنظيم المعطيات، الفضاء والهندسة، الاختبار)، والمادة ذات العلامة الواحدة تُعاد قيمتها رقماً واحداً لا كائناً. ' +
-      'أعد JSON فقط بهذا الشكل: {"rows":[{"sid":"1000000001","num":1,"family":"اللقب","name":"الاسم","birth":"2015-03-14","subjects":{"اللغة العربية":{"التعبير والتواصل الشفهي":8,"القراءة والمحفوظات":7.5,"الإنتاج الكتابي":9,"الاختبار":8},"الرياضيات":{"الأعداد والحساب":9,"الاختبار":8.5},"اللغة الفرنسية":6.5}}]} — ' +
-      'مفاتيح المواد أسماؤها كما في الكشف، ومفاتيح المكوّنات تسمياتها كما في الكشف حرفياً. العلامات أرقام من 0 إلى 10 كما هي مكتوبة (حوّل الأرقام المشرقية إلى غربية). الخلية الفارغة أو غير الواضحة: احذف مفتاحها ولا تخترع رقماً أبداً، والمادة غير الموجودة في الكشف احذف مفتاحها. أعد كل الصفوف المقروءة حتى لو لم تتأكد من اسم صاحبها.';
-    const { text } = await geminiCall([{text: prompt}, { inlineData: { mimeType: isPdf ? 'application/pdf' : (file.type || 'image/jpeg'), data: b64 } }], { json: true });
-    const parsed = parseGeminiJSON(text);
-    const rows = (parsed.rows||[]).filter(r=> r && (r.family || r.name || r.num!==undefined || r.sid));
-    if(!rows.length) return toast('لم تُقرأ أي أسطر من المرفق.', {error:true});
-    reviewScannedRows(rows);
-  }catch(e){ toast('فشلت القراءة: ' + e.message, {error:true, ms:9000}); }
+  digScanSession = { file, b64, isPdf, mime: isPdf ? 'application/pdf' : (file.type || 'image/jpeg'), name: file.name };
+  digRunScanChain(state.aiModel || 'gemini-3.8-flash');
 }
+/* سلسلة البدائل: النموذج الأول فوراً ← (3 ثوانٍ) الثاني ← (8 ثوانٍ) الأول ثانية ← (15 ثانية) الثاني ثانية ← نافذة البدائل.
+   أخطاء 400/401/403 توقف السلسلة فوراً برسالة مفتاح. */
+async function digRunScanChain(firstModel){
+  if(!digScanSession) return toast('لا توجد صورة محفوظة في هذه الجلسة — اختر الصورة أولاً.', {error:true});
+  if(!state.apiKey) return toast('القراءة بالذكاء الاصطناعي تحتاج مفتاحاً — اضبطه من زر المفتاح في الترويسة.', {error:true});
+  const other = firstModel === 'gemini-3.8-flash' ? 'gemini-3.5-flash-lite' : 'gemini-3.8-flash';
+  const seq = [ { m: firstModel, wait: 0 }, { m: other, wait: 3000 }, { m: firstModel, wait: 8000 }, { m: other, wait: 15000 } ];
+  const parts = [{ text: digScanPrompt() }, { inlineData: { mimeType: digScanSession.mime, data: digScanSession.b64 } }];
+  const attempts = [];
+  toast('جارٍ قراءة الكشف بالذكاء الاصطناعي — كل المواد وكل الشيتات…');
+  for(const step of seq){
+    if(step.wait){ toast('النموذج مشغول — محاولة أخرى بنموذج بديل…'); await digSleep(step.wait); }
+    try{
+      const text = await digGeminiOnce(step.m, parts);
+      const parsed = parseGeminiJSON(text);
+      const rows = (parsed.rows||[]).filter(r=> r && (r.family || r.name || r.num !== undefined));
+      if(!rows.length){ attempts.push(step.m + ': لم تُقرأ أسطر'); continue; }
+      digScanOk = true; digLastScanError = null;
+      reviewScannedRows(rows);
+      return;
+    }catch(e){
+      attempts.push(step.m + ': ' + e.message);
+      digLastScanError = e;
+      if([400,401,403].includes(e.status)){ openDigScanFail(e, attempts, true); return; }
+    }
+  }
+  openDigScanFail(digLastScanError, attempts, false);
+}
+function openDigScanFail(err, attempts, keyErr){
+  const status = err && err.status !== undefined ? err.status : '503';
+  const bg = openModal(
+    '<div class="font-extrabold text-lg mb-2">تعذّرت القراءة الآلية</div>' +
+    (keyErr
+      ? '<p class="text-sm mb-3">المفتاح مرفوض (خطأ ' + escapeHtml(status) + ' من Google) — تحقق من نسخه كاملاً في زر المفتاح. صورتك محفوظة في الجلسة، لا حاجة لإعادة رفعها.</p>'
+      : '<p class="text-sm mb-3">النموذجان مشغولان الآن (خطأ ' + escapeHtml(status) + ' من Google) — ليست مشكلة في مفتاحك ولا في صورتك. جرّبنا النموذجين مرتين. يمكنك إعادة المحاولة الآن، أو التبديل للنموذج الآخر، أو الوضع اليدوي المساعَد — الصورة محفوظة، لا حاجة لإعادة رفعها.</p>') +
+    '<p class="text-sm muted mb-3">محاولات هذه الجولة: ' + escapeHtml((attempts||[]).join(' · ')) + '</p>' +
+    '<div class="flex gap-2 mt-3 flex-wrap">' +
+    '<button class="btn btn-brand" id="scan-retry">إعادة المحاولة الآن</button>' +
+    '<button class="btn btn-ghost" id="scan-switch">التبديل للنموذج الآخر</button>' +
+    '<button class="btn btn-ghost" id="scan-manual">الوضع اليدوي المساعَد</button>' +
+    '<button class="btn btn-ghost" id="scan-guide">؟ خطوات الرقمنة</button>' +
+    '<button class="btn btn-ghost" id="scan-close">إغلاق</button></div>',
+    { wide: true }
+  );
+  $('#scan-close', bg).onclick = closeModal;
+  $('#scan-retry', bg).onclick = ()=>{ closeModal(); digRunScanChain('gemini-3.8-flash'); };
+  $('#scan-switch', bg).onclick = ()=>{ closeModal(); digRunScanChain('gemini-3.5-flash-lite'); };
+  $('#scan-manual', bg).onclick = ()=>{ closeModal(); openDigManualEntry(); };
+  $('#scan-guide', bg).onclick = ()=>{ closeModal(); openDigGuide(err); };
+}
+/* الوضع اليدوي المساعَد: الصورة بجانب نموذج إدخال صفاً بصف — الصفوف تُبنى بالشكل نفسه
+   {num, family, name, subjects:{...}} وتدخل المراجعة والترحيل ذاتهما بقواعد التحقق نفسها */
+function digManualSubjectBlock(){
+  return '<div class="surface2 rounded-lg p-2 mb-2" data-ms-block>' +
+    '<div class="flex gap-2 flex-wrap items-end mb-2"><div style="flex:1;min-width:160px;"><label class="lbl">المادة</label><select class="inp" data-ms-subj>' +
+    DIG_SUBJECTS.map(s=> '<option>' + escapeHtml(s) + '</option>').join('') + '</select></div>' +
+    '<div style="width:130px;"><label class="lbl">علامة واحدة (إن وُجدت)</label><input class="inp" data-ms-single inputmode="decimal" placeholder="0–10"></div>' +
+    '<button type="button" class="btn btn-ghost" data-ms-addcomp style="min-height:44px;">+ مكوّن</button>' +
+    '<button type="button" class="btn btn-danger" data-ms-delsubj style="min-height:44px;">حذف المادة</button></div>' +
+    '<div data-ms-comps></div></div>';
+}
+function digManualCompRow(label, val){
+  return '<div class="flex gap-2 flex-wrap mb-1" data-ms-comp>' +
+    '<input class="inp" data-ms-clabel style="flex:1;min-width:150px;" placeholder="اسم المكوّن كما في الكشف (مثال: ق +مح)" value="' + escapeHtml(label||'') + '">' +
+    '<input class="inp" data-ms-cval style="width:110px;" inputmode="decimal" placeholder="العلامة" value="' + escapeHtml(val===undefined?'':val) + '">' +
+    '<button type="button" class="icon-btn" data-ms-delcomp aria-label="حذف المكوّن">✕</button></div>';
+}
+function openDigManualEntry(){
+  const imgHtml = (digScanSession && !digScanSession.isPdf)
+    ? '<img src="data:' + digScanSession.mime + ';base64,' + digScanSession.b64 + '" alt="صورة الكشف الورقي" style="width:100%;max-height:42vh;object-fit:contain;border:1px solid var(--c-line);border-radius:.75rem;" class="mb-3">'
+    : '<p class="muted text-sm mb-3">لا توجد صورة محفوظة في الجلسة — يمكنك الإدخال من الكشف الورقي مباشرة، أو اختيار صورة من زر «إدخال يدوي من صورة».</p>';
+  const bg = openModal(
+    '<div class="font-extrabold text-lg mb-2">الوضع اليدوي المساعَد — إدخال النقاط من الكشف</div>' +
+    '<p class="text-sm mb-2">' + DIG_MARK_RULE + '</p>' +
+    '<p class="text-sm mb-3">أدخل صفاً لكل تلميذ: الرقم واللقب والاسم، ثم لكل مادة مكوّناتها كما في ترويسة الكشف حرفياً (أو علامة واحدة). عند الإرسال تدخل الصفوف جدول التحقق البشري نفسه وبقواعد التحقق والمطابقة نفسها قبل أي ترحيل.</p>' +
+    imgHtml +
+    '<div id="manual-rows"></div>' +
+    '<div class="flex gap-2 mt-3 flex-wrap"><button class="btn btn-ghost" id="manual-add">+ إضافة صف</button>' +
+    '<button class="btn btn-brand" id="manual-go">إرسال إلى التحقق البشري</button>' +
+    '<button class="btn btn-ghost" id="manual-cancel">إلغاء</button></div>',
+    { wide: true }
+  );
+  const rowsEl = $('#manual-rows', bg);
+  const addRow = ()=>{
+    const d = document.createElement('div');
+    d.className = 'card mb-2'; d.setAttribute('data-m-row','');
+    d.innerHTML = '<div class="flex gap-2 flex-wrap mb-2">' +
+      '<div style="width:90px;"><label class="lbl">الرقم</label><input class="inp" data-m-num inputmode="numeric"></div>' +
+      '<div style="flex:1;min-width:130px;"><label class="lbl">اللقب</label><input class="inp" data-m-family></div>' +
+      '<div style="flex:1;min-width:130px;"><label class="lbl">الاسم</label><input class="inp" data-m-name></div>' +
+      '<button type="button" class="btn btn-ghost" data-m-addsubj style="min-height:44px;align-self:flex-end;">+ مادة</button>' +
+      '<button type="button" class="btn btn-danger" data-m-delrow style="min-height:44px;align-self:flex-end;">حذف الصف</button></div>' +
+      '<div data-m-subjects></div>';
+    rowsEl.appendChild(d);
+  };
+  addRow();
+  bg.addEventListener('click', e=>{
+    const addS = e.target.closest('[data-m-addsubj]');
+    if(addS){ const c = addS.closest('[data-m-row]').querySelector('[data-m-subjects]'); const tmp = document.createElement('div'); tmp.innerHTML = digManualSubjectBlock(); c.appendChild(tmp.firstElementChild); return; }
+    const addC = e.target.closest('[data-ms-addcomp]');
+    if(addC){ const c = addC.closest('[data-ms-block]').querySelector('[data-ms-comps]'); const tmp = document.createElement('div'); tmp.innerHTML = digManualCompRow('',''); c.appendChild(tmp.firstElementChild); return; }
+    const delC = e.target.closest('[data-ms-delcomp]');
+    if(delC){ delC.closest('[data-ms-comp]').remove(); return; }
+    const delS = e.target.closest('[data-ms-delsubj]');
+    if(delS){ delS.closest('[data-ms-block]').remove(); return; }
+    const delR = e.target.closest('[data-m-delrow]');
+    if(delR){ delR.closest('[data-m-row]').remove(); return; }
+  });
+  $('#manual-add', bg).onclick = addRow;
+  $('#manual-cancel', bg).onclick = closeModal;
+  $('#manual-go', bg).onclick = ()=>{
+    const rows = [];
+    $$('[data-m-row]', bg).forEach(rEl=>{
+      const family = rEl.querySelector('[data-m-family]').value.trim();
+      const name = rEl.querySelector('[data-m-name]').value.trim();
+      const num = rEl.querySelector('[data-m-num]').value.trim();
+      const subjects = {};
+      $$('[data-ms-block]', rEl).forEach(b=>{
+        const subj = b.querySelector('[data-ms-subj]').value;
+        const single = b.querySelector('[data-ms-single]').value.trim();
+        const comps = {};
+        $$('[data-ms-comp]', b).forEach(cr=>{
+          const lab = cr.querySelector('[data-ms-clabel]').value.trim();
+          const val = cr.querySelector('[data-ms-cval]').value.trim();
+          if(lab && val !== '') comps[lab] = val;
+        });
+        if(Object.keys(comps).length) subjects[subj] = comps;
+        else if(single !== '') subjects[subj] = single;
+      });
+      if(family || name || Object.keys(subjects).length) rows.push({ num: num === '' ? undefined : num, family, name, subjects });
+    });
+    if(!rows.length) return toast('أدخل صفاً واحداً على الأقل.', {error:true});
+    closeModal();
+    reviewScannedRows(rows);
+  };
+}
+/* المساعد الإرشادي «خطوات الرقمنة» — 6 خطوات بحالتها، وكل خطوة ناقصة تحمل زر فعل مباشراً */
+function openDigGuide(err){
+  if(state.dig) state.dig.guideSeen = true;
+  markDirty();
+  const status = err && err.status !== undefined ? err.status : null;
+  let banner = '';
+  if(status !== null && ([429,500,502,503].includes(status) || status === 'timeout' || status === 0))
+    banner = '<p class="text-sm mb-3" style="font-weight:800;border:1px dashed var(--c-warn);border-radius:.75rem;padding:.5rem .7rem;">Google مشغول الآن (' + escapeHtml(status === 'timeout' ? 'مهلة' : status) + ') — انتظر دقيقة وأعد المحاولة، أو استعمل الوضع اليدوي؛ مفتاحك سليم.</p>';
+  else if(status !== null && [400,401,403].includes(status))
+    banner = '<p class="text-sm mb-3" style="font-weight:800;border:1px dashed var(--c-danger);border-radius:.75rem;padding:.5rem .7rem;">المفتاح مرفوض — تحقق من نسخه كاملاً في زر المفتاح.</p>';
+  const steps = [
+    { ok: !!state.apiKey, label: 'مفتاح الذكاء الاصطناعي مضبوط؟', act: 'key', actLabel: 'ضبط المفتاح' },
+    { ok: !!digSession, label: 'ملف Excel الرسمي مستورَد في هذه الجلسة؟', act: 'import', actLabel: 'استيراد الملف' },
+    { ok: !!(digSession && digSession.sheets.length), label: 'الشيتات مختارة ومعالَجة؟', act: 'import', actLabel: 'اختيار الشيتات' },
+    { ok: !!digScanSession, label: 'صورة الكشف مختارة وواضحة؟', act: 'scan', actLabel: 'اختيار صورة' },
+    { ok: digScanOk, label: 'القراءة الآلية نجحت؟', act: 'retry', actLabel: 'إعادة القراءة' },
+    { ok: false, label: 'التحقق البشري والترحيل تمّا؟ (يُنجزان من جدول التحقق بعد كل قراءة)', act: 'manual', actLabel: 'الوضع اليدوي المساعَد' }
+  ];
+  const bg = openModal(
+    '<div class="font-extrabold text-lg mb-2">خطوات الرقمنة — مساعد إرشادي</div>' + banner +
+    '<div class="grid gap-2">' + steps.map((s,i)=>
+      '<div class="flex items-center gap-2 flex-wrap surface2 rounded-lg p-2"><span class="chip" style="' + (s.ok ? 'border-color:var(--c-ok);color:var(--c-ok);' : 'border-color:var(--c-warn);color:var(--c-warn);') + '">' + (s.ok ? '✓' : '⚠') + '</span>' +
+      '<span class="text-sm" style="flex:1;min-width:180px;">' + (i+1) + '. ' + escapeHtml(s.label) + '</span>' +
+      (s.ok ? '' : '<button type="button" class="btn btn-ghost" data-guide-act="' + s.act + '" style="min-height:40px;">' + s.actLabel + '</button>') + '</div>').join('') + '</div>' +
+    '<p class="text-sm muted mt-3">إن تعذّرت القراءة الآلية (ازدحام Google مثلاً) فالوضع اليدوي المساعَد يبقي صورتك محفوظة ويُدخل النقاط بالتحقق نفسه.</p>' +
+    '<div class="flex gap-2 mt-3"><button class="btn btn-brand" id="guide-close">إغلاق</button></div>',
+    { wide: true }
+  );
+  $('#guide-close', bg).onclick = closeModal;
+  $$('[data-guide-act]', bg).forEach(b=>{
+    b.onclick = ()=>{
+      const act = b.getAttribute('data-guide-act');
+      closeModal();
+      if(act === 'key'){ const k = $('#btn-ai-key'); if(k) k.click(); }
+      else if(act === 'import'){ const f = $('#dig-import'); if(f) f.click(); }
+      else if(act === 'scan'){ const f = $('#dig-scan'); if(f) f.click(); }
+      else if(act === 'retry'){ if(digScanSession) digRunScanChain(state.aiModel || 'gemini-3.8-flash'); else { const f = $('#dig-scan'); if(f) f.click(); } }
+      else if(act === 'manual'){ openDigManualEntry(); }
+    };
+  });
+}
+/* الفاحص الموحد للعلامات — خمس حالات: empty / invalid / range / step / ok.
+   القاعدة: 0–10 حصراً وبخطوة 0.25 فقط. الأرقام المشرقية والفاصلة العربية مقبولة.
+   ممنوع القصّ الصامت: كل مخالف يُرفض ويُبلَّغ. parseMark يبقى لقيم مخزَّنة فقط. */
 function digValidateMark(v){
   if(v===null||v===undefined||String(v).trim()==='') return { state:'empty' };
-  const n = parseFloat(normalizeDigits(v).replace(',','.'));
+  const s = normalizeDigits(v).replace(/,/g,'.');
+  if(!/^-?\d+(\.\d+)?$/.test(s)) return { state:'invalid', raw: v };
+  const n = parseFloat(s);
   if(isNaN(n)) return { state:'invalid', raw: v };
   if(n < 0 || n > 10) return { state:'range', raw: v, value: n };
+  if(Math.abs(n * 4 - Math.round(n * 4)) > 1e-9) return { state:'step', raw: v, value: n };
   return { state:'ok', value: n };
+}
+function digMarkRejectMsg(chk){
+  const raw = String(chk.raw===undefined ? '' : chk.raw);
+  if(chk.state === 'range') return '«' + raw + '» مرفوضة — العلامة من 0 إلى 10 فقط.';
+  if(chk.state === 'step') return '«' + raw + '» مرفوضة — العلامة بخطوة 0.25 فقط (مثل 8.25 أو 9.5).';
+  return '«' + raw + '» ليست علامة — أدخل رقماً من 0 إلى 10 بخطوة 0.25.';
+}
+const DIG_MARK_RULE = 'العلامة من 0 إلى 10 بخطوة 0.25 فقط — مثل 8.25 و9.5؛ تُرفض 8.3 وأي قيمة فوق 10.';
+/* دالة تطبيق موحّدة للعلامة: الإدخال اليدوي وكل المسارات الصوتية تمرّ منها حصراً */
+function digApplyMark(row, ctx, compKey, rawVal){
+  const comp = digCompOf(row, ctx);
+  let chk;
+  if(rawVal === '' || rawVal === null || rawVal === undefined) chk = { state:'empty' };
+  else if(typeof rawVal === 'number') chk = digValidateMark(String(rawVal));
+  else chk = digValidateMark(rawVal);
+  if(chk.state !== 'ok' && chk.state !== 'empty') return { ok:false, chk };
+  const oldVal = comp[compKey];
+  if(chk.state === 'empty') delete comp[compKey]; else comp[compKey] = chk.value;
+  digSyncRow(row, ctx);
+  markDirty();
+  /* تحديث خلايا الجدول والبطاقات لهذا الصف دون إعادة رسم كاملة */
+  $$( '[data-dig-row="' + CSS.escape(String(row.id)) + '"]' ).forEach(scope=>{
+    const caEl = scope.querySelector('[data-ca]'); if(caEl){ const ca = digContAvg(row, ctx); caEl.innerHTML = '<b>' + (ca===null?'—':fmt(ca)) + '</b>'; }
+    const avgEl = scope.querySelector('[data-avg]'); if(avgEl){ const avg = digSubjAvg(row, ctx); avgEl.innerHTML = '<b>' + (avg===null?'—':fmt(avg)) + '</b>'; }
+    const ap = scope.querySelector('input[data-f="appr"]'); if(ap && !(row.apprLock||{})[ctx]) ap.value = digApprOf(row, ctx);
+  });
+  return { ok:true, chk, oldVal, newVal: chk.state==='ok' ? chk.value : '' };
 }
 /* توحيد اسم مادة مقروءة مع أسماء المواد المعروفة */
 function digCanonSubject(name){
   return digCanonSubjectName(name) || String(name||'').trim();
 }
 /* ربط علامات مادة مقروءة (كائن مكوّنات أو رقم واحد) بمكوّنات وثيقة الوجهة */
-function digResolveSubjectMarks(rawMarks, destDoc){
+function digResolveSubjectMarks(rawMarks, destDoc, overrides){
   const comps = (destDoc && destDoc.comps) || [];
   const out = [];   /* {key,label,raw,state...} */
-  const lost = [];  /* تسميات مقروءة بلا خانة مطابقة */
+  const lost = [];  /* تسميات مقروءة بلا خانة مطابقة وبلا قرار ربط */
   const pushVal = (comp, raw)=>{
     const chk = digValidateMark(raw);
     out.push({ key: comp.key, label: comp.label, raw: chk.state==='ok' ? chk.value : (chk.state==='empty' ? '' : chk.raw), state: chk.state });
@@ -3499,11 +4499,16 @@ function digResolveSubjectMarks(rawMarks, destDoc){
   }
   Object.keys(rawMarks).forEach(label=>{
     const raw = rawMarks[label];
-    let comp = comps.find(c=> digNormLabel(c.label) === digNormLabel(label));
+    const ov = overrides && overrides[digNormLabel(label)];
+    if(ov === '__ignore') return;
+    let comp = null;
+    if(ov) comp = comps.find(c=> c.key === ov) || null;
+    if(!comp) comp = comps.find(c=> digNormLabel(c.label) === digNormLabel(label));
     if(!comp){
       const slot = digAutoSlot(label, digMapKey(destDoc.subject, destDoc.level));
       if(slot) comp = comps.find(c=> c.key === slot);
     }
+    if(!comp) comp = comps.find(c=> c.key === 'c:' + digNormLabel(label));
     if(comp && !out.some(o=> o.key === comp.key)) pushVal(comp, raw);
     else if(!comp) lost.push(label);
   });
@@ -3512,7 +4517,7 @@ function digResolveSubjectMarks(rawMarks, destDoc){
 function reviewScannedRows(readRows){
   digEnsureDocs();
   const active = digDoc();
-  /* المواد المقروءة ووجهاتها */
+  const cohortKey = digCohortKey(active);
   const subjNames = [];
   readRows.forEach(rr=>{
     const subs = rr.subjects || (rr.marks ? { [active.subject]: rr.marks } : {});
@@ -3532,17 +4537,17 @@ function reviewScannedRows(readRows){
     const full = (fam + ' ' + nam).trim();
     const sid = rr.sid!==undefined && rr.sid!==null ? String(rr.sid).trim() : '';
     const numInt = parseInt(normalizeDigits(rr.num), 10);
-    const birth = String(rr.birth||'').trim();
-    const found = digFindRow({ sid, num: numInt, name: full, birth });
-    const target = found.row;
-    const nameWarn = target && full && digNormLabel(target.name) !== digNormLabel(full) &&
-      digNormLabel(target.name) !== digNormLabel(nam + ' ' + fam);
+    const birth = normalizeBirth(rr.birth);
+    const found = digFindRow({ sid, num: numInt, name: full, birth }, cohortKey);
+    let target = found.row || null;
+    let candidate = found.candidate || null;
+    if(found.status === 'conflict'){ candidate = found.row; target = null; }
     const rawSubs = rr.subjects || (rr.marks ? { [active.subject]: rr.marks } : {});
     const perSubj = {};
     Object.keys(rawSubs).forEach(k=>{ perSubj[digCanonSubject(k)] = rawSubs[k]; });
-    return { i, fam, nam, full, sid, num: isNaN(numInt) ? '' : numInt, birth, target, how: found.how, nameWarn, perSubj };
+    return { i, fam, nam, full, sid, num: isNaN(numInt) ? '' : numInt, birth, target, candidate, status: found.status, how: found.how, candidates: found.candidates || [], perSubj };
   });
-  const targetOpts = state.dig.rows.map(r=>'<option value="' + escapeHtml(r.id) + '">' + escapeHtml(((r.sid ? 'تعريفي ' + r.sid + ' — ' : '') || (r.num!==undefined&&r.num!=='' ? r.num + ' — ' : '')) + r.name) + '</option>').join('');
+  const targetOpts = state.dig.rows.filter(r=> !r.isSample).map(r=>'<option value="' + escapeHtml(r.id) + '">' + escapeHtml(((r.sid ? 'تعريفي ' + r.sid + ' — ' : '') || (r.num!==undefined&&r.num!=='' ? r.num + ' — ' : '')) + r.name) + '</option>').join('');
   const headSubj = subjInfo.map(si=>{
     const opts = si.docs.map(d=>'<option value="' + escapeHtml(d.ctx) + '"' + (d.ctx===si.defCtx ? ' selected' : '') + '>شيت: ' + escapeHtml(d.subject) + ' · ' + escapeHtml(d.term||'') + ' · ' + escapeHtml(d.group||'') + (d.sheetName ? ' · «' + escapeHtml(d.sheetName) + '»' : '') + '</option>').join('') +
       '<option value="__create"' + (!si.hasSheet ? ' selected' : '') + '>إنشاء شيت جديد لهذه المادة (نفس فصل وفوج الجدول الحالي)</option>' +
@@ -3551,44 +4556,112 @@ function reviewScannedRows(readRows){
       (si.hasSheet ? '' : ' <span class="chip" style="border-color:var(--c-danger);color:var(--c-danger);">لا شيت مطابق ⚠</span>') +
       '<select class="inp mt-1" data-dest="' + si.si + '" style="min-width:200px;">' + opts + '</select></th>';
   }).join('');
+  const provComps = (si, e)=>{
+    const raw = e.perSubj[si.name];
+    if(raw === null || raw === undefined) return [];
+    if(typeof raw !== 'object') return [{ key:'mark', label:'العلامة' }];
+    const seen = {}; const out = [];
+    Object.keys(raw).forEach(label=>{
+      const slot = digAutoSlot(label, digMapKey(si.name, active.level));
+      const key = (slot && !['contAvg','subjAvg','appr','__ignore'].includes(slot)) ? slot : ('c:' + digNormLabel(label));
+      if(seen[key]) return; seen[key] = true;
+      out.push({ key, label: (digSlotDef(key)||{}).label || label });
+    });
+    return out;
+  };
   const body = entries.map(e=>{
-    const status = e.target
-      ? '<span class="chip">مطابق ' + escapeHtml(e.how) + (e.nameWarn ? ' — تحقق من الاسم!' : '') + '</span>'
-      : '<span class="chip" style="border-color:var(--c-danger);color:var(--c-danger);">غير مطابق ⚠</span>';
-    const link = e.target
-      ? '<span class="text-sm">' + escapeHtml(e.target.name) + (e.target.sid ? '<br><span class="muted">تعريفي: ' + escapeHtml(e.target.sid) + '</span>' : '') + '</span>'
-      : '<select class="inp" data-link="' + e.i + '" style="max-width:230px;"><option value="__skip">تجاهل هذا السطر (قرارك)</option><option value="__new">إضافته كتلميذ جديد</option>' + targetOpts + '</select>';
+    let status, link;
+    if(e.status === 'sid') status = '<span class="chip" style="border-color:var(--c-ok);color:var(--c-ok);">مطابق بالرقم التعريفي ✓</span>';
+    else if(e.status === 'nb') status = '<span class="chip" style="border-color:var(--c-ok);color:var(--c-ok);">مطابق بالاسم وتاريخ الميلاد ✓</span>';
+    else if(e.status === 'num') status = '<span class="chip">مطابق بالرقم</span>';
+    else if(e.status === 'nameonly') status = '<span class="chip" style="border-color:var(--c-warn);color:var(--c-warn);">مطابق بالاسم فقط — تحقّق قبل الترحيل</span>';
+    else if(e.status === 'conflict') status = '<span class="chip" style="border-color:var(--c-danger);color:var(--c-danger);">تعارض هوية ⚠</span>';
+    else if(e.status === 'ambiguous') status = '<span class="chip" style="border-color:var(--c-danger);color:var(--c-danger);">غامض — يحتاج مراجعة ⚠</span>';
+    else status = '<span class="chip" style="border-color:var(--c-danger);color:var(--c-danger);">غير مطابق — يحتاج مراجعة ⚠</span>';
+    if(e.target){
+      const nameDiff = e.full && digNormLabel(e.target.name) !== digNormLabel(e.full);
+      link = '<span class="text-sm">' + escapeHtml(e.target.name) + ' <span class="chip">من الملف</span>' +
+        (e.target.sid ? '<br><span class="muted">تعريفي: ' + escapeHtml(e.target.sid) + '</span>' : '') +
+        (nameDiff ? '<br><span class="text-sm" style="color:var(--c-warn);font-weight:700;">تعارض: المقروء «' + escapeHtml(e.full) + '» ≠ الملف «' + escapeHtml(e.target.name) + '» — اعتُمدت قيمة الملف</span>' : '') + '</span>';
+    } else if(e.status === 'nameonly' && e.candidate){
+      link = '<span class="text-sm">مرشح: ' + escapeHtml(e.candidate.name) + '</span>' +
+        '<label class="flex items-center gap-2 mt-1" style="min-height:44px;"><input type="checkbox" data-confirm-name="' + e.i + '" style="width:22px;height:22px;"> أؤكد أن هذا هو التلميذ نفسه</label>' +
+        '<input type="hidden" data-link-fixed="' + e.i + '" value="' + escapeHtml(e.candidate.id) + '">';
+    } else {
+      const candOpts = e.candidates.map(c=>'<option value="' + escapeHtml(c.id) + '">مرشح: ' + escapeHtml(c.name) + (c.sid ? ' (تعريفي ' + escapeHtml(c.sid) + ')' : '') + '</option>').join('');
+      link = '<select class="inp" data-link="' + e.i + '" style="max-width:230px;"><option value="__skip">تجاهل هذا السطر (قرارك)</option>' + candOpts + '<option value="__new">إضافته كتلميذ جديد</option>' + targetOpts + '</select>';
+    }
+    /* أعمدة الهوية: قيم الملف للقراءة فقط عند وجود هدف مطابق، وإلا حقول إدخال يدوي (لتلميذ جديد) */
+    const idCells = e.target
+      ? '<td><span class="only-mobile">الرقم التعريفي المدرسي (من الملف)</span><input class="inp" style="min-width:120px;" value="' + escapeHtml(e.target.sid||'') + '" disabled title="من الملف — لا تُكتب الهوية من الصورة أبداً"></td>' +
+        '<td>' + escapeHtml(e.target.num!==undefined && e.target.num!=='' ? e.target.num : e.num) + '</td>' +
+        '<td><span class="only-mobile">اللقب والاسم (من الملف)</span><input class="inp" value="' + escapeHtml(e.target.name) + '" disabled title="من الملف"></td>' +
+        '<td><span class="only-mobile">تاريخ الميلاد (من الملف)</span><input class="inp" style="min-width:120px;" value="' + escapeHtml(normalizeBirth(e.target.birth)) + '" disabled title="من الملف"></td>'
+      : '<td><span class="only-mobile">الرقم التعريفي المدرسي</span><input class="inp" style="min-width:120px;" data-sr="' + e.i + '" data-f="sid" value="' + escapeHtml(e.sid) + '" placeholder="الرقم التعريفي"></td>' +
+        '<td>' + escapeHtml(e.num) + '</td>' +
+        '<td><span class="only-mobile">اللقب والاسم كما قُرئا</span><input class="inp" data-sr="' + e.i + '" data-f="fullname" value="' + escapeHtml(e.full) + '"></td>' +
+        '<td><span class="only-mobile">تاريخ الميلاد</span><input class="inp" style="min-width:120px;" data-sr="' + e.i + '" data-f="birth" value="' + escapeHtml(e.birth) + '" placeholder="YYYY-MM-DD"></td>';
     const cells = subjInfo.map(si=>{
       if(!(si.name in e.perSubj)) return '<td><span class="muted">—</span></td>';
       const destDoc = digDocByCtx(si.defCtx) || (si.docs[0] || null);
-      if(!destDoc) return '<td><span class="text-sm" style="color:var(--c-danger);">وجهتها تُنشأ عند الترحيل — راجع القيم في الكشف.</span></td>';
-      const res = digResolveSubjectMarks(e.perSubj[si.name], destDoc);
-      let h = res.cells.map(c=>{
-        const bad = c.state==='invalid' || c.state==='range';
+      const useDoc = destDoc || { subject: si.name, level: active.level, comps: provComps(si, e) };
+      const res = digResolveSubjectMarks(e.perSubj[si.name], useDoc);
+      let h = '<div class="rv-comps">' + res.cells.map(c=>{
+        const bad = c.state==='invalid' || c.state==='range' || c.state==='step';
+        const title = c.state==='range' ? 'خارج المجال 0–10 — صحّحها أو احذفها' : c.state==='step' ? 'ليست من مضاعفات 0.25 — صحّحها أو احذفها' : c.state==='invalid' ? 'قيمة غير رقمية — صحّحها أو احذفها' : DIG_MARK_RULE;
         return '<label class="block mb-1"><span class="muted" style="font-size:.72rem;">' + escapeHtml(c.label) + '</span>' +
-          '<input class="inp" inputmode="decimal" style="min-width:74px;' + (bad ? 'border-color:var(--c-danger);' : '') + '" data-sr="' + e.i + '" data-subj="' + si.si + '" data-comp="' + escapeHtml(c.key) + '" value="' + escapeHtml(c.raw) + '" placeholder="ما قُرئ" title="' + (c.state==='range' ? 'خارج المجال 0–10 — صحّحها أو احذفها' : c.state==='invalid' ? 'قيمة غير رقمية — صحّحها أو احذفها' : 'وجهتها: ' + escapeHtml(si.name)) + '"></label>';
-      }).join('');
-      if(res.lost.length) h += '<div class="text-sm" style="color:var(--c-danger);">بلا خانة مطابقة في الشيت: ' + escapeHtml(res.lost.join('، ')) + ' — لن تُرحَّل.</div>';
-      return '<td>' + (h || '<span class="muted">—</span>') + '</td>';
+          '<input class="inp" inputmode="decimal" style="min-width:74px;' + (bad ? 'border-color:var(--c-danger);' : '') + '" data-sr="' + e.i + '" data-subj="' + si.si + '" data-comp="' + escapeHtml(c.key) + '" value="' + escapeHtml(c.raw) + '" placeholder="ما قُرئ" title="' + escapeHtml(title) + '"></label>';
+      }).join('') + '</div>';
+      if(res.lost.length){
+        const compOpts = useDoc.comps.map(c=>'<option value="' + escapeHtml(c.key) + '">اربطها بـ: ' + escapeHtml(c.label) + '</option>').join('');
+        h += res.lost.map(lab=>
+          '<div class="mt-1"><span class="text-sm" style="color:var(--c-danger);font-weight:700;">بلا خانة مطابقة: «' + escapeHtml(lab) + '» — لن تُرحَّل دون قرارك:</span>' +
+          '<select class="inp" data-link-slot data-subj="' + si.si + '" data-label="' + escapeHtml(digNormLabel(lab)) + '" style="max-width:260px;"><option value="">اختر قراراً…</option>' + compOpts + '<option value="__ignore">تجاهلها بقراري</option></select></div>').join('');
+      }
+      return '<td><span class="only-mobile">' + escapeHtml(si.name) + '</span>' + (h || '<span class="muted">—</span>') + '</td>';
     }).join('');
     return '<tr' + (e.target ? '' : ' style="background:rgba(179,53,43,.07);"') + '>' +
-      '<td>' + status + '</td>' +
-      '<td><input class="inp" style="min-width:120px;" data-sr="' + e.i + '" data-f="sid" value="' + escapeHtml(e.sid) + '" placeholder="الرقم التعريفي"></td>' +
-      '<td>' + escapeHtml(e.num) + '</td>' +
-      '<td><input class="inp" data-sr="' + e.i + '" data-f="fullname" value="' + escapeHtml(e.full) + '"></td>' +
-      '<td><input class="inp" style="min-width:120px;" data-sr="' + e.i + '" data-f="birth" value="' + escapeHtml(e.birth) + '" placeholder="YYYY-MM-DD"></td>' +
-      '<td>' + link + '</td>' + cells + '</tr>';
+      '<td><span class="only-mobile">الحالة</span>' + status + '</td>' +
+      idCells +
+      '<td><span class="only-mobile">الربط بجدول الرقمنة</span>' + link + '</td>' + cells + '</tr>';
   }).join('');
   const bg = openModal(
     '<div class="font-extrabold text-lg mb-2">التحقق البشري قبل الترحيل الذكي — كل المواد</div>' +
-    '<p class="text-sm mb-3">راجع كل سطر وصحّح ما يلزم. كل علامة وجهتها مبيّنة في رأس عمود مادتها (الشيت المطابق للمادة والفصل والفوج) — بدّل الوجهة من القائمة إن لزم. المطابقة بالهوية الثابتة: الرقم التعريفي المدرسي، ثم الاسم وتاريخ الميلاد، ثم الرقم. الصفوف المعلَّمة «غير مطابق» لن تُرحَّل إلا بقرارك الصريح (ربط بتلميذ أو إضافة كجديد أو تجاهل)، والمواد بلا شيت مطابق معلَّمة ويمكنك إنشاء شيتها أو تجاهلها. الخلايا الحمراء خارج المجال 0–10 أو غير رقمية وتُرفض عند الترحيل إن بقيت كما هي. لن يُرحَّل شيء قبل ضغطك «ترحيل».</p>' +
-    '<div style="overflow-x:auto;"><table class="data"><thead><tr><th>الحالة</th><th>الرقم التعريفي المدرسي</th><th>الرقم</th><th>اللقب والاسم كما قُرئا</th><th>تاريخ الميلاد كما قُرئ</th><th>الربط بجدول الرقمنة</th>' + headSubj + '</tr></thead><tbody>' + body + '</tbody></table></div>' +
-    '<div class="flex gap-2 mt-3 flex-wrap"><button class="btn btn-brand" id="scan-merge">ترحيل الأسطر المراجعة إلى شيتاتها</button><button class="btn btn-ghost" id="scan-cancel">إلغاء</button></div>',
+    '<p class="text-sm mb-2" style="font-weight:800;">' + DIG_MARK_RULE + '</p>' +
+    '<p class="text-sm mb-3">راجع كل سطر وصحّح ما يلزم. الهوية عند وجود تلميذ مطابق تُعرض من الملف للقراءة فقط ولا تُكتب من الصورة أبداً — الاستثناء الوحيد تلميذ جديد تُؤخذ هويته من حقول الإدخال اليدوي هنا. المطابقة بالاسم فقط تتطلب تأكيداً صريحاً بخانة الاختيار. كل علامة وجهتها مبيّنة في رأس عمود مادتها — بدّل الوجهة من القائمة إن لزم. الخلايا الحمراء مرفوضة القاعدة وتُرفض عند الترحيل إن بقيت كما هي، والمكوّنات بلا خانة تحتاج قرار ربط أو تجاهل قبل الترحيل. لن يُرحَّل شيء قبل ضغطك «ترحيل».</p>' +
+    '<div class="scan-review-wrap" style="overflow-x:auto;"><table class="data scan-review-table"><thead><tr><th>الحالة</th><th>الرقم التعريفي المدرسي</th><th>الرقم</th><th>اللقب والاسم</th><th>تاريخ الميلاد</th><th>الربط بجدول الرقمنة</th>' + headSubj + '</tr></thead><tbody>' + body + '</tbody></table></div>' +
+    '<div class="scan-actions flex gap-2 mt-3 flex-wrap"><button class="btn btn-brand" id="scan-merge">ترحيل الأسطر المراجعة إلى شيتاتها</button><button class="btn btn-ghost" id="scan-cancel">إلغاء</button></div>',
     { wide: true }
   );
+  /* التسمية المتكررة تُربط مرة واحدة وتُطبَّق على الكل */
+  $$('[data-link-slot]', bg).forEach(sel=>{
+    sel.addEventListener('change', ()=>{
+      $$('[data-link-slot]', bg).forEach(o=>{ if(o !== sel && o.getAttribute('data-label') === sel.getAttribute('data-label') && o.getAttribute('data-subj') === sel.getAttribute('data-subj')) o.value = sel.value; });
+    });
+  });
   $('#scan-cancel', bg).onclick = closeModal;
   $('#scan-merge', bg).onclick = ()=>{
-    let merged = 0, cells = 0, rejected = 0, ignored = 0, added = 0;
+    /* يُمنع الترحيل ما دام توجد تسمية بلا قرار ربط */
+    const undecided = $$('[data-link-slot]', bg).filter(s=> !s.value);
+    if(undecided.length){
+      toast('توجد ' + undecided.length + ' تسمية مكوّن بلا قرار ربط — اربطها بخانة أو اختر «تجاهلها بقراري» قبل الترحيل.', {error:true});
+      return;
+    }
+    /* قرارات الربط اليدوي تُحفظ وتُبنى منها خريطة تجاوزات */
+    const overridesBySubj = {};
+    $$('[data-link-slot]', bg).forEach(sel=>{
+      const si = subjInfo[+sel.getAttribute('data-subj')]; if(!si) return;
+      if(!overridesBySubj[si.name]) overridesBySubj[si.name] = {};
+      overridesBySubj[si.name][sel.getAttribute('data-label')] = sel.value;
+      const destSel = bg.querySelector('[data-dest="' + si.si + '"]');
+      const destDoc = destSel && destSel.value !== '__create' && destSel.value !== '__skip' ? digDocByCtx(destSel.value) : null;
+      const mk = digMapKey(si.name, destDoc ? destDoc.level : active.level);
+      if(!state.digMaps) state.digMaps = {};
+      if(!state.digMaps[mk]) state.digMaps[mk] = {};
+      state.digMaps[mk][sel.getAttribute('data-label')] = sel.value;
+    });
+    let merged = 0, cells = 0, rejected = 0, ignored = 0, added = 0, unconfirmed = 0;
+    const rejectedList = [];
     const perSubjCount = {};
     const createdCtx = {};
     const destCtxOf = si=>{
@@ -3597,7 +4670,20 @@ function reviewScannedRows(readRows){
       if(v === '__skip') return null;
       if(v === '__create'){
         if(createdCtx[si.name]) return createdCtx[si.name];
-        let doc = { subject: si.name, level: active.level, term: active.term, schoolYear: active.schoolYear, group: active.group, comps: digDefaultCompKeys(si.name).map(k=> ({ key:k, label:(digSlotDef(k)||{}).label || k })), sheetName: '' };
+        /* المكوّنات تُشتق من تسميات الكشف المقروءة عبر digAutoSlot (وc:<التسمية> لغير المطابق) لا من قالب */
+        const compSeen = {}; const compList = [];
+        entries.forEach(e2=>{
+          const raw = e2.perSubj[si.name];
+          if(raw === null || raw === undefined) return;
+          if(typeof raw !== 'object'){ if(!compSeen['mark']){ compSeen['mark'] = true; compList.push({ key:'mark', label:'العلامة' }); } return; }
+          Object.keys(raw).forEach(label=>{
+            const slot = digAutoSlot(label, digMapKey(si.name, active.level));
+            const key = (slot && !['contAvg','subjAvg','appr','__ignore'].includes(slot)) ? slot : ('c:' + digNormLabel(label));
+            if(compSeen[key]) return; compSeen[key] = true;
+            compList.push({ key, label: (digSlotDef(key)||{}).label || label });
+          });
+        });
+        let doc = { subject: si.name, level: active.level, term: active.term, schoolYear: active.schoolYear, group: active.group, comps: compList, sheetName: '' };
         doc.ctx = digCtxKey(doc);
         const ex = digDocByCtx(doc.ctx);
         if(ex) doc = ex; else state.dig.docs.push(doc);
@@ -3608,6 +4694,11 @@ function reviewScannedRows(readRows){
     };
     entries.forEach(e=>{
       let row = e.target;
+      if(!row && e.status === 'nameonly' && e.candidate){
+        const chkBox = bg.querySelector('[data-confirm-name="' + e.i + '"]');
+        if(chkBox && chkBox.checked) row = e.candidate;
+        else { unconfirmed++; ignored++; return; }
+      }
       const linkSel = bg.querySelector('[data-link="' + e.i + '"]');
       if(!row && linkSel){
         if(linkSel.value === '__skip'){ ignored++; return; }
@@ -3615,7 +4706,7 @@ function reviewScannedRows(readRows){
           const nameInp = bg.querySelector('input[data-sr="' + e.i + '"][data-f="fullname"]');
           const sidInp = bg.querySelector('input[data-sr="' + e.i + '"][data-f="sid"]');
           const birthInp = bg.querySelector('input[data-sr="' + e.i + '"][data-f="birth"]');
-          row = { id: 'R' + Date.now().toString(36) + e.i, sid: sidInp ? sidInp.value.trim() : e.sid, num: e.num || (state.dig.rows.length + 1), name: (nameInp ? nameInp.value.trim() : '') || e.full || 'تلميذ جديد', birth: birthInp ? birthInp.value.trim() : e.birth, marks:{}, comp:{}, appr:{}, apprLock:{} };
+          row = { id: digNewId('R'), sid: sidInp ? sidInp.value.trim() : e.sid, num: e.num || '', name: (nameInp ? nameInp.value.trim() : '') || e.full || 'تلميذ جديد', birth: normalizeBirth(birthInp ? birthInp.value : e.birth), marks:{}, comp:{}, appr:{}, apprLock:{}, _cohort: cohortKey };
           state.dig.rows.push(row); added++;
         } else {
           row = state.dig.rows.find(r=> String(r.id) === linkSel.value) || null;
@@ -3623,18 +4714,14 @@ function reviewScannedRows(readRows){
         }
       }
       if(!row){ ignored++; return; }
-      /* الهوية الثابتة تُستكمل مما قُرئ ولا تُستبدل إن وُجدت */
-      const sidInp = bg.querySelector('input[data-sr="' + e.i + '"][data-f="sid"]');
-      if(sidInp && sidInp.value.trim() && !row.sid) row.sid = sidInp.value.trim();
-      const birthInp = bg.querySelector('input[data-sr="' + e.i + '"][data-f="birth"]');
-      if(birthInp && birthInp.value.trim() && !row.birth) row.birth = birthInp.value.trim();
+      /* الهوية لا تُكتب من الصورة أبداً لتلميذ موجود — تبقى قيم الملف كما هي */
       let touchedAny = false;
       subjInfo.forEach(si=>{
         if(!(si.name in e.perSubj)) return;
         const ctx = destCtxOf(si);
         if(!ctx) return;
         const destDoc = digDocByCtx(ctx); if(!destDoc) return;
-        const res = digResolveSubjectMarks(e.perSubj[si.name], destDoc);
+        const res = digResolveSubjectMarks(e.perSubj[si.name], destDoc, overridesBySubj[si.name]);
         const comp = digCompOf(row, ctx);
         let touched = false;
         res.cells.forEach(c=>{
@@ -3642,7 +4729,7 @@ function reviewScannedRows(readRows){
           const raw = inp ? inp.value.trim() : (c.state==='ok' ? String(c.raw) : '');
           if(raw === '') return;
           const chk = digValidateMark(raw);
-          if(chk.state !== 'ok'){ rejected++; return; }
+          if(chk.state !== 'ok'){ rejected++; rejectedList.push(row.name + ' — ' + si.name + ' / ' + c.label + ': «' + raw + '» (' + digMarkRejectMsg(chk) + ')'); return; }
           comp[c.key] = chk.value; cells++; touched = true;
           perSubjCount[si.name] = (perSubjCount[si.name]||0) + 1;
         });
@@ -3652,11 +4739,13 @@ function reviewScannedRows(readRows){
     });
     markDirty(); renderDigTable(); closeModal();
     const destSummary = Object.keys(perSubjCount).map(s=> s + ': ' + perSubjCount[s] + ' علامة في شيتها').join(' · ');
-    toast('اكتمل الترحيل الذكي بعد تحققك: ' + merged + ' تلميذاً، ' + cells + ' علامة كلٌّ في محلّها' + (destSummary ? ' (' + destSummary + ')' : '') +
-      (added ? '، ' + added + ' تلميذ جديد' : '') +
-      (Object.keys(createdCtx).length ? '، أُنشئ شيت جديد لـ: ' + Object.keys(createdCtx).join('، ') : '') +
-      (rejected ? '، رُفضت ' + rejected + ' خلية غير صالحة' : '') +
-      (ignored ? '، تُرك ' + ignored + ' سطر غير مطابق بقرارك' : '') + '.', { ms: 12000 });
+    const details = 'رُحّل ' + merged + ' تلميذاً، ' + cells + ' علامة كلٌّ في محلّها' + (destSummary ? ' (' + destSummary + ')' : '') +
+      (added ? '\nأُضيف ' + added + ' تلميذ جديد.' : '') +
+      (Object.keys(createdCtx).length ? '\nأُنشئ شيت جديد لـ: ' + Object.keys(createdCtx).join('، ') + '.' : '') +
+      (unconfirmed ? '\n' + unconfirmed + ' سطر «بالاسم فقط» لم يُرحَّل لغياب تأكيدك الصريح.' : '') +
+      (ignored ? '\nتُرك ' + ignored + ' سطر بقرارك أو لغياب الربط.' : '') +
+      (rejectedList.length ? '\nعلامات مرفوضة لم تُرحَّل:\n' + rejectedList.join('\n') : '');
+    toast('اكتمل الترحيل: ' + merged + ' تلميذاً، ' + cells + ' علامة', { details });
   };
 }
 /* ---------- التصدير الجراحي داخل بايتات الملف الأصلي ---------- */
@@ -3743,7 +4832,7 @@ async function exportDigSurgical(){
   let zip;
   try{ zip = await JSZip.loadAsync(digSession.buf.slice(0)); }catch(e){ return toast('تعذّرت قراءة بايتات الملف الأصلي من الذاكرة.', {error:true}); }
   const targetsBySheet = new Map();
-  let formulaSkips = 0, failed = 0, totalWrites = 0;
+  let formulaSkips = 0, failed = 0, totalWrites = 0, invalidSkips = 0;
   for(const sheet of digSession.sheets){
     const doc = digDocByCtx(sheet.ctx);
     if(!doc) continue;
@@ -3753,6 +4842,7 @@ async function exportDigSurgical(){
     let xml = await zip.file(path).async('string');
     const targets = new Set();
     state.dig.rows.forEach(row=>{
+      if(row.isSample) return;
       const er = sheet.rowOf[row.id];
       if(!er) return;
       const writes = [];
@@ -3772,7 +4862,14 @@ async function exportDigSurgical(){
         if(mc.slot === 'contAvg'){ const v = digContAvg(row, ctx); if(v !== null) val = +v.toFixed(2); }
         else if(mc.slot === 'subjAvg'){ const v = digSubjAvg(row, ctx); if(v !== null) val = +v.toFixed(2); }
         else if(mc.slot === 'appr'){ const t = digApprOf(row, ctx); if(t){ val = t; isText = true; } }
-        else { const v = parseMark(comp[mc.slot]); if(v !== null) val = Math.round(v * 100) / 100; }
+        else {
+          const stored = comp[mc.slot];
+          if(stored !== null && stored !== undefined && stored !== ''){
+            const chk = digValidateMark(stored);
+            if(chk.state === 'ok') val = Math.round(chk.value * 100) / 100;
+            else invalidSkips++;
+          }
+        }
         if(val === null) return;
         writes.push({ ref: digColLetter(mc.ci) + er, val, isText });
       });
@@ -3790,9 +4887,10 @@ async function exportDigSurgical(){
   const verdict = await digVerifyExport(digSession.buf, blob, targetsBySheet);
   if(!verdict.ok) return toast('أُلغي التصدير حفاظاً على الوثيقة: ' + verdict.msg, {error:true, ms:12000});
   downloadBlob(blob, digSession.fileName);
-  toast('صُدّرت الوثيقة الرسمية بنفس اسمها «' + digSession.fileName + '» — نفس الوثيقة الرسمية جاهزة للحجز على الأرضية الرقمية لوزارة التربية. ' + verdict.msg +
+  toast('صُدّرت الوثيقة الرسمية «' + digSession.fileName + '» جاهزة للحجز على الأرضية الرقمية.', { ms: 8000, details: verdict.msg +
     (formulaSkips ? ' تُركت ' + formulaSkips + ' خلية ذات صيغة كما هي.' : '') +
-    (failed ? ' تعذّرت ' + failed + ' خلية/ورقة.' : ''), { ms: 14000 });
+    (invalidSkips ? ' تُخطّيت ' + invalidSkips + ' علامة مخزنة مخالفة لقاعدة 0–10 بخطوة 0.25 ولم تُكتب في الوثيقة.' : '') +
+    (failed ? ' تعذّرت ' + failed + ' خلية/ورقة.' : '') });
 }
 
 /* ---------- تصدير الجدول كملف جديد (للاطلاع فقط — ليس الوثيقة الرسمية) ---------- */
@@ -3806,7 +4904,7 @@ function exportDigExcel(){
     const o = { 'الرقم التعريفي المدرسي': r.sid||'', 'الرقم': r.num!==undefined && r.num!=='' ? r.num : r.id, 'اللقب والاسم': r.name, 'تاريخ الميلاد': r.birth||'' };
     doc.comps.forEach(c=> o[c.label + ' /10'] = comp[c.key] ?? '');
     const ca = digContAvg(r, ctx), avg = digSubjAvg(r, ctx);
-    if(doc.comps.some(c=> c.key==='exam')) o['معدل التقويم المستمر'] = ca===null ? '' : +ca.toFixed(2);
+    if(doc.comps.some(c=> c.key==='exam') && doc.comps.some(c=> c.key!=='exam')) o['معدل التقويم المستمر'] = ca===null ? '' : +ca.toFixed(2);
     o['معدل المادة'] = avg===null ? '' : +avg.toFixed(2);
     o['التقدير'] = digApprOf(r, ctx);
     return o;
@@ -4250,7 +5348,25 @@ function init(){
   $('#dig-appr-btn').onclick = digAutoAppreciations;
   $('#dig-map-btn').onclick = digEditMapping;
   $('#dig-discard-btn').onclick = ()=>{ digSession = null; renderDigSession(); toast('أُفرغت ذاكرة الجلسة — الملف الأصلي لم يُحفظ ولم يُغيَّر في أي مكان.'); };
-  $('#dig-add-row').onclick = ()=>{ state.dig.rows.push({ id:'S' + Date.now().toString(36), sid:'', num: state.dig.rows.length + 1, name:'تلميذ جديد', birth:'', marks:{}, comp:{}, appr:{}, apprLock:{} }); markDirty(); renderDigTable(); };
+  $('#dig-add-row').onclick = ()=>{ const realNums = state.dig.rows.filter(r=> !r.isSample).map(r=> parseInt(normalizeDigits(r.num),10)).filter(n=> !isNaN(n)); const nextNum = realNums.length ? Math.max(...realNums) + 1 : 1; state.dig.rows.push({ id: digNewId('S'), sid:'', num: nextNum, name:'تلميذ جديد', birth:'', marks:{}, comp:{}, appr:{}, apprLock:{}, _cohort: digCohortKey(digDoc()) }); markDirty(); renderDigTable(); };
+  const _csBtn = $('#dig-clear-samples'); if(_csBtn) _csBtn.onclick = ()=> digClearSamples();
+  const _vtBtn = $('#dig-view-table'); if(_vtBtn) _vtBtn.onclick = ()=> digSetViewMode('table');
+  const _vcBtn = $('#dig-view-cards'); if(_vcBtn) _vcBtn.onclick = ()=> digSetViewMode('cards');
+  const _vrBtn = $('#dig-voice-row'); if(_vrBtn) _vrBtn.onclick = ()=> digVoiceRowStart();
+  const _veBtn = $('#dig-voice-edit'); if(_veBtn) _veBtn.onclick = ()=> digVoiceEditStart();
+  const _gdBtn = $('#dig-guide-btn'); if(_gdBtn) _gdBtn.onclick = ()=> openDigGuide();
+  const _mnBtn = $('#dig-manual-btn'); if(_mnBtn) _mnBtn.onclick = ()=>{ if(digScanSession) openDigManualEntry(); else { const f = $('#dig-manual-file'); if(f) f.click(); } };
+  const _mnFile = $('#dig-manual-file'); if(_mnFile) _mnFile.onchange = async e=>{
+    const file = e.target.files[0]; e.target.value = '';
+    if(!file) return;
+    const b64 = await new Promise(res=>{ const r = new FileReader(); r.onload = ()=> res(String(r.result).split(',')[1]); r.readAsDataURL(file); });
+    digScanSession = { file, b64, isPdf: false, mime: file.type || 'image/jpeg', name: file.name };
+    openDigManualEntry();
+  };
+  if(!DIG_VOICE_SUPPORTED){
+    $$('.dig-mic-main').forEach(b=> b.classList.add('hidden-i'));
+    const _vn = $('#dig-voice-note'); if(_vn) _vn.textContent = 'الإدخال الصوتي غير متاح في هذا المتصفح — استعمل Chrome على Android، والإدخال اليدوي يعمل كالمعتاد.';
+  }
   $('#dig-search').oninput = debounce(renderDigTable, 250);
   $('#dig-clear').onclick = async ()=>{
     if(!requireOwner()) return;
