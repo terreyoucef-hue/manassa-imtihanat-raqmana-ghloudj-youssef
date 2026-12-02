@@ -197,6 +197,10 @@ select.ribbon-sel{ min-height:40px; padding:.3rem .5rem; border-radius:.55rem; b
 .math-sqrt { display: inline-flex; align-items: center; }
 .math-sqrt .math-radicand { border-top: 1.5px solid currentColor; padding: 0 3px; }
 .ltr-unit-token{ direction:ltr; unicode-bidi:embed; }
+/* زر اتجاه السطر العائم داخل الورقة */
+.line-dir-btn{ position:absolute; z-index:30; min-height:24px; padding:1px 9px; font-size:11px; font-weight:800; border-radius:999px; border:1.5px solid #2563eb; background:#eff6ff; color:#1d4ed8; cursor:pointer; box-shadow:0 2px 6px rgba(0,0,0,.18); align-items:center; line-height:1.4; }
+.line-dir-btn:hover{ background:#dbeafe; }
+@media print{ .line-dir-btn{ display:none !important; } }
 @media print{ .ex-toolbar, .smart-table-bar{ display:none !important; } .a4-page.eco{ filter:grayscale(1) !important; } }
 .podium-1,.podium-2,.podium-3{ border-radius:1rem; padding:1rem; text-align:center; border:1px solid var(--c-line); }
 .cert-frame{ border:6px double #1d7d57; outline:2px solid #c9a227; outline-offset:6px; background:#fffef8; color:#222; }
@@ -412,6 +416,7 @@ select.ribbon-sel{ min-height:40px; padding:.3rem .5rem; border-radius:.55rem; b
         <button type="button" class="ribbon-tab" data-rtab="insert">🧩 إدراج</button>
         <button type="button" class="ribbon-tab" data-rtab="design">🎨 تصميم وقوالب</button>
         <button type="button" class="ribbon-tab" data-rtab="file">📁 ملف وتصدير</button>
+        <button type="button" class="ribbon-tab" data-rtab="ai">✨ اقتراح بالذكاء الاصطناعي</button>
         <span class="chip" id="total-badge" style="margin-inline-start:auto;">المجموع: 0 / 10</span>
       </div>
       <!-- تبويب: تنسيق النص -->
@@ -450,6 +455,7 @@ select.ribbon-sel{ min-height:40px; padding:.3rem .5rem; border-radius:.55rem; b
         <button type="button" class="fmt-btn" data-fmt="justifyFull" title="ضبط كامل">ضبط</button>
         <span class="ribbon-sep"></span>
         <button type="button" class="fmt-btn" id="fmt-ltrunit" title="عزل العدد مع وحدته باتجاه LTR داخل سطر عربي">🔢 LTR للعدد/الوحدة</button>
+        <button type="button" class="fmt-btn" id="fmt-linedir" title="تبديل اتجاه السطر الحالي (سطر السؤال أو النص الذي نقرت داخله) بين اليمين-لليسار RTL واليسار-لليمين LTR — يُحفظ مع الامتحان">⇄ اتجاه السطر RTL/LTR</button>
         <button type="button" class="fmt-btn" data-fmt="removeFormat" title="مسح تنسيق التحديد">مسح التنسيق</button>
       </div>
       <!-- تبويب: إدراج -->
@@ -520,6 +526,22 @@ select.ribbon-sel{ min-height:40px; padding:.3rem .5rem; border-radius:.55rem; b
         <button type="button" class="ribbon-btn" id="rb-png">🖼️ PNG</button>
         <button type="button" class="ribbon-btn" id="rb-jpg">📸 JPG</button>
       </div>
+      <!-- تبويب: اقتراح بالذكاء الاصطناعي -->
+      <div class="ribbon-row hidden-i" id="rrow-ai" role="toolbar" aria-label="اقتراح عناصر بالذكاء الاصطناعي">
+        <span class="ribbon-lbl">نوع العنصر المقترح:</span>
+        <select class="ribbon-sel" id="ai-sug-kind" title="نوع العنصر الذي سيقترحه الذكاء الاصطناعي ويُدرجه في الورقة">
+          <option value="shape">📐 شكل هندسي</option>
+          <option value="chart">📊 مخطط بياني</option>
+          <option value="table">📋 بيان / جدول معطيات</option>
+          <option value="drawing">✏️ رسم توضيحي</option>
+          <option value="text">📝 نص مكتوب</option>
+          <option value="question">❓ سؤال إضافي</option>
+          <option value="free">✨ أي عنصر مناسب (حر)</option>
+        </select>
+        <input class="inp" id="ai-sug-note" placeholder="تفاصيل اختيارية: عن الكسور، حول الماء، أعداد عشرية…" style="min-height:40px;flex:1;min-width:180px;" aria-label="تفاصيل الاقتراح المطلوب">
+        <button type="button" class="ribbon-btn" id="ai-sug-go" style="background:var(--c-brand);color:#fff;border-color:var(--c-brand);">✨ اقترح وأدرج في الورقة</button>
+        <span class="ribbon-lbl">يُدرج العنصر في التمرين المحدد (انقر أي تمرين لتحديده). بمفتاح Gemini يُولَّد الاقتراح ذكياً، وعند غياب المفتاح يُدرج اقتراح محلي جاهز للتحرير.</span>
+      </div>
       <div class="flex flex-wrap gap-3 items-end mt-3">
         <div><label class="lbl" for="paper-date">التاريخ</label><input type="date" class="inp" id="paper-date" style="width:170px;"></div>
         <div><label class="lbl" for="paper-section">الفوج</label><input class="inp" id="paper-section" style="width:120px;" placeholder="5أ1"></div>
@@ -530,6 +552,7 @@ select.ribbon-sel{ min-height:40px; padding:.3rem .5rem; border-radius:.55rem; b
           <select class="inp" id="paper-view" style="width:170px;"><option value="exam">ورقة الموضوع</option><option value="answer">الإجابة النموذجية</option></select></div>
         <label class="flex items-center gap-2" style="min-height:44px;"><input type="checkbox" id="paper-grid" style="width:20px;height:20px;"> شبكة مساعدة (لا تُطبع)</label>
         <label class="flex items-center gap-2" style="min-height:44px;"><input type="checkbox" id="paper-wm" style="width:20px;height:20px;"> علامة مائية (لا تُطبع)</label>
+        <label class="flex items-center gap-2" style="min-height:44px;" title="عند الطباعة: إن تجاوز المحتوى الصفحة الأولى بقليل يُصغَّر تلقائياً (الخط والهوامش والمسافات) ليستوعب صفحة واحدة، وإن كان التجاوز كبيراً تُطبع الورقة على صفحتين بعد تنبيهك"><input type="checkbox" id="paper-fit" style="width:20px;height:20px;"> 🗜️ طباعة في صفحة واحدة (تحجيم ذكي)</label>
       </div>
       <div id="widget-bar" class="hidden-i flex flex-wrap gap-2 mt-3">
         <button class="ribbon-btn" data-widget="vertical">عملية عمودية</button>
@@ -577,7 +600,7 @@ select.ribbon-sel{ min-height:40px; padding:.3rem .5rem; border-radius:.55rem; b
     <div class="a4-wrap surface rounded-2xl" id="print-area">
       <div class="a4-page" id="a4-page"></div>
     </div>
-    <p class="muted text-sm mt-2">انقر أي نص داخل الورقة لتحريره مباشرة، وحدّد نصاً ثم نسّقه من تبويب «تنسيق». لكل تمرين شريط أدواته الخاص فوقه: ضبط نقاطه، إضافة سؤال أو سطر إجابة، جدول، رسم، مساعد ذكاء اصطناعي، تكرار، ترتيب وحذف — وكل تمرين يُحرَّر مستقلاً عن غيره. المجموع المستهدف دائماً 10.</p>
+    <p class="muted text-sm mt-2">انقر أي نص داخل الورقة لتحريره مباشرة، وحدّد نصاً ثم نسّقه من تبويب «تنسيق». لكل تمرين شريط أدواته الخاص فوقه: ضبط نقاطه، إضافة سؤال أو سطر إجابة، جدول، رسم، مساعد ذكاء اصطناعي، تكرار، ترتيب وحذف — وكل تمرين يُحرَّر مستقلاً عن غيره. المجموع المستهدف دائماً 10. جديد: زر ⇄ العائم بجانب أي سطر (أو زر «اتجاه السطر» في تبويب تنسيق) يبدّل اتجاه ذلك السطر وحده بين RTL وLTR ويُحفظ مع الامتحان؛ وتبويب «اقتراح بالذكاء الاصطناعي» يقترح ويدرج شكلاً أو مخططاً أو بياناً أو رسماً أو نصاً داخل التمرين المحدد؛ وخيار «طباعة في صفحة واحدة (تحجيم ذكي)» يصغّر الورقة تلقائياً عند الطباعة إن تجاوزت الصفحة بقليل.</p>
   </div>
 </section>
 
@@ -1696,6 +1719,7 @@ function paperHeaderHTML(view){
     '<div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:8px;"><span>الاسم واللقب: …………………………</span><span>القسم: ………</span><span>العلامة: …… / 10</span></div>';
 }
 let activeExIdx = -1;
+let lineDirTarget = null;
 function ensurePaperDefaults(){
   if(!Array.isArray(state.exam.checkpoints)) state.exam.checkpoints = [];
   if(!state.exam.original) state.exam.original = JSON.parse(JSON.stringify(state.exam.data));
@@ -1711,6 +1735,8 @@ function ensurePaperDefaults(){
   if(p.eco === undefined) p.eco = false;
   if(!p.zoom) p.zoom = '1';
   if(p.foot === undefined) p.foot = '';
+  if(p.fitOne === undefined) p.fitOne = false;
+  if(!p.lineDirs || typeof p.lineDirs !== 'object') p.lineDirs = {};
   return p;
 }
 /* شريط أدوات كل تمرين على حدة (كما في النسخة الأصلية): نقاط، أسئلة، سطور، جدول، رسم، مساعد AI، تكرار، ترتيب، حذف */
@@ -1786,6 +1812,7 @@ function renderPaper(){
   $('#paper-view').value = p.view||'exam';
   $('#paper-grid').checked = !!p.grid;
   $('#paper-wm').checked = !!p.wm;
+  const fitEl = $('#paper-fit'); if(fitEl) fitEl.checked = !!p.fitOne;
   const setVal = (id, v)=>{ const el = $(id); if(el) el.value = v; };
   setVal('#paper-font', p.font); setVal('#paper-fontsize', p.fontSize);
   setVal('#paper-palette', p.palette); setVal('#paper-exstyle', p.exStyle);
@@ -1838,6 +1865,20 @@ function renderPaper(){
   else html += '<div class="tpl-frame ' + tpl.frame + '"><div>' + body + '</div>' + foot + '</div>';
   page.innerHTML = html;
   if(p.elStyles) $$('[data-skey]', page).forEach(el=>{ const st = p.elStyles[el.dataset.skey]; if(st) el.setAttribute('style', st); });
+  /* اتجاهات الأسطر المحفوظة (RTL/LTR لكل سطر على حدة) */
+  lineDirTarget = null;
+  $$('[contenteditable]', page).forEach(el=>{
+    const k = lineKeyOf(el);
+    if(k && p.lineDirs[k]){ el.setAttribute('dir', p.lineDirs[k]); el.style.direction = p.lineDirs[k]; }
+  });
+  /* زر اتجاه السطر العائم: يظهر بجانب السطر الذي تحرّره */
+  const ldb = document.createElement('button');
+  ldb.type = 'button'; ldb.id = 'line-dir-btn'; ldb.className = 'line-dir-btn no-print';
+  ldb.textContent = '⇄ RTL'; ldb.style.display = 'none';
+  ldb.title = 'تبديل اتجاه هذا السطر بين RTL وLTR — يُحفظ مع الامتحان';
+  ldb.addEventListener('mousedown', e=> e.preventDefault());
+  ldb.addEventListener('click', ()=>{ if(lineDirTarget && page.contains(lineDirTarget)) toggleLineDir(lineDirTarget); });
+  page.appendChild(ldb);
   bindPaperEvents(page);
   updateTotalBadge();
   renderTplCards();
@@ -1898,10 +1939,19 @@ function bindPaperEvents(page){
   };
   page.onmousedown = e=>{
     setActive(e);
+    const ed = e.target.closest ? e.target.closest('[contenteditable="true"]') : null;
+    if(ed) showLineDirBtn(ed);
     const handle = e.target.closest('[data-drag]');
     if(handle){ const blk = handle.closest('[data-exblock]'); if(blk) blk.draggable = true; }
   };
-  page.onfocusin = setActive;
+  page.onfocusin = e=>{
+    setActive(e);
+    const ed = e.target.closest ? e.target.closest('[contenteditable="true"]') : null;
+    if(ed) showLineDirBtn(ed);
+  };
+  page.onfocusout = e=>{
+    if(!page.contains(e.relatedTarget)){ const b = page.querySelector('#line-dir-btn'); if(b) b.style.display = 'none'; }
+  };
   let dragSrc = null;
   page.ondragstart = e=>{
     const blk = e.target.closest('[data-exblock]');
@@ -2004,6 +2054,104 @@ async function aiAssistExercise(i){
       } else out.textContent = text;
     }catch(err){ out.textContent = 'خطأ: ' + err.message; }
   };
+}
+/* ===== اقتراح عنصر بالذكاء الاصطناعي من الشريط العلوي: شكل / مخطط / بيان / رسم / نص / سؤال ===== */
+function barChartSVG(labels, values){
+  const max = Math.max(...values, 1), W = 320, H = 170, base = 140, bw = Math.min(44, (W-30)/values.length - 10);
+  let bars = '<line x1="28" y1="' + base + '" x2="' + (W-6) + '" y2="' + base + '" stroke="#333" stroke-width="1.5"/><line x1="28" y1="12" x2="28" y2="' + base + '" stroke="#333" stroke-width="1.5"/>';
+  values.forEach((v,idx)=>{
+    const h = Math.round((v/max) * (base-30)), x = 38 + idx * ((W-44)/values.length), w = Math.min(bw, (W-44)/values.length - 8);
+    bars += '<rect x="' + x + '" y="' + (base-h) + '" width="' + w + '" height="' + h + '" fill="#146356" stroke="#0f4c42" stroke-width="1"/>' +
+      '<text x="' + (x + w/2) + '" y="' + (base-h-4) + '" text-anchor="middle" font-size="11" font-weight="bold">' + v + '</text>' +
+      '<text x="' + (x + w/2) + '" y="' + (base+15) + '" text-anchor="middle" font-size="10">' + escapeHtml(labels[idx]) + '</text>';
+  });
+  return '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" xmlns="http://www.w3.org/2000/svg">' + bars + '</svg>';
+}
+function applyAISuggestion(ex, obj){
+  if(!obj || !obj.content) return false;
+  const kind = String(obj.kind || 'html').toLowerCase();
+  pushUndo();
+  if(kind === 'svg'){
+    const clean = sanitizeSVG(String(obj.content));
+    if(!clean) return false;
+    if(!ex.svgDiagram) ex.svgDiagram = clean;
+    else ex.extra = (ex.extra || '') + '<div style="text-align:center;margin:6px 0;">' + clean + '</div>';
+  } else if(kind === 'question'){
+    ex.questions = ex.questions || [];
+    ex.questions.push(escapeHtml(String(obj.content)));
+  } else if(kind === 'text'){
+    ex.extra = (ex.extra || '') + '<div style="margin:6px 0;">' + escapeHtml(String(obj.content)).replace(/\n/g, '<br>') + '</div>';
+  } else {
+    ex.extra = (ex.extra || '') + '<div style="margin:6px 0;">' + sanitizeRich(String(obj.content)) + '</div>';
+  }
+  markDirty(); renderPaper();
+  return true;
+}
+/* بديل محلي عند غياب المفتاح أو فشل الاتصال: اقتراحات جاهزة قابلة للتحرير داخل الورقة */
+function applyLocalSuggestion(ex, kind, note){
+  const subj = (state.exam.config && state.exam.config.subject) || 'المادة';
+  const hint = note ? ' حول «' + escapeHtml(note) + '»' : '';
+  pushUndo();
+  if(kind === 'shape'){
+    ex.extra = (ex.extra || '') + '<div style="text-align:center;margin:6px 0;">' + SHAPES.triangle + '</div><div style="margin:4px 0;">لاحظ الشكل أعلاه' + hint + ' ثم أجب: ما اسم هذا الشكل؟ وما خصائصه؟ (حرّر السؤال والشكل كما يناسب درسك).</div>';
+  } else if(kind === 'chart'){
+    ex.extra = (ex.extra || '') + '<div style="text-align:center;margin:6px 0;">' + barChartSVG(['السبت','الأحد','الاثنين','الثلاثاء'], [12,19,8,15]) + '</div><div style="margin:4px 0;">يمثّل المخطط أعلاه معطيات' + hint + '. اقرأه ثم أجب عن الأسئلة الموالية (عدّل القيم من تبويب «إدراج ← مخطط أعمدة»).</div>';
+  } else if(kind === 'table'){
+    if(ex.tableData && ex.tableData.length){
+      ex.extra = (ex.extra || '') + '<div style="margin:4px 0;">بيان: اقرأ جدول المعطيات أعلاه' + hint + ' بتمعّن، ثم استخرج منه المعلومات المطلوبة في الأسئلة الموالية.</div>';
+    } else {
+      ex.tableData = [['اليوم','عدد الحاضرين','عدد الغائبين'], ['السبت','28','2'], ['الأحد','27','3'], ['الاثنين','29','1']];
+      ex.extra = (ex.extra || '') + '<div style="margin:4px 0;">بيان: يمثّل الجدول أعلاه حضور تلاميذ القسم' + hint + ' — حرّر خلاياه مباشرة بما يناسب معطياتك.</div>';
+    }
+  } else if(kind === 'drawing'){
+    const nl = SHAPES.numberline;
+    if(!ex.svgDiagram) ex.svgDiagram = nl;
+    else ex.extra = (ex.extra || '') + '<div style="text-align:center;margin:6px 0;">' + nl + '</div>';
+    ex.extra = (ex.extra || '') + '<div style="margin:4px 0;">استعن بمحور الأعداد أعلاه' + hint + ' لإنجاز المطلوب في الأسئلة الموالية.</div>';
+  } else if(kind === 'question'){
+    ex.questions = ex.questions || [];
+    ex.questions.push('سؤال مقترح' + hint + ': اشرح بكلماتك الخاصة الفكرة الأساسية، وادعم إجابتك بمثال من الدرس. (حرّر هذا السؤال كما يناسبك)');
+  } else {
+    ex.extra = (ex.extra || '') + '<div style="margin:6px 0;"><b>نص مقترح' + hint + ':</b> تُعدّ مادة ' + escapeHtml(subj) + ' من المواد الأساسية التي تنمّي تفكير التلميذ وتصله بحياته اليومية، فهو يتعلّم من خلالها كيف يلاحظ ويفكّر ويستنتج بنفسه. (هذا نص بداية جاهز — حرّره وطوّره بما يناسب موضوع درسك).</div>';
+  }
+  markDirty(); renderPaper();
+}
+async function aiSuggestInsert(){
+  const ex = targetExercise();
+  if(!ex) return toast('ولّد امتحاناً أولاً، ثم انقر التمرين المستهدف داخل الورقة.', {error:true});
+  const kind = $('#ai-sug-kind').value;
+  const note = $('#ai-sug-note').value.trim();
+  const kindNames = { shape:'شكل هندسي', chart:'مخطط بياني', table:'بيان / جدول معطيات', drawing:'رسم توضيحي', text:'نص مكتوب', question:'سؤال إضافي', free:'أي عنصر بيداغوجي مناسب' };
+  const btn = $('#ai-sug-go');
+  if(state.apiKey && navigator.onLine){
+    const old = btn.textContent;
+    btn.disabled = true; btn.textContent = '⏳ جارٍ توليد الاقتراح…';
+    try{
+      const cfg = state.exam.config;
+      const prompt = 'أنت مساعد بيداغوجي جزائري خبير. المادة: ' + cfg.subject + '، المستوى: ' + cfg.level + '، ' + cfg.term + '.\n' +
+        'التمرين المستهدف: ' + plainTextOf(ex.label) + ' — ' + plainTextOf(ex.topic || '') + '. أسئلته الحالية: ' + JSON.stringify((ex.questions || []).map(plainTextOf)) + '\n' +
+        'المطلوب: اقترح عنصراً واحداً من نوع «' + (kindNames[kind] || kindNames.free) + '» يُدرج داخل هذا التمرين ويثريه.' + (note ? ' تفاصيل الأستاذ: ' + note + '.' : '') + '\n' +
+        'أعد JSON فقط وبهذا الشكل حصراً: {"kind":"svg|html|text|question","content":"..."}\n' +
+        '- svg: كود SVG كامل وآمن (شكل هندسي أو مخطط أعمدة أو رسم توضيحي) مع viewBox مناسب ونصوص عربية قصيرة عند الحاجة.\n' +
+        '- html: نص أو فقرة بتنسيق HTML بسيط (div و b فقط، دون جداول ودون روابط).\n' +
+        '- text: نص عربي عادي قصير مناسب لمستوى التلميذ.\n' +
+        '- question: سؤال واحد إضافي مناسب للمستوى ومرتبط بالتمرين.\n' +
+        'لا تكتب أي شرح خارج JSON.';
+      const { text, model } = await geminiCall([{text: prompt}], { json: true });
+      const obj = parseGeminiJSON(text);
+      if(applyAISuggestion(ex, obj)){
+        toast('أُدرج اقتراح الذكاء الاصطناعي (' + model + ') في «' + plainTextOf(ex.label) + '» — راجعه وحرّره داخل الورقة.');
+        btn.disabled = false; btn.textContent = old;
+        return;
+      }
+      throw new Error('رد غير قابل للإدراج');
+    }catch(e){
+      btn.disabled = false; btn.textContent = old;
+      toast('تعذّر الاقتراح الذكي (' + e.message + ') — أُدرج اقتراح محلي بدلاً منه، حرّره داخل الورقة.', {error:true, ms:8000});
+    }
+  }
+  applyLocalSuggestion(ex, kind, note);
+  toast('أُدرج اقتراح محلي في «' + plainTextOf(ex.label) + '» — حرّره داخل الورقة.' + (state.apiKey ? '' : ' لتوليد أذكى، أضف مفتاح Gemini من زر المفتاح في الترويسة.'));
 }
 const WIDGETS = {
   vertical: '<div style="font-family:monospace;font-size:16px;line-height:1.6;direction:ltr;text-align:left;display:inline-block;border:1px solid #999;padding:8px 14px;">  452<br>+ 238<br>------<br>  690</div>',
@@ -2146,6 +2294,39 @@ function wrapSelectionAsLtrUnit(){
   if(!txt) return toast('التحديد فارغ.', {error:true});
   insertHTMLAtSelection('<span dir="ltr" class="ltr-unit-token">' + escapeHtml(txt) + '</span>');
 }
+/* ===== اتجاه كل سطر على حدة (RTL/LTR) — يُحفظ في paper.lineDirs مع بيانات الامتحان ===== */
+function lineKeyOf(el){
+  if(!el || !el.dataset) return null;
+  if(el.dataset.skey) return el.dataset.skey;
+  if(el.dataset.cell !== undefined && el.dataset.cell !== '' && el.dataset.ex !== undefined && el.dataset.ex !== '')
+    return 'ex' + el.dataset.ex + '.cell' + el.dataset.row + '.' + el.dataset.cell;
+  return null;
+}
+function showLineDirBtn(el){
+  const page = $('#a4-page'); if(!page || !el) return;
+  const btn = page.querySelector('#line-dir-btn'); if(!btn) return;
+  lineDirTarget = el;
+  const dir = el.getAttribute('dir') || (state.exam && state.exam.paper.dir) || 'rtl';
+  btn.textContent = '⇄ ' + dir.toUpperCase();
+  const zoom = parseFloat((state.exam && state.exam.paper.zoom) || 1) || 1;
+  const r = el.getBoundingClientRect(), pr = page.getBoundingClientRect();
+  btn.style.display = 'inline-flex';
+  btn.style.top = Math.max(2, (r.top - pr.top) / zoom - 3) + 'px';
+  btn.style.left = Math.max(2, (r.left - pr.left) / zoom) + 'px';
+}
+function toggleLineDir(el){
+  if(!el || !state.exam) return;
+  const key = lineKeyOf(el);
+  const cur = el.getAttribute('dir') || (key && state.exam.paper.lineDirs && state.exam.paper.lineDirs[key]) || state.exam.paper.dir || 'rtl';
+  const next = cur === 'ltr' ? 'rtl' : 'ltr';
+  el.setAttribute('dir', next);
+  el.style.direction = next;
+  el.style.textAlign = next === 'ltr' ? 'left' : 'right';
+  if(key){ const m = state.exam.paper.lineDirs = state.exam.paper.lineDirs || {}; m[key] = next; }
+  el.dispatchEvent(new Event('input', { bubbles: true }));
+  showLineDirBtn(el);
+  toast('اتجاه السطر الآن: ' + (next === 'ltr' ? 'من اليسار إلى اليمين (LTR)' : 'من اليمين إلى اليسار (RTL)') + ' — حُفظ مع الامتحان.');
+}
 function runQualityCheck(){
   const box = $('#quality-box');
   if(!state.exam){ box.classList.remove('hidden-i'); box.textContent = 'لا يوجد امتحان للفحص.'; return; }
@@ -2157,8 +2338,8 @@ function runQualityCheck(){
     const ak = (d.answerKey||[]).find(a=>a.label===ex.label);
     if(!ak || !ak.solution) issues.push(ex.label + ': الإجابة النموذجية ناقصة.');
   });
-  const page = $('#a4-page');
-  if(page.scrollHeight > 1180 && state.exam.paper.orient==='portrait') issues.push('تنبيه: محتوى الورقة قد يتجاوز صفحة A4 واحدة (الحد التقريبي 1122px).');
+  const ratio = measureOverflowRatio();
+  if(ratio > 1.02) issues.push('تنبيه: محتوى الورقة يتجاوز صفحة A4 واحدة بنسبة ' + Math.round((ratio - 1) * 100) + '٪ — ' + (ratio <= 1.25 ? 'تجاوز قليل: فعّل خيار «طباعة في صفحة واحدة (تحجيم ذكي)» ليُصغَّر تلقائياً عند الطباعة.' : 'تجاوز كبير: ستُطبع الورقة على صفحتين، أو قلّص المحتوى.'));
   if(!state.exam.paper.date) issues.push('تاريخ الورقة غير مضبوط.');
   if(!state.exam.paper.section) issues.push('فوج الورقة غير مضبوط.');
   box.classList.remove('hidden-i');
@@ -2208,30 +2389,64 @@ function exportPaperHTML(kind){
 async function exportPaperPNG(){
   if(!state.exam) return;
   if(typeof html2canvas === 'undefined') return toast('مكتبة الصور غير متاحة.', {error:true});
+  const ldb = $('#line-dir-btn'); if(ldb) ldb.style.display = 'none';
   const canvas = await html2canvas($('#a4-page'), { scale: 2, backgroundColor: '#ffffff' });
   canvas.toBlob(b=>{ downloadBlob(b, paperFileBase() + '-page1.png'); toast('تم تصدير صورة الصفحة الأولى.'); }, 'image/png');
 }
 async function exportPaperJPG(){
   if(!state.exam) return;
   if(typeof html2canvas === 'undefined') return toast('مكتبة الصور غير متاحة.', {error:true});
+  const ldb = $('#line-dir-btn'); if(ldb) ldb.style.display = 'none';
   const canvas = await html2canvas($('#a4-page'), { scale: 2, backgroundColor: '#ffffff' });
   canvas.toBlob(b=>{ downloadBlob(b, paperFileBase() + '-page1.jpg'); toast('تم تصدير صورة الصفحة الأولى (JPG).'); }, 'image/jpeg', 0.92);
+}
+/* قياس نسبة تجاوز محتوى الورقة لصفحة A4 واحدة (1 = صفحة تماماً، أكبر = تجاوز) */
+function measureOverflowRatio(){
+  const page = $('#a4-page'); if(!page || !state.exam) return 1;
+  const prevZoom = page.style.zoom, prevMin = page.style.minHeight;
+  page.style.zoom = '1'; page.style.minHeight = '0px';
+  const landscape = state.exam.paper.orient === 'landscape';
+  const full = landscape ? 793.7 : 1122.5; /* ارتفاع A4 بالمليمتر محوّلاً إلى px (96dpi): 210mm أفقي / 297mm عمودي */
+  const h = page.scrollHeight;
+  page.style.zoom = prevZoom; page.style.minHeight = prevMin;
+  return h / full;
+}
+/* طباعة ذكية في صفحة واحدة: تجاوز قليل ← تحجيم تلقائي، تجاوز كبير ← تنبيه وطباعة على صفحتين */
+async function prepareFitThenPrint(){
+  const orient = state.exam.paper.orient || 'portrait';
+  if(state.exam.paper.fitOne){
+    const ratio = measureOverflowRatio();
+    if(ratio > 1.005){
+      const scale = 1 / ratio;
+      if(scale >= 0.8){
+        toast('🗜️ تحجيم ذكي: تجاوز المحتوى الصفحة بقليل، فصُغّرت الورقة إلى ' + Math.round(scale * 100) + '٪ (الخط والهوامش والمسافات) لتُطبع في صفحة واحدة.');
+        doPrint($('#print-area'), orient, scale);
+        return;
+      }
+      const ok = await confirmAction('تنبيه: تجاوز كبير لصفحة واحدة',
+        'محتوى الورقة يحتاج تصغيراً إلى ' + Math.round(scale * 100) + '٪ فقط ليدخل في صفحة واحدة، وهو تصغير مفرط يُضعف القراءة. ستُطبع الورقة على صفحتين كما هي — أو قلّص المحتوى (أسطر إجابة / حجم الخط) ثم أعد المحاولة.',
+        'طباعة على صفحتين');
+      if(!ok) return;
+    }
+  }
+  doPrint($('#print-area'), orient);
 }
 function printCurrent(){
   let rootEl, orient = 'portrait';
   if(currentTab === 'certificates'){ rootEl = $('#cert-print-area'); }
   else if(currentTab === 'exams' && state.exam){
     if(examTotal(state.exam.data) !== 10){
-      confirmAction('تنبيه قبل الطباعة', 'مجموع نقاط الامتحان ' + fmt(examTotal(state.exam.data),1) + ' وليس 10 — الطباعة على أي حال؟', 'طباعة على أي حال').then(ok=>{ if(ok) doPrint($('#print-area'), state.exam.paper.orient); });
+      confirmAction('تنبيه قبل الطباعة', 'مجموع نقاط الامتحان ' + fmt(examTotal(state.exam.data),1) + ' وليس 10 — الطباعة على أي حال؟', 'طباعة على أي حال').then(ok=>{ if(ok) prepareFitThenPrint(); });
       return;
     }
-    rootEl = $('#print-area'); orient = state.exam.paper.orient || 'portrait';
+    prepareFitThenPrint();
+    return;
   }
   else if(currentTab === 'analytics'){ rootEl = $('#section-analytics'); }
   else { rootEl = $('#section-' + currentTab); }
   doPrint(rootEl, orient);
 }
-function doPrint(rootEl, orient){
+function doPrint(rootEl, orient, fitScale){
   if(!rootEl) return;
   let st = $('#dynamic-print-css');
   if(!st){ st = document.createElement('style'); st.id = 'dynamic-print-css'; document.head.appendChild(st); }
@@ -2241,8 +2456,11 @@ function doPrint(rootEl, orient){
   const extra = document.createElement('style');
   extra.textContent = '@media print{ .print-root, .print-root *{ visibility:visible !important; } .print-root{ position:absolute !important; inset:0 !important; } }';
   document.head.appendChild(extra);
+  const page = $('#a4-page');
+  let prevZoom = null;
+  if(fitScale && page){ prevZoom = page.style.zoom; page.style.zoom = String(fitScale); }
   window.print();
-  setTimeout(()=>{ extra.remove(); }, 500);
+  setTimeout(()=>{ extra.remove(); if(prevZoom !== null && page) page.style.zoom = prevZoom; }, 500);
 }
 
 
@@ -2759,7 +2977,7 @@ function init(){
   /* تبويبات شريط الاستوديو */
   $$('.ribbon-tab').forEach(t=> t.onclick = ()=>{
     $$('.ribbon-tab').forEach(x=> x.classList.toggle('active', x === t));
-    ['format','insert','design','file'].forEach(k=>{ const row = $('#rrow-' + k); if(row) row.classList.toggle('hidden-i', k !== t.dataset.rtab); });
+    ['format','insert','design','file','ai'].forEach(k=>{ const row = $('#rrow-' + k); if(row) row.classList.toggle('hidden-i', k !== t.dataset.rtab); });
   });
   /* تبويب تنسيق */
   $$('#rrow-format [data-fmt]').forEach(b=>{ b.onmousedown = e=> e.preventDefault(); b.onclick = ()=> fmtCmd(b.dataset.fmt); });
@@ -2767,6 +2985,15 @@ function init(){
   $('#fmt-color').oninput = e=> fmtCmd('foreColor', e.target.value);
   $('#fmt-hilite').oninput = e=> fmtCmd('hiliteColor', e.target.value);
   $('#fmt-ltrunit').onclick = wrapSelectionAsLtrUnit;
+  $('#fmt-linedir').onclick = ()=>{
+    const node = savedRangeEl();
+    let ed = node ? (node.nodeType === 1 ? node : node.parentNode).closest('[contenteditable="true"]') : null;
+    if(!ed && lineDirTarget && $('#a4-page') && $('#a4-page').contains(lineDirTarget)) ed = lineDirTarget;
+    if(!ed) return toast('انقر داخل سطر في الورقة أولاً (سؤال أو نص أو عنوان)، ثم اضغط «اتجاه السطر» — أو استعمل الزر العائم ⇄ الذي يظهر بجانب السطر.', {error:true});
+    toggleLineDir(ed);
+  };
+  /* تبويب اقتراح بالذكاء الاصطناعي */
+  $('#ai-sug-go').onclick = aiSuggestInsert;
   /* تبويب إدراج */
   $('#ins-table').onclick = ()=>{
     const ex = targetExercise();
@@ -2855,7 +3082,7 @@ function init(){
   $('#rb-jpg').onclick = exportPaperJPG;
   const paperField = (id, key)=>{ const el = $(id); if(el) el.onchange = ()=>{ if(!state.exam) return; state.exam.paper[key] = el.type==='checkbox' ? el.checked : el.value; markDirty(); renderPaper(); }; };
   paperField('#paper-date','date'); paperField('#paper-section','section'); paperField('#paper-duration','duration');
-  paperField('#paper-orient','orient'); paperField('#paper-view','view'); paperField('#paper-grid','grid'); paperField('#paper-wm','wm');
+  paperField('#paper-orient','orient'); paperField('#paper-view','view'); paperField('#paper-grid','grid'); paperField('#paper-wm','wm'); paperField('#paper-fit','fitOne');
   /* الرقمنة */
   $('#dig-import-btn').onclick = ()=> $('#dig-import').click();
   $('#dig-import').onchange = e=>{ if(e.target.files[0]) importDigExcel(e.target.files[0]); e.target.value=''; };
