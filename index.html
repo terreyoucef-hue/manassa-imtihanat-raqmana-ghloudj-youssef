@@ -102,6 +102,102 @@ html.dark .toast{ background:#2c4238; }
 .watermark{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; pointer-events:none; opacity:.06; font-size:90px; font-weight:800; color:#1d7d57; transform:rotate(-24deg); }
 .ribbon-btn{ min-height:40px; padding:.35rem .6rem; border-radius:.6rem; font-size:.78rem; font-weight:700; display:inline-flex; align-items:center; gap:.35rem; border:1px solid var(--c-line); background:var(--c-surface); cursor:pointer; color:var(--c-text); }
 .ribbon-btn:hover{ background:var(--c-surface2); }
+/* ===== شريط الاستوديو (Ribbon) على طريقة الوورد وكانفا ===== */
+.ribbon-tabs{ display:flex; align-items:center; gap:.25rem; border-bottom:2px solid var(--c-line); flex-wrap:wrap; }
+.ribbon-tab{ min-height:40px; padding:.4rem .85rem; border-radius:.6rem .6rem 0 0; font-size:.85rem; font-weight:800; color:var(--c-muted); background:transparent; border:1px solid transparent; border-bottom:none; cursor:pointer; }
+.ribbon-tab:hover{ background:var(--c-surface2); color:var(--c-text); }
+.ribbon-tab.active{ background:var(--c-brand-soft); color:var(--c-brand); border-color:var(--c-line); box-shadow:inset 0 -3px 0 var(--c-brand); }
+.ribbon-row{ display:flex; flex-wrap:wrap; align-items:center; gap:.4rem; padding:.55rem .25rem .25rem; }
+.ribbon-sep{ width:1px; align-self:stretch; background:var(--c-line); margin:0 .2rem; }
+.ribbon-lbl{ font-size:.72rem; font-weight:800; color:var(--c-muted); }
+.fmt-btn{ min-width:40px; min-height:40px; padding:.3rem .5rem; border-radius:.55rem; font-size:.85rem; font-weight:800; display:inline-flex; align-items:center; justify-content:center; border:1px solid var(--c-line); background:var(--c-surface); cursor:pointer; color:var(--c-text); }
+.fmt-btn:hover{ background:var(--c-surface2); }
+.swatch{ width:26px; height:26px; border-radius:50%; border:2px solid #fff; box-shadow:0 0 0 1px var(--c-line); cursor:pointer; padding:0; }
+input[type="color"].color-pick{ width:34px; height:40px; border:1px solid var(--c-line); border-radius:.55rem; background:var(--c-surface); padding:2px; cursor:pointer; }
+select.ribbon-sel{ min-height:40px; padding:.3rem .5rem; border-radius:.55rem; border:1px solid var(--c-line); background:var(--c-surface); color:var(--c-text); font-size:.82rem; font-weight:700; }
+/* بطاقات القوالب */
+.tpl-cards{ display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:.5rem; width:100%; }
+.tpl-card{ text-align:right; padding:.55rem .65rem; border-radius:.8rem; border:2px solid var(--c-line); background:var(--c-surface); cursor:pointer; color:var(--c-text); }
+.tpl-card:hover{ border-color:var(--c-brand); }
+.tpl-card.active{ border-color:var(--c-brand); background:var(--c-brand-soft); box-shadow:inset 0 -3px 0 var(--c-brand); }
+.tpl-card .tpl-name{ font-weight:800; font-size:.78rem; display:block; }
+.tpl-card .tpl-desc{ font-size:.68rem; color:var(--c-muted); display:block; margin-top:.15rem; line-height:1.5; }
+.tpl-card .tpl-swatches{ display:flex; gap:3px; margin-top:.35rem; }
+.tpl-card .tpl-swatches i{ width:16px; height:16px; border-radius:4px; display:block; border:1px solid rgba(0,0,0,.15); }
+/* ===== متغيرات القوالب على الورقة ===== */
+.a4-page{ --tpl-primary:#146356; --tpl-primary-dark:#0f4c42; --tpl-primary-soft:#e6f4f1; --tpl-accent:#d9a036; }
+.a4-page.eco{ filter:grayscale(1); }
+.tpl-frame{ display:flex; flex-direction:column; min-height:264mm; }
+.a4-page.landscape .tpl-frame{ min-height:176mm; }
+.paper-foot{ margin-top:auto; padding-top:8px; display:flex; justify-content:space-between; font-size:11px; font-weight:700; color:#475569; }
+.dashed-author-pill{ border:1.5px dashed var(--tpl-primary); border-radius:9999px; padding:2px 14px; font-weight:700; }
+/* إطارات القوالب الثمانية الأصلية كما هي + ثلاثة قوالب جديدة */
+.tpl-teal-gold-frame { border: 3px solid var(--tpl-primary); border-radius: 18px; padding: 5px; }
+.tpl-teal-gold-inner { border: 1.5px solid var(--tpl-accent); border-radius: 13px; padding: 14px 16px; flex: 1; display: flex; flex-direction: column; }
+.tg-banner-pill { background: linear-gradient(135deg, var(--tpl-primary) 0%, var(--tpl-primary-dark) 100%); color: #fff; border-radius: 9999px; border: 2px solid var(--tpl-accent); box-shadow: 0 3px 0 var(--tpl-accent); padding: 6px 20px; font-weight: 800; text-align: center; }
+.tg-icon-box-teal { width: 34px; height: 34px; border-radius: 8px; background: var(--tpl-primary); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 18px; flex-shrink: 0; }
+.tg-icon-box-gold { width: 34px; height: 34px; border-radius: 8px; background: var(--tpl-accent); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 18px; flex-shrink: 0; }
+.tg-ex-bar { background: var(--tpl-primary-soft); border: 1.5px solid var(--tpl-primary); border-radius: 9999px; display: flex; align-items: center; justify-content: space-between; padding: 3px 5px; margin-bottom: 8px; gap:6px; }
+.tg-ex-badge { background: var(--tpl-primary); color: #fff; border-radius: 9999px; padding: 2px 16px; font-weight: 800; font-size: 0.9em; white-space: nowrap; }
+.tg-ex-score { background: #fff; color: #111827; border: 1.5px solid var(--tpl-accent); border-radius: 9999px; padding: 1px 12px; font-weight: 800; font-size: 0.85em; min-width: 54px; text-align: center; white-space: nowrap; }
+.tpl-pastel-frame { border: 2px solid var(--tpl-primary); padding: 14px 16px; background: #fff; }
+.pastel-box-mint { background: var(--tpl-primary-soft); border: 1.2px solid var(--tpl-primary); color: #0f172a; }
+.pastel-box-amber { background: #fde8c8; border: 1.2px solid #b45309; color: #0f172a; }
+.pastel-box-lavender { background: #e9e3f5; border: 1.2px solid #6d28d9; color: #0f172a; }
+.pastel-ex-tag { display: inline-block; padding: 2px 10px; font-weight: 800; border-bottom: 2px solid currentColor; border-radius: 4px 4px 0 0; margin-left: 6px; }
+.tpl-classic-frame { border: 2px double #1e293b; padding: 14px 16px; background: #fff; }
+.tpl-royal-frame { border: 3px solid #1e3a8a; border-radius: 14px; padding: 14px 16px; background: linear-gradient(180deg, #eff6ff 0%, #ffffff 14%); }
+.royal-banner { background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%); color: #fff; border-radius: 12px; padding: 8px 16px; font-weight: 900; text-align: center; box-shadow: 0 4px 12px rgba(30,58,138,0.22); }
+.royal-ex-bar { background: #eff6ff; border-right: 5px solid #1d4ed8; border-radius: 8px; padding: 5px 10px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; gap:6px; }
+.tpl-andalusi-frame { border: 4px double #7c2d12; outline: 2px solid #d97706; outline-offset: -8px; border-radius: 16px; padding: 18px 20px; background: #fffdf7; }
+.andalusi-banner { background: linear-gradient(135deg, #7c2d12 0%, #b45309 100%); color: #fef3c7; border: 2px solid #f59e0b; border-radius: 9999px; padding: 6px 20px; font-weight: 900; text-align: center; }
+.andalusi-ex-bar { background: #fef3c7; border: 1.5px solid #b45309; border-radius: 10px; padding: 4px 10px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; gap:6px; }
+.tpl-kids-frame { border: 3px dashed #0ea5e9; border-radius: 22px; padding: 14px 16px; background: #ffffff; }
+.kids-banner { background: linear-gradient(135deg, #0ea5e9 0%, #10b981 100%); color: #fff; border-radius: 18px; padding: 8px 18px; font-weight: 900; text-align: center; border: 2px solid #fde047; }
+.kids-ex-bar { background: #f0f9ff; border: 2px solid #38bdf8; border-radius: 14px; padding: 4px 10px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; gap:6px; }
+.tpl-minimal-frame { border: 1px solid #cbd5e1; border-top: 6px solid #0f172a; border-radius: 4px; padding: 18px 20px; background: #ffffff; }
+.minimal-ex-bar { border-bottom: 1.5px solid #0f172a; padding: 4px 0; display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; gap:6px; }
+.tpl-custom-frame { border: 3px solid var(--tpl-primary); border-radius: 14px; padding: 15px 18px; background: #ffffff; box-shadow: inset 0 0 0 2px var(--tpl-accent); }
+.custom-ex-bar { background: var(--tpl-primary-soft); border-right: 5px solid var(--tpl-accent); border-radius: 8px; padding: 4px 10px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; gap:6px; }
+.ex-score-pill{ white-space:nowrap; }
+/* 9. قالب جديد: البنفسجي الأكاديمي */
+.tpl-violet-frame { border: 3px solid #5b21b6; border-radius: 16px; padding: 14px 16px; background: linear-gradient(180deg, #f5f3ff 0%, #ffffff 16%); }
+.violet-banner { background: linear-gradient(135deg, #5b21b6 0%, #7c3aed 100%); color: #fff; border-radius: 12px; padding: 8px 16px; font-weight: 900; text-align: center; box-shadow: 0 4px 12px rgba(91,33,182,0.22); }
+.violet-ex-bar { background: #ede9fe; border: 1.5px solid #7c3aed; border-radius: 10px; padding: 4px 10px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; gap:6px; }
+/* 10. قالب جديد: الرملي الصحراوي الدافئ */
+.tpl-desert-frame { border: 3px solid #b45309; border-radius: 10px; padding: 14px 16px; background: #fffbeb; box-shadow: inset 0 0 0 1.5px #f59e0b; }
+.desert-banner { background: linear-gradient(135deg, #92400e 0%, #d97706 100%); color: #fffbeb; border-radius: 10px; padding: 8px 16px; font-weight: 900; text-align: center; }
+.desert-ex-bar { background: #fef3c7; border-right: 5px solid #b45309; border-radius: 8px; padding: 4px 10px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; gap:6px; }
+/* 11. قالب جديد: الحبر الأحادي الاقتصادي */
+.tpl-mono-frame { border: 2px solid #111827; padding: 14px 16px; background: #ffffff; }
+.mono-banner { background: #111827; color: #fff; padding: 8px 16px; font-weight: 900; text-align: center; letter-spacing: .2px; }
+.mono-ex-bar { border: 1.5px solid #111827; padding: 4px 10px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; gap:6px; }
+/* ستايلات بطاقات التمارين الستة (من النسخة الأصلية) */
+.a4-page .tpl-frame .ex-block{ border:none; background:transparent; }
+.a4-page .ex-block.ex-style-card { background: #fff; border: 1.5px solid var(--tpl-primary); border-right: 5px solid var(--tpl-primary); border-radius: 12px; padding: 8px 10px; }
+.a4-page .ex-block.ex-style-notebook { background: linear-gradient(180deg, #fff 0%, #f8fafc 100%); border: 1.5px solid #cbd5e1; border-top: 3px solid var(--tpl-accent); border-radius: 10px; padding: 8px 10px; }
+.a4-page .ex-block.ex-style-gradient { background: #fff; border: 1.5px solid var(--tpl-primary); border-radius: 14px; padding: 8px 10px; box-shadow: inset 0 28px 0 -22px var(--tpl-primary-soft); }
+.a4-page .ex-block.ex-style-dashed { background: #fffdf7; border: 2px dashed var(--tpl-accent); border-radius: 14px; padding: 8px 10px; }
+.a4-page .ex-block.ex-style-minimal { background: transparent; border: none; border-bottom: 1.5px solid #e2e8f0; border-radius: 0; padding: 4px 2px 8px; }
+.a4-page .ex-block.ex-active{ outline:2px solid #2563eb; outline-offset:2px; border-radius:8px; }
+/* شريط أدوات كل تمرين على حدة */
+.ex-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 3px; margin-bottom: 6px; padding: 3px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; }
+.ex-tool-btn { font-size: 10.5px; font-weight: 700; padding: 3px 7px; border-radius: 6px; background: #f1f5f9; color: #1e293b; border: 1px solid #cbd5e1; cursor: pointer; min-height: 26px; }
+.ex-tool-btn:hover { background: #e2e8f0; }
+.ex-tool-btn-del { background: #fef2f2; color: #dc2626; border-color: #fecaca; }
+.ex-tool-btn-ai { background: #eef2ff; color: #3730a3; border-color: #a5b4fc; }
+.ex-drag-handle { cursor: grab; user-select: none; background: #ecfdf5; color: #065f46; border: 1px solid #6ee7b7; }
+.ex-block.dragging { opacity: 0.45; }
+.smart-table-bar { display:flex; justify-content:flex-end; gap:3px; margin-bottom:3px; }
+.dotted-answer-line { border-bottom: 1.5px dotted #475569; height: 22px; width: 100%; margin-top: 4px; }
+.math-inline { display: inline-flex; align-items: center; vertical-align: middle; direction: ltr; font-family: 'Cambria Math', 'Times New Roman', 'Amiri', serif; font-weight: 700; padding: 0 3px; margin: 0 2px; color: #0f172a; }
+.math-frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 3px; line-height: 1.1; font-size: 0.92em; }
+.math-frac .math-num { border-bottom: 1.5px solid currentColor; padding: 0 4px 1px; }
+.math-frac .math-den { padding: 1px 4px 0; }
+.math-sqrt { display: inline-flex; align-items: center; }
+.math-sqrt .math-radicand { border-top: 1.5px solid currentColor; padding: 0 3px; }
+.ltr-unit-token{ direction:ltr; unicode-bidi:embed; }
+@media print{ .ex-toolbar, .smart-table-bar{ display:none !important; } .a4-page.eco{ filter:grayscale(1) !important; } }
 .podium-1,.podium-2,.podium-3{ border-radius:1rem; padding:1rem; text-align:center; border:1px solid var(--c-line); }
 .cert-frame{ border:6px double #1d7d57; outline:2px solid #c9a227; outline-offset:6px; background:#fffef8; color:#222; }
 .drag-el{ cursor:move; }
@@ -275,8 +371,10 @@ html.dark .toast{ background:#2c4238; }
             <select class="inp" id="cfg-answermode"><option value="onpaper">الإجابة على الورقة نفسها</option><option value="separate">ورقة إجابة منفصلة</option></select></div>
           <div><label class="lbl" for="cfg-template">قالب التصميم</label>
             <select class="inp" id="cfg-template">
-              <option value="classic">كلاسيكي رسمي</option><option value="modern">حديث بألوان هادئة</option><option value="boxed">مؤطّر</option><option value="minimal">بسيط</option>
-              <option value="green">أخضر مدرسي</option><option value="blue">أزرق هادئ</option><option value="sand">رملي</option><option value="gray">رمادي رسمي</option>
+              <option value="teal_gold">1. القالب الزمردي والذهبي</option><option value="pastel_academic">2. قالب الباستيل الأكاديمي</option><option value="classic_official">3. القالب الرسمي الكلاسيكي</option>
+              <option value="royal_blue_modern">4. القالب الأزرق الملكي العصري</option><option value="andalusi_islamic">5. القالب الأندلسي المزخرف</option><option value="kids_playful_grid">6. القالب التربوي للطور الأول</option>
+              <option value="modern_minimal">7. العصري البسيط</option><option value="custom_brand">8. الهوية المؤسسية المخصصة</option>
+              <option value="violet_scholar">9. البنفسجي الأكاديمي (جديد)</option><option value="desert_sand">10. الرملي الصحراوي (جديد)</option><option value="mono_ink">11. الحبر الأحادي الاقتصادي (جديد)</option>
             </select></div>
         </div>
       </div>
@@ -308,22 +406,119 @@ html.dark .toast{ background:#2c4238; }
   <!-- المرحلة 2: استوديو A4 -->
   <div id="exam-phase2" class="hidden-i">
     <div class="card mb-3">
-      <div class="flex flex-wrap gap-2 items-center" role="toolbar" aria-label="أدوات ورقة A4">
-        <button class="ribbon-btn" id="rb-undo">↩ تراجع</button>
-        <button class="ribbon-btn" id="rb-redo">↪ إعادة</button>
-        <button class="ribbon-btn" id="rb-checkpoint">نقطة اعتماد</button>
-        <button class="ribbon-btn" id="rb-add-ex">+ تمرين</button>
-        <button class="ribbon-btn" id="rb-widgets">ودجات بيداغوجية</button>
-        <button class="ribbon-btn" id="rb-quality">فحص الجودة</button>
-        <button class="ribbon-btn" id="rb-compare">مقارنة بالأصل</button>
-        <button class="ribbon-btn" id="rb-restore">استعادة الأصل</button>
-        <span class="chip" id="total-badge">المجموع: 0 / 10</span>
-        <span class="mr-auto flex gap-2 flex-wrap">
-          <button class="ribbon-btn" id="rb-print">طباعة / PDF</button>
-          <button class="ribbon-btn" id="rb-word">Word</button>
-          <button class="ribbon-btn" id="rb-html">HTML</button>
-          <button class="ribbon-btn" id="rb-png">صورة (الصفحة الأولى)</button>
-        </span>
+      <!-- شريط الاستوديو بأسلوب الوورد وكانفا: تبويبات تنسيق / إدراج / تصميم وقوالب / ملف -->
+      <div class="ribbon-tabs" role="tablist" aria-label="تبويبات شريط الاستوديو">
+        <button type="button" class="ribbon-tab active" data-rtab="format">✏️ تنسيق</button>
+        <button type="button" class="ribbon-tab" data-rtab="insert">🧩 إدراج</button>
+        <button type="button" class="ribbon-tab" data-rtab="design">🎨 تصميم وقوالب</button>
+        <button type="button" class="ribbon-tab" data-rtab="file">📁 ملف وتصدير</button>
+        <span class="chip" id="total-badge" style="margin-inline-start:auto;">المجموع: 0 / 10</span>
+      </div>
+      <!-- تبويب: تنسيق النص -->
+      <div class="ribbon-row" id="rrow-format" role="toolbar" aria-label="تنسيق النص">
+        <select class="ribbon-sel" id="paper-font" title="خط الورقة" style="max-width:170px;">
+          <option value="'Cairo', sans-serif">خط القاهرة (Cairo)</option>
+          <option value="'Amiri', serif">خط الأميري (Amiri)</option>
+          <option value="'Traditional Arabic', 'Amiri', serif">النسخ التقليدي</option>
+          <option value="Tahoma, sans-serif">Tahoma</option>
+          <option value="Arial, sans-serif">Arial</option>
+        </select>
+        <select class="ribbon-sel" id="paper-fontsize" title="حجم خط الورقة">
+          <option value="12px">12px</option><option value="12.5px">12.5px</option><option value="13px">13px</option><option value="13.5px">13.5px</option><option value="14px">14px</option><option value="15px">15px</option><option value="16px">16px</option><option value="18px">18px</option>
+        </select>
+        <span class="ribbon-sep"></span>
+        <button type="button" class="fmt-btn" data-fmt="bold" title="عريض" style="font-weight:900;">B</button>
+        <button type="button" class="fmt-btn" data-fmt="italic" title="مائل" style="font-style:italic;">I</button>
+        <button type="button" class="fmt-btn" data-fmt="underline" title="تحته خط" style="text-decoration:underline;">U</button>
+        <button type="button" class="fmt-btn" data-fmt="strikeThrough" title="يتوسطه خط" style="text-decoration:line-through;">S</button>
+        <button type="button" class="fmt-btn" data-fmt="superscript" title="أسّي (x²)">x²</button>
+        <button type="button" class="fmt-btn" data-fmt="subscript" title="منخفض (x₁)">x₁</button>
+        <span class="ribbon-sep"></span>
+        <span class="ribbon-lbl">لون النص:</span>
+        <button type="button" class="swatch" data-color="#111827" style="background:#111827;" title="أسود"></button>
+        <button type="button" class="swatch" data-color="#047857" style="background:#047857;" title="أخضر"></button>
+        <button type="button" class="swatch" data-color="#1d4ed8" style="background:#1d4ed8;" title="أزرق"></button>
+        <button type="button" class="swatch" data-color="#dc2626" style="background:#dc2626;" title="أحمر"></button>
+        <button type="button" class="swatch" data-color="#b45309" style="background:#b45309;" title="بني ذهبي"></button>
+        <input type="color" class="color-pick" id="fmt-color" value="#111827" title="لون نص مخصص">
+        <span class="ribbon-lbl">تظليل:</span>
+        <input type="color" class="color-pick" id="fmt-hilite" value="#fef08a" title="لون تظليل النص">
+        <span class="ribbon-sep"></span>
+        <button type="button" class="fmt-btn" data-fmt="justifyRight" title="محاذاة يمين">يمين</button>
+        <button type="button" class="fmt-btn" data-fmt="justifyCenter" title="توسيط">وسط</button>
+        <button type="button" class="fmt-btn" data-fmt="justifyLeft" title="محاذاة يسار">يسار</button>
+        <button type="button" class="fmt-btn" data-fmt="justifyFull" title="ضبط كامل">ضبط</button>
+        <span class="ribbon-sep"></span>
+        <button type="button" class="fmt-btn" id="fmt-ltrunit" title="عزل العدد مع وحدته باتجاه LTR داخل سطر عربي">🔢 LTR للعدد/الوحدة</button>
+        <button type="button" class="fmt-btn" data-fmt="removeFormat" title="مسح تنسيق التحديد">مسح التنسيق</button>
+      </div>
+      <!-- تبويب: إدراج -->
+      <div class="ribbon-row hidden-i" id="rrow-insert" role="toolbar" aria-label="إدراج عناصر">
+        <button type="button" class="ribbon-btn" id="ins-table">📋 جدول</button>
+        <button type="button" class="ribbon-btn" id="ins-image">🖼️ صورة</button>
+        <input type="file" id="ins-image-file" class="hidden-i" accept="image/*">
+        <button type="button" class="ribbon-btn" id="ins-shapes">📐 أشكال</button>
+        <button type="button" class="ribbon-btn" id="ins-chart">📊 مخطط أعمدة</button>
+        <button type="button" class="ribbon-btn" id="ins-math">∑ رياضيات</button>
+        <button type="button" class="ribbon-btn" id="ins-dotted">➖ سطر إجابة منقط</button>
+        <button type="button" class="ribbon-btn" id="rb-widgets">🧮 ودجات بيداغوجية</button>
+        <span class="ribbon-lbl">تُدرج العناصر في التمرين المحدد (انقر أي تمرين لتحديده) أو في آخر تمرين.</span>
+      </div>
+      <!-- تبويب: تصميم وقوالب -->
+      <div class="ribbon-row hidden-i" id="rrow-design" role="toolbar" aria-label="التصميم والقوالب">
+        <div class="tpl-cards" id="tpl-cards"></div>
+        <div class="flex flex-wrap gap-3 items-end mt-2" style="width:100%;">
+          <div><label class="lbl" for="paper-palette">لوحة الألوان</label>
+            <select class="ribbon-sel" id="paper-palette">
+              <option value="">ألوان القالب الأصلية</option>
+              <option value="emerald_gold">زمردي وذهبي</option>
+              <option value="royal_blue">أزرق ملكي</option>
+              <option value="burgundy_gold">عنابي أكاديمي</option>
+              <option value="purple_academic">بنفسجي أكاديمي</option>
+              <option value="olive_amber">زيتوني وعنبر</option>
+              <option value="bw_eco">أبيض وأسود (اقتصادي)</option>
+            </select></div>
+          <div><label class="lbl" for="paper-exstyle">ستايل بطاقات التمارين</label>
+            <select class="ribbon-sel" id="paper-exstyle">
+              <option value="">افتراضي القالب</option>
+              <option value="ex-style-card">بطاقة بحد جانبي</option>
+              <option value="ex-style-notebook">ورقة كراس أنيقة</option>
+              <option value="ex-style-gradient">تظليل علوي ناعم</option>
+              <option value="ex-style-dashed">إطار متقطع دافئ</option>
+              <option value="ex-style-minimal">بسيط ومفتوح</option>
+            </select></div>
+          <div><label class="lbl" for="paper-margin">هوامش الورقة</label>
+            <select class="ribbon-sel" id="paper-margin">
+              <option value="8mm">ضيقة (8mm)</option>
+              <option value="12mm">قياسية (12mm)</option>
+              <option value="16mm">واسعة (16mm)</option>
+            </select></div>
+          <div><label class="lbl" for="paper-zoom">تكبير المعاينة</label>
+            <select class="ribbon-sel" id="paper-zoom">
+              <option value="0.7">70%</option><option value="0.85">85%</option><option value="1">100%</option><option value="1.15">115%</option>
+            </select></div>
+          <div><label class="lbl">شعار المدرسة بالترويسة</label>
+            <label class="ribbon-btn" style="cursor:pointer;">🏫 رفع شعار<input type="file" id="paper-logo-file" class="hidden-i" accept="image/*"></label></div>
+          <label class="flex items-center gap-2" style="min-height:44px;"><input type="checkbox" id="paper-eco" style="width:20px;height:20px;"> طباعة اقتصادية (رمادي)</label>
+          <label class="flex items-center gap-2" style="min-height:44px;"><input type="checkbox" id="paper-dir-ltr" style="width:20px;height:20px;"> اتجاه الورقة LTR (فرنسية/إنجليزية)</label>
+        </div>
+      </div>
+      <!-- تبويب: ملف وتصدير -->
+      <div class="ribbon-row hidden-i" id="rrow-file" role="toolbar" aria-label="ملف وتصدير">
+        <button type="button" class="ribbon-btn" id="rb-undo">↩ تراجع</button>
+        <button type="button" class="ribbon-btn" id="rb-redo">↪ إعادة</button>
+        <button type="button" class="ribbon-btn" id="rb-checkpoint">✅ نقطة اعتماد</button>
+        <select class="ribbon-sel" id="rb-checkpoints" title="استعادة نقطة اعتماد محفوظة" style="max-width:190px;"><option value="">📌 النسخ المعتمدة (0)</option></select>
+        <button type="button" class="ribbon-btn" id="rb-add-ex">+ تمرين</button>
+        <button type="button" class="ribbon-btn" id="rb-quality">🛡️ فحص الجودة</button>
+        <button type="button" class="ribbon-btn" id="rb-compare">🔀 مقارنة بالأصل</button>
+        <button type="button" class="ribbon-btn" id="rb-restore">↺ استعادة الأصل</button>
+        <span class="ribbon-sep"></span>
+        <button type="button" class="ribbon-btn" id="rb-print">🖨️ طباعة / PDF</button>
+        <button type="button" class="ribbon-btn" id="rb-word">📘 Word</button>
+        <button type="button" class="ribbon-btn" id="rb-html">🌐 HTML</button>
+        <button type="button" class="ribbon-btn" id="rb-png">🖼️ PNG</button>
+        <button type="button" class="ribbon-btn" id="rb-jpg">📸 JPG</button>
       </div>
       <div class="flex flex-wrap gap-3 items-end mt-3">
         <div><label class="lbl" for="paper-date">التاريخ</label><input type="date" class="inp" id="paper-date" style="width:170px;"></div>
@@ -344,12 +539,45 @@ html.dark .toast{ background:#2c4238; }
         <button class="ribbon-btn" data-widget="compass">بوصلة</button>
         <button class="ribbon-btn" data-widget="circuit">دارة كهربائية</button>
       </div>
+      <div id="shape-bar" class="hidden-i flex flex-wrap gap-2 mt-3 items-center">
+        <span class="ribbon-lbl">أشكال تُدرج في التمرين المحدد:</span>
+        <button class="ribbon-btn" data-shape="rect">▭ مستطيل</button>
+        <button class="ribbon-btn" data-shape="square">▢ مربع</button>
+        <button class="ribbon-btn" data-shape="circle">◯ دائرة</button>
+        <button class="ribbon-btn" data-shape="triangle">△ مثلث</button>
+        <button class="ribbon-btn" data-shape="line">— قطعة مستقيمة</button>
+        <button class="ribbon-btn" data-shape="arrow">→ سهم</button>
+        <button class="ribbon-btn" data-shape="fracbar">شريط كسور</button>
+        <button class="ribbon-btn" data-shape="fracpie">دائرة كسور</button>
+        <button class="ribbon-btn" data-shape="numberline">محور أعداد</button>
+      </div>
+      <div id="math-bar" class="hidden-i flex flex-wrap gap-2 mt-3 items-center">
+        <span class="ribbon-lbl">كسر:</span>
+        <input class="inp" id="math-frac-num" type="number" value="3" style="width:64px;min-height:40px;" aria-label="البسط">
+        <span>/</span>
+        <input class="inp" id="math-frac-den" type="number" value="4" style="width:64px;min-height:40px;" aria-label="المقام">
+        <button class="ribbon-btn" id="math-ins-frac">إدراج الكسر</button>
+        <button class="ribbon-btn" id="math-ins-sqrt">√ جذر</button>
+        <span class="ribbon-sep"></span>
+        <span class="ribbon-lbl">رموز:</span>
+        <button class="fmt-btn" data-symbol="×">×</button>
+        <button class="fmt-btn" data-symbol="÷">÷</button>
+        <button class="fmt-btn" data-symbol="±">±</button>
+        <button class="fmt-btn" data-symbol="√">√</button>
+        <button class="fmt-btn" data-symbol="π">π</button>
+        <button class="fmt-btn" data-symbol="≤">≤</button>
+        <button class="fmt-btn" data-symbol="≥">≥</button>
+        <button class="fmt-btn" data-symbol="≠">≠</button>
+        <button class="fmt-btn" data-symbol="°">°</button>
+        <button class="fmt-btn" data-symbol="²">²</button>
+        <button class="fmt-btn" data-symbol="³">³</button>
+      </div>
       <div id="quality-box" class="hidden-i mt-3 text-sm surface2 rounded-xl p-3"></div>
     </div>
     <div class="a4-wrap surface rounded-2xl" id="print-area">
       <div class="a4-page" id="a4-page"></div>
     </div>
-    <p class="muted text-sm mt-2">انقر أي نص داخل الورقة لتحريره مباشرة. أزرار +/− بجانب كل تمرين لضبط نقاطه بخطوات 0.5 — والمجموع المستهدف دائماً 10.</p>
+    <p class="muted text-sm mt-2">انقر أي نص داخل الورقة لتحريره مباشرة، وحدّد نصاً ثم نسّقه من تبويب «تنسيق». لكل تمرين شريط أدواته الخاص فوقه: ضبط نقاطه، إضافة سؤال أو سطر إجابة، جدول، رسم، مساعد ذكاء اصطناعي، تكرار، ترتيب وحذف — وكل تمرين يُحرَّر مستقلاً عن غيره. المجموع المستهدف دائماً 10.</p>
   </div>
 </section>
 
@@ -1344,29 +1572,117 @@ function pushUndo(){
   redoStack = [];
 }
 const pushUndoDeb = debounce(pushUndo, 550);
-function templateAccent(tpl){
-  return { classic:'#1d7d57', modern:'#2563eb', boxed:'#7c3aed', minimal:'#374151', green:'#1d7d57', blue:'#1e40af', sand:'#92600f', gray:'#4b5563' }[tpl] || '#1d7d57';
+/* ===== مكتبة قوالب ورقة الامتحان: الثمانية الأصلية كما هي + ثلاثة جديدة ===== */
+const TEMPLATES = {
+  teal_gold:        { name:'1. القالب الزمردي والذهبي', desc:'إطار مزدوج بحواف دائرية وأشرطة تمارين زمردية.', frame:'tpl-teal-gold-frame', inner:true, banner:'tg', primary:'#146356', dark:'#0f4c42', soft:'#e6f4f1', accent:'#d9a036' },
+  pastel_academic:  { name:'2. قالب الباستيل الأكاديمي', desc:'ترويسة ثلاثية ببطاقات ملونة هادئة وأنيقة.', frame:'tpl-pastel-frame', banner:'', primary:'#0f766e', dark:'#115e59', soft:'#ccfbf1', accent:'#b45309' },
+  classic_official: { name:'3. القالب الرسمي الكلاسيكي', desc:'النموذج الوزاري الرسمي للطباعة الاقتصادية السريعة.', frame:'tpl-classic-frame', banner:'', primary:'#1e293b', dark:'#0f172a', soft:'#f1f5f9', accent:'#475569' },
+  royal_blue_modern:{ name:'4. القالب الأزرق الملكي العصري', desc:'شريط عنوان أزرق ملكي وفواصل هندسية واضحة للرياضيات والعلوم.', frame:'tpl-royal-frame', banner:'royal', primary:'#1e40af', dark:'#1e3a8a', soft:'#dbeafe', accent:'#f59e0b' },
+  andalusi_islamic: { name:'5. القالب الأندلسي المزخرف', desc:'إطار أندلسي ذهبي دافئ، مثالي للغة العربية والتربية الإسلامية والتاريخ.', frame:'tpl-andalusi-frame', banner:'andalusi', primary:'#7c2d12', dark:'#431407', soft:'#fef3c7', accent:'#d97706' },
+  kids_playful_grid:{ name:'6. القالب التربوي للطور الأول', desc:'تصميم مشرق بحواف متقطعة مبهجة، مثالي للسنتين الأولى والثانية ابتدائي.', frame:'tpl-kids-frame', banner:'kids', primary:'#0284c7', dark:'#0369a1', soft:'#e0f2fe', accent:'#f59e0b' },
+  modern_minimal:   { name:'7. العصري البسيط (Modern Minimal)', desc:'طباعة نظيفة ومساحات بيضاء مريحة وتنظيم متوازن دون زخرفة زائدة.', frame:'tpl-minimal-frame', banner:'', primary:'#0f172a', dark:'#0f172a', soft:'#f1f5f9', accent:'#64748b' },
+  custom_brand:     { name:'8. الهوية المؤسسية المخصصة', desc:'ألوان وخطوط مخصصة مع إمكانية دمج شعار المدرسة في ترويسة الورقة.', frame:'tpl-custom-frame', banner:'', primary:'#146356', dark:'#0f4c42', soft:'#e6f4f1', accent:'#d9a036' },
+  violet_scholar:   { name:'9. البنفسجي الأكاديمي (جديد)', desc:'شريط عنوان بنفسجي أنيق بلمسة ذهبية، مناسب للغات والعلوم الإنسانية.', frame:'tpl-violet-frame', banner:'violet', primary:'#6d28d9', dark:'#4c1d95', soft:'#ede9fe', accent:'#d97706' },
+  desert_sand:      { name:'10. الرملي الصحراوي الدافئ (جديد)', desc:'درجات رملية دافئة بإطار مزدوج، مريحة للعين واقتصادية في الحبر.', frame:'tpl-desert-frame', banner:'desert', primary:'#b45309', dark:'#92400e', soft:'#fef3c7', accent:'#78350f' },
+  mono_ink:         { name:'11. الحبر الأحادي الاقتصادي (جديد)', desc:'أبيض وأسود صارم بأقل استهلاك للحبر، مثالي للطباعة اليومية السريعة.', frame:'tpl-mono-frame', banner:'mono', primary:'#111827', dark:'#000000', soft:'#f3f4f6', accent:'#374151' }
+};
+/* لوحات الألوان الست (من النسخة الأصلية) */
+const TPL_PALETTES = { emerald_gold:['#146356','#0f4c42','#e6f4f1','#d9a036'], royal_blue:['#1e40af','#1e3a8a','#dbeafe','#f59e0b'], burgundy_gold:['#881337','#4c0519','#ffe4e6','#d97706'], purple_academic:['#6b21a8','#4c1d95','#f3e8ff','#d97706'], olive_amber:['#3f6212','#365314','#ecfccb','#ca8a04'], bw_eco:['#1e293b','#0f172a','#f1f5f9','#475569'] };
+const LEGACY_TPL_MAP = { classic:'classic_official', modern:'royal_blue_modern', boxed:'custom_brand', minimal:'modern_minimal', green:'teal_gold', blue:'royal_blue_modern', sand:'desert_sand', gray:'mono_ink' };
+function mapTemplate(t){ return TEMPLATES[t] ? t : (LEGACY_TPL_MAP[t] || 'teal_gold'); }
+function currentTemplate(){ const p = state.exam ? state.exam.paper : {}; return TEMPLATES[mapTemplate(p.tpl || (state.exam && state.exam.config.template))] || TEMPLATES.teal_gold; }
+function templateColors(){
+  const t = currentTemplate();
+  const pal = state.exam && state.exam.paper.palette && TPL_PALETTES[state.exam.paper.palette];
+  if(pal) return { primary:pal[0], dark:pal[1], soft:pal[2], accent:pal[3] };
+  return { primary:t.primary, dark:t.dark, soft:t.soft, accent:t.accent };
+}
+/* معقّم نص غني: يسمح بوسوم التنسيق الآمنة فقط حتى تُحفظ تنسيقات الوورد داخل بيانات الامتحان */
+function sanitizeRich(html){
+  if(!html || typeof html !== 'string') return '';
+  const okTags = { B:1, STRONG:1, I:1, EM:1, U:1, S:1, STRIKE:1, SUB:1, SUP:1, SPAN:1, DIV:1, BR:1, IMG:1, FONT:1 };
+  const okClasses = { 'math-inline':1, 'math-frac':1, 'math-num':1, 'math-den':1, 'math-sqrt':1, 'math-radicand':1, 'ltr-unit-token':1 };
+  const okStyleProps = { 'color':1, 'background-color':1, 'background':1, 'font-size':1, 'font-weight':1, 'font-style':1, 'text-decoration':1, 'text-align':1, 'max-width':1, 'width':1, 'height':1, 'border':1, 'border-bottom':1, 'border-top':1, 'padding':1, 'margin':1, 'direction':1, 'display':1, 'line-height':1, 'font-family':1, 'justify-content':1, 'align-items':1, 'gap':1, 'flex-wrap':1, 'min-height':1, 'vertical-align':1 };
+  const holder = document.createElement('div');
+  holder.innerHTML = html;
+  (function walk(el){
+    Array.from(el.childNodes).forEach(node=>{
+      if(node.nodeType === 3) return;
+      if(node.nodeType !== 1){ node.remove(); return; }
+      const tag = node.tagName;
+      if((tag||'').toLowerCase() === 'svg'){
+        const clean = sanitizeSVG(new XMLSerializer().serializeToString(node));
+        if(!clean){ node.remove(); return; }
+        const t = document.createElement('div'); t.innerHTML = clean;
+        if(t.firstChild) node.replaceWith(t.firstChild); else node.remove();
+        return;
+      }
+      if(!okTags[tag]){ node.replaceWith(...Array.from(node.childNodes)); return; }
+      Array.from(node.attributes).forEach(a=>{
+        const n = a.name.toLowerCase();
+        if(n === 'style'){
+          const kept = [];
+          a.value.split(';').forEach(part=>{
+            const kv = part.split(':'); if(kv.length < 2) return;
+            const prop = kv[0].trim().toLowerCase(), val = kv.slice(1).join(':').trim();
+            if(okStyleProps[prop] && !/url\s*\(|expression|javascript:/i.test(val)) kept.push(prop + ':' + val);
+          });
+          if(kept.length) node.setAttribute('style', kept.join(';')); else node.removeAttribute('style');
+        } else if(n === 'dir'){ if(!/^(rtl|ltr)$/i.test(a.value)) node.removeAttribute('dir'); }
+        else if(n === 'class'){ const cs = a.value.split(/\s+/).filter(c=>okClasses[c]); if(cs.length) node.setAttribute('class', cs.join(' ')); else node.removeAttribute('class'); }
+        else if(n === 'src' && tag === 'IMG'){ if(!/^data:image\/(png|jpeg|gif|webp);base64,/i.test(a.value)) node.removeAttribute('src'); }
+        else if(n === 'alt' && tag === 'IMG'){ /* تبقى */ }
+        else if(n === 'color' && tag === 'FONT'){ if(!/^#[0-9a-f]{3,8}$/i.test(a.value)) node.removeAttribute('color'); }
+        else node.removeAttribute(a.name);
+      });
+      if(tag === 'IMG' && !node.getAttribute('src')){ node.remove(); return; }
+      walk(node);
+    });
+  })(holder);
+  return holder.innerHTML;
+}
+function richHtml(v){
+  const s = String(v ?? '');
+  return /<[a-z][\s\S]*?>/i.test(s) ? sanitizeRich(s) : escapeHtml(s);
+}
+function paperTitleHTML(titleText){
+  const tpl = currentTemplate(), p = state.exam.paper;
+  const editable = 'contenteditable="true" data-bind="title" data-skey="title"';
+  const title = richHtml(titleText || '');
+  const logo = p.logo ? '<img src="' + p.logo + '" alt="شعار المدرسة" style="max-height:52px;max-width:90px;object-fit:contain;">' : '';
+  if(tpl.banner === 'tg'){
+    return '<div style="display:flex;align-items:center;gap:8px;margin:8px 0;">' + (logo || '<div class="tg-icon-box-teal">✦</div>') +
+      '<div class="tg-banner-pill" style="flex:1;font-size:16px;" ' + editable + '>' + title + '</div>' +
+      '<div class="tg-icon-box-gold">★</div></div>';
+  }
+  const bannerCls = { royal:'royal-banner', andalusi:'andalusi-banner', kids:'kids-banner', violet:'violet-banner', desert:'desert-banner', mono:'mono-banner' }[tpl.banner];
+  if(bannerCls){
+    return (logo ? '<div style="text-align:center;margin-top:6px;">' + logo + '</div>' : '') +
+      '<div class="' + bannerCls + '" style="margin:8px 0;font-size:16px;" ' + editable + '>' + title + '</div>';
+  }
+  return '<div style="text-align:center;margin-top:6px;">' + (logo || '') +
+    '<div style="font-weight:800;font-size:17px;color:var(--tpl-primary);" ' + editable + '>' + title + '</div></div>';
 }
 function paperHeaderHTML(view){
   const cfg = state.exam.config, p = state.exam.paper;
-  const accent = templateAccent(cfg.template);
+  const cols = templateColors();
   if(view === 'answer'){
-    return '<div class="paper-head" style="border-color:' + accent + ';">' +
-      '<div style="text-align:center;font-weight:800;font-size:17px;">الإجابة النموذجية — ' + escapeHtml(cfg.subject) + '</div>' +
+    return '<div class="paper-head" style="border-color:' + cols.primary + ';">' +
+      '<div style="text-align:center;font-weight:800;font-size:17px;color:' + cols.primary + ';">الإجابة النموذجية — ' + escapeHtml(cfg.subject) + '</div>' +
       '<div style="display:flex;justify-content:space-between;flex-wrap:wrap;font-size:12.5px;margin-top:4px;">' +
       '<span>' + escapeHtml(state.org.directorate) + '</span>' +
       '<span>' + escapeHtml(state.org.school) + '</span>' +
       '<span>التاريخ: ' + escapeHtml(p.date||'') + '</span>' +
       '<span style="font-weight:700;">للأستاذ فقط</span></div></div>';
   }
-  return '<div class="paper-head" style="border-color:' + accent + ';">' +
+  return '<div class="paper-head" style="border-color:' + cols.primary + ';">' +
     '<div style="display:flex;justify-content:space-between;flex-wrap:wrap;font-size:12.5px;">' +
     '<span>الجمهورية الجزائرية الديمقراطية الشعبية</span><span>وزارة التربية الوطنية</span></div>' +
     '<div style="display:flex;justify-content:space-between;flex-wrap:wrap;font-size:12.5px;">' +
     '<span>' + escapeHtml(state.org.directorate) + '</span>' +
     '<span>' + escapeHtml(state.org.school) + '</span>' +
     '<span>السنة الدراسية: ' + escapeHtml(cfg.year||'') + '</span></div>' +
-    '<div style="text-align:center;font-weight:800;font-size:17px;margin-top:6px;" contenteditable="true" data-bind="title">' + escapeHtml(state.exam.data.title||'') + '</div>' +
+    paperTitleHTML(state.exam.data.title || '') +
     '<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:12.5px;margin-top:6px;">' +
     '<span>المادة: <b>' + escapeHtml(cfg.subject) + '</b></span>' +
     '<span>المستوى: <b>' + escapeHtml(cfg.level) + '</b></span>' +
@@ -1379,10 +1695,90 @@ function paperHeaderHTML(view){
     '</div>' +
     '<div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:8px;"><span>الاسم واللقب: …………………………</span><span>القسم: ………</span><span>العلامة: …… / 10</span></div>';
 }
+let activeExIdx = -1;
+function ensurePaperDefaults(){
+  if(!Array.isArray(state.exam.checkpoints)) state.exam.checkpoints = [];
+  if(!state.exam.original) state.exam.original = JSON.parse(JSON.stringify(state.exam.data));
+  const p = state.exam.paper;
+  if(!p.tpl) p.tpl = mapTemplate(state.exam.config.template);
+  if(p.palette === undefined) p.palette = '';
+  if(p.exStyle === undefined) p.exStyle = '';
+  if(!p.font) p.font = "'Cairo', sans-serif";
+  if(!p.fontSize) p.fontSize = '13.5px';
+  if(!p.margin) p.margin = '12mm';
+  if(p.dir === undefined) p.dir = 'rtl';
+  if(p.logo === undefined) p.logo = '';
+  if(p.eco === undefined) p.eco = false;
+  if(!p.zoom) p.zoom = '1';
+  if(p.foot === undefined) p.foot = '';
+  return p;
+}
+/* شريط أدوات كل تمرين على حدة (كما في النسخة الأصلية): نقاط، أسئلة، سطور، جدول، رسم، مساعد AI، تكرار، ترتيب، حذف */
+function exToolbarHTML(i){
+  return '<div class="ex-toolbar no-print" contenteditable="false">' +
+    '<span class="ex-tool-btn ex-drag-handle" data-drag="' + i + '" draggable="true" title="اسحب لترتيب التمرين">⠿ اسحب</span>' +
+    '<button type="button" class="ex-tool-btn" data-act="up" data-i="' + i + '" title="تقديم التمرين">↑</button>' +
+    '<button type="button" class="ex-tool-btn" data-act="down" data-i="' + i + '" title="تأخير التمرين">↓</button>' +
+    '<button type="button" class="ex-tool-btn" data-act="plus" data-i="' + i + '">+0.5 ن</button>' +
+    '<button type="button" class="ex-tool-btn" data-act="minus" data-i="' + i + '">−0.5 ن</button>' +
+    '<button type="button" class="ex-tool-btn" data-act="addq" data-i="' + i + '">+ سؤال</button>' +
+    '<button type="button" class="ex-tool-btn" data-act="addline" data-i="' + i + '">+ سطر</button>' +
+    '<button type="button" class="ex-tool-btn" data-act="delline" data-i="' + i + '" title="حذف سطر إجابة">− سطر</button>' +
+    '<button type="button" class="ex-tool-btn" data-act="table" data-i="' + i + '">📋 جدول</button>' +
+    '<button type="button" class="ex-tool-btn ex-tool-btn-ai" data-act="ai" data-i="' + i + '" title="مساعد الذكاء الاصطناعي لهذا التمرين وحده">🤖 مساعد AI</button>' +
+    '<button type="button" class="ex-tool-btn" data-act="dup" data-i="' + i + '" title="تكرار التمرين">📄 تكرار</button>' +
+    '<button type="button" class="ex-tool-btn ex-tool-btn-del" data-act="del" data-i="' + i + '" title="حذف التمرين">🗑️ حذف</button></div>';
+}
+/* شريط عنوان التمرين حسب القالب المختار */
+function exBarHTML(ex, i){
+  const tplKey = mapTemplate(state.exam.paper.tpl);
+  const label = '<span contenteditable="true" data-ex="' + i + '" data-field="label" data-skey="ex' + i + '.label">' + richHtml(ex.label) + '</span>';
+  const topic = '<span contenteditable="true" data-ex="' + i + '" data-field="topic" data-skey="ex' + i + '.topic">' + richHtml(ex.topic||'') + '</span>';
+  const score = fmt(ex.points,1) + ' ن';
+  if(tplKey === 'teal_gold') return '<div class="tg-ex-bar"><div style="display:flex;align-items:center;gap:8px;"><span class="tg-ex-badge">' + label + '</span><span style="font-weight:800;font-size:.85em;">' + topic + '</span></div><span class="tg-ex-score">' + score + '</span></div>';
+  if(tplKey === 'royal_blue_modern') return '<div class="royal-ex-bar"><div style="font-weight:900;font-size:.88em;color:#1e3a8a;">🔷 ' + label + ' — ' + topic + '</div><span class="ex-score-pill" style="background:#1d4ed8;color:#fff;border-radius:6px;padding:1px 10px;font-weight:800;font-size:.82em;">' + score + '</span></div>';
+  if(tplKey === 'andalusi_islamic') return '<div class="andalusi-ex-bar"><div style="font-weight:900;font-size:.88em;color:#451a03;">✦ ' + label + ' : ' + topic + '</div><span class="ex-score-pill" style="background:#92400e;color:#fef3c7;border-radius:999px;padding:1px 12px;font-weight:800;font-size:.82em;">' + score + '</span></div>';
+  if(tplKey === 'kids_playful_grid') return '<div class="kids-ex-bar"><div style="font-weight:900;font-size:.88em;color:#0c4a6e;">⭐ ' + label + ' — ' + topic + '</div><span class="ex-score-pill" style="background:#fcd34d;color:#111827;border-radius:999px;padding:1px 12px;font-weight:900;font-size:.82em;">' + score + '</span></div>';
+  if(tplKey === 'modern_minimal') return '<div class="minimal-ex-bar"><div style="font-weight:900;font-size:.9em;">' + label + ' — <span style="font-weight:600;">' + topic + '</span></div><span class="ex-score-pill" style="font-weight:800;font-size:.85em;">(' + score + ')</span></div>';
+  if(tplKey === 'custom_brand') return '<div class="custom-ex-bar"><div style="font-weight:900;font-size:.88em;color:var(--tpl-primary);">' + label + ' — ' + topic + '</div><span class="ex-score-pill" style="font-weight:800;font-size:.85em;">' + score + '</span></div>';
+  if(tplKey === 'violet_scholar') return '<div class="violet-ex-bar"><div style="font-weight:900;font-size:.88em;color:#4c1d95;">◆ ' + label + ' — ' + topic + '</div><span class="ex-score-pill" style="background:#6d28d9;color:#fff;border-radius:999px;padding:1px 12px;font-weight:800;font-size:.82em;">' + score + '</span></div>';
+  if(tplKey === 'desert_sand') return '<div class="desert-ex-bar"><div style="font-weight:900;font-size:.88em;color:#78350f;">' + label + ' — ' + topic + '</div><span class="ex-score-pill" style="font-weight:800;font-size:.85em;">(' + score + ')</span></div>';
+  if(tplKey === 'mono_ink') return '<div class="mono-ex-bar"><div style="font-weight:900;font-size:.88em;">' + label + ' — ' + topic + '</div><span class="ex-score-pill" style="background:#111827;color:#fff;padding:1px 10px;font-weight:800;font-size:.82em;">' + score + '</span></div>';
+  if(tplKey === 'pastel_academic') return '<div style="display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid var(--tpl-primary);padding-bottom:3px;margin-bottom:8px;gap:6px;"><div><span class="pastel-ex-tag" style="background:var(--tpl-primary-soft);color:var(--tpl-primary);">' + label + '</span><span style="font-weight:700;font-size:.88em;">' + topic + '</span></div><span class="ex-score-pill" style="font-weight:800;font-size:.85em;">(' + score + ')</span></div>';
+  return '<div style="display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #1e293b;padding-bottom:3px;margin-bottom:6px;gap:6px;"><span style="font-weight:900;font-size:.88em;">' + label + ' — ' + topic + '</span><span class="ex-score-pill" style="font-weight:800;font-size:.85em;">(' + score + ')</span></div>';
+}
+/* جدول التمرين الذكي: خلايا قابلة للتحرير + عمليات صف/عمود لهذا الجدول وحده */
+function exTableHTML(ex, i){
+  let h = '<div class="smart-table-wrap"><div class="smart-table-bar no-print">' +
+    '<button type="button" class="ex-tool-btn" data-tact="addR" data-i="' + i + '">+ صف</button>' +
+    '<button type="button" class="ex-tool-btn" data-tact="delR" data-i="' + i + '">− صف</button>' +
+    '<button type="button" class="ex-tool-btn" data-tact="addC" data-i="' + i + '">+ عمود</button>' +
+    '<button type="button" class="ex-tool-btn" data-tact="delC" data-i="' + i + '">− عمود</button>' +
+    '<button type="button" class="ex-tool-btn ex-tool-btn-del" data-tact="delT" data-i="' + i + '">✕ الجدول</button></div>';
+  h += '<table style="width:100%;border-collapse:collapse;margin:2px 0 6px;">' + ex.tableData.map((row,ri)=>'<tr>' + row.map((cell,ci)=>'<' + (ri===0?'th':'td') + ' contenteditable="true" data-ex="' + i + '" data-row="' + ri + '" data-cell="' + ci + '" style="border:1px solid #999;padding:4px 8px;' + (ri===0?'background:var(--tpl-primary-soft);':'') + '">' + escapeHtml(cell) + '</' + (ri===0?'th':'td') + '>').join('') + '</tr>').join('') + '</table></div>';
+  return h;
+}
+function renderTplCards(){
+  const wrap = $('#tpl-cards'); if(!wrap || !state.exam) return;
+  const cur = mapTemplate(state.exam.paper.tpl);
+  wrap.innerHTML = Object.keys(TEMPLATES).map(k=>{
+    const t = TEMPLATES[k];
+    return '<button type="button" class="tpl-card' + (k===cur?' active':'') + '" data-tpl="' + k + '">' +
+      '<span class="tpl-name">' + escapeHtml(t.name) + (k===cur ? ' ✓' : '') + '</span>' +
+      '<span class="tpl-desc">' + escapeHtml(t.desc) + '</span>' +
+      '<span class="tpl-swatches"><i style="background:' + t.primary + '"></i><i style="background:' + t.accent + '"></i><i style="background:' + t.soft + '"></i></span></button>';
+  }).join('');
+}
+function renderCheckpointOptions(){
+  const sel = $('#rb-checkpoints'); if(!sel || !state.exam) return;
+  const cps = state.exam.checkpoints || [];
+  sel.innerHTML = '<option value="">📌 النسخ المعتمدة (' + cps.length + ')</option>' + cps.map((c,idx)=>'<option value="' + idx + '">نقطة ' + (idx+1) + ' — ' + new Date(c.at).toLocaleString('ar-DZ') + '</option>').join('');
+}
 function renderPaper(){
   const page = $('#a4-page');
   if(!state.exam){ page.innerHTML = '<div style="text-align:center;padding:60px 20px;color:#666;">لا يوجد امتحان بعد — عُد إلى مرحلة الإعداد وولّد موضوعاً، وستجده محفوظاً هنا عند عودتك.</div>'; updateTotalBadge(); return; }
-  const p = state.exam.paper, cfg = state.exam.config;
+  const p = ensurePaperDefaults(), cfg = state.exam.config;
+  const tpl = currentTemplate(), cols = templateColors();
   $('#paper-date').value = p.date||todayISO();
   $('#paper-section').value = p.section||'';
   $('#paper-duration').value = p.duration||'';
@@ -1390,44 +1786,62 @@ function renderPaper(){
   $('#paper-view').value = p.view||'exam';
   $('#paper-grid').checked = !!p.grid;
   $('#paper-wm').checked = !!p.wm;
+  const setVal = (id, v)=>{ const el = $(id); if(el) el.value = v; };
+  setVal('#paper-font', p.font); setVal('#paper-fontsize', p.fontSize);
+  setVal('#paper-palette', p.palette); setVal('#paper-exstyle', p.exStyle);
+  setVal('#paper-margin', p.margin); setVal('#paper-zoom', p.zoom);
+  const ecoEl = $('#paper-eco'); if(ecoEl) ecoEl.checked = !!p.eco;
+  const dirEl = $('#paper-dir-ltr'); if(dirEl) dirEl.checked = p.dir === 'ltr';
   page.classList.toggle('landscape', p.orient==='landscape');
   page.classList.toggle('paper-grid-bg', !!p.grid);
-  const accent = templateAccent(cfg.template);
-  let html = paperHeaderHTML(p.view);
-  if(p.wm) html += '<div class="watermark">' + escapeHtml(state.org.school.split(' ').slice(0,3).join(' ')) + '</div>';
+  page.classList.toggle('eco', !!p.eco);
+  page.style.fontFamily = p.font;
+  page.style.fontSize = p.fontSize;
+  page.style.padding = p.margin;
+  page.setAttribute('dir', p.dir || 'rtl');
+  page.style.setProperty('--tpl-primary', cols.primary);
+  page.style.setProperty('--tpl-primary-dark', cols.dark);
+  page.style.setProperty('--tpl-primary-soft', cols.soft);
+  page.style.setProperty('--tpl-accent', cols.accent);
+  try{ page.style.zoom = p.zoom; }catch(e){}
+  let body = paperHeaderHTML(p.view);
   if(p.view === 'answer'){
     (state.exam.data.answerKey||[]).forEach((ak, i)=>{
-      html += '<div class="ex-block"><div style="display:flex;justify-content:space-between;font-weight:800;color:' + accent + ';"><span>' + escapeHtml(ak.label) + '</span><span>(' + fmt(ak.points,1) + ' ن)</span></div>' +
-        '<div contenteditable="true" data-ak="' + i + '" data-field="solution" style="white-space:pre-wrap;">' + escapeHtml(ak.solution||'') + '</div>' +
-        (ak.criteria ? '<div style="font-size:12px;margin-top:4px;"><b>معايير التصحيح:</b> <span contenteditable="true" data-ak="' + i + '" data-field="criteria">' + escapeHtml(ak.criteria) + '</span></div>' : '') +
+      body += '<div class="ex-block" style="margin-bottom:12px;border-bottom:1px solid #ddd;padding-bottom:8px;"><div style="display:flex;justify-content:space-between;font-weight:800;color:var(--tpl-primary);"><span>' + richHtml(ak.label) + '</span><span>(' + fmt(ak.points,1) + ' ن)</span></div>' +
+        '<div contenteditable="true" data-ak="' + i + '" data-field="solution" data-skey="ak' + i + '.solution" style="white-space:pre-wrap;">' + richHtml(ak.solution||'') + '</div>' +
+        (ak.criteria ? '<div style="font-size:12px;margin-top:4px;"><b>معايير التصحيح:</b> <span contenteditable="true" data-ak="' + i + '" data-field="criteria" data-skey="ak' + i + '.criteria">' + richHtml(ak.criteria) + '</span></div>' : '') +
         '</div>';
     });
   } else {
     state.exam.data.exercises.forEach((ex, i)=>{
-      html += '<div class="ex-block">' +
-        '<div style="display:flex;align-items:center;gap:6px;font-weight:800;color:' + accent + ';">' +
-        '<span contenteditable="true" data-ex="' + i + '" data-field="label">' + escapeHtml(ex.label) + '</span>' +
-        '<span style="font-weight:600;color:#333;" contenteditable="true" data-ex="' + i + '" data-field="topic">' + escapeHtml(ex.topic||'') + '</span>' +
-        '<span class="no-print" style="margin-inline-start:auto;display:inline-flex;gap:4px;align-items:center;">' +
-        '<button class="ribbon-btn" data-act="minus" data-i="' + i + '" title="إنقاص 0.5">−</button>' +
-        '<b>(' + fmt(ex.points,1) + ' ن)</b>' +
-        '<button class="ribbon-btn" data-act="plus" data-i="' + i + '" title="زيادة 0.5">+</button>' +
-        '<button class="ribbon-btn" data-act="ai" data-i="' + i + '" title="مساعد ذكاء اصطناعي لهذا التمرين">مساعد AI</button>' +
-        '<button class="ribbon-btn" data-act="del" data-i="' + i + '" title="حذف التمرين">حذف</button></span></div>';
-      if(ex.intro) html += '<div contenteditable="true" data-ex="' + i + '" data-field="intro" style="margin-top:4px;">' + escapeHtml(ex.intro) + '</div>';
-      if(ex.svgDiagram) html += '<div style="text-align:center;margin:6px 0;">' + sanitizeSVG(ex.svgDiagram) + '</div>';
-      if(ex.tableData && Array.isArray(ex.tableData) && ex.tableData.length){
-        html += '<table style="width:100%;border-collapse:collapse;margin:6px 0;">' + ex.tableData.map((row,ri)=>'<tr>' + row.map(cell=>'<' + (ri===0?'th':'td') + ' style="border:1px solid #999;padding:4px 8px;">' + escapeHtml(cell) + '</' + (ri===0?'th':'td') + '>').join('') + '</tr>').join('') + '</table>';
-      }
-      html += '<ol style="list-style:decimal;padding-inline-start:22px;margin-top:4px;">' +
-        (ex.questions||[]).map((q,qi)=>'<li contenteditable="true" data-ex="' + i + '" data-q="' + qi + '">' + escapeHtml(q) + '</li>').join('') + '</ol>';
-      if(ex.label.includes('الإدماجية')) html += '<div style="min-height:90px;border-top:1px dashed #bbb;margin-top:8px;"></div>';
-      html += '</div>';
+      let b = '<div class="ex-block' + (p.exStyle ? ' ' + p.exStyle : '') + (i===activeExIdx ? ' ex-active' : '') + '" data-exblock="' + i + '">';
+      b += exToolbarHTML(i);
+      b += exBarHTML(ex, i);
+      b += '<div class="ex-body-content">';
+      if(ex.intro) b += '<div contenteditable="true" data-ex="' + i + '" data-field="intro" data-skey="ex' + i + '.intro" style="margin-top:4px;font-weight:600;">' + richHtml(ex.intro) + '</div>';
+      if(ex.svgDiagram) b += '<div style="text-align:center;margin:6px 0;">' + sanitizeSVG(ex.svgDiagram) + '</div><div class="smart-table-bar no-print"><button type="button" class="ex-tool-btn ex-tool-btn-del" data-act="delsvg" data-i="' + i + '">✕ حذف الرسم</button></div>';
+      if(ex.tableData && Array.isArray(ex.tableData) && ex.tableData.length) b += exTableHTML(ex, i);
+      if((ex.questions||[]).length) b += '<ol style="list-style:decimal;padding-inline-start:22px;margin-top:4px;">' +
+        ex.questions.map((q,qi)=>'<li contenteditable="true" data-ex="' + i + '" data-q="' + qi + '" data-skey="ex' + i + '.q' + qi + '">' + richHtml(q) + '</li>').join('') + '</ol>';
+      if(ex.extra) b += '<div contenteditable="true" data-extra="' + i + '" data-skey="ex' + i + '.extra" style="margin-top:6px;">' + sanitizeRich(ex.extra) + '</div>';
+      const lines = Math.max(0, Math.min(12, parseInt(ex.answerLines ?? ex.answerLinesCount ?? 0, 10) || 0));
+      for(let li=0; li<lines; li++) b += '<div class="dotted-answer-line"></div>';
+      if(String(ex.label||'').includes('الإدماجية')) b += '<div style="min-height:90px;border-top:1px dashed #bbb;margin-top:8px;"></div>';
+      b += '</div></div>';
+      body += b;
     });
   }
+  const foot = '<div class="paper-foot"><span class="dashed-author-pill" contenteditable="true" data-bind="foot" data-skey="foot">' + escapeHtml(p.foot || 'الأستاذ: ……………………') + '</span><span>صفحة 1 من 1</span></div>';
+  let html = '';
+  if(p.wm) html += '<div class="watermark">' + escapeHtml(state.org.school.split(' ').slice(0,3).join(' ')) + '</div>';
+  if(tpl.inner) html += '<div class="tpl-frame ' + tpl.frame + '"><div class="tpl-teal-gold-inner"><div>' + body + '</div>' + foot + '</div></div>';
+  else html += '<div class="tpl-frame ' + tpl.frame + '"><div>' + body + '</div>' + foot + '</div>';
   page.innerHTML = html;
+  if(p.elStyles) $$('[data-skey]', page).forEach(el=>{ const st = p.elStyles[el.dataset.skey]; if(st) el.setAttribute('style', st); });
   bindPaperEvents(page);
   updateTotalBadge();
+  renderTplCards();
+  renderCheckpointOptions();
 }
 function updateTotalBadge(){
   const badge = $('#total-badge');
@@ -1438,47 +1852,137 @@ function updateTotalBadge(){
   badge.style.color = t===10 ? 'var(--c-ok)' : 'var(--c-danger)';
   badge.style.borderColor = t===10 ? 'var(--c-line)' : 'var(--c-danger)';
 }
+function plainTextOf(html){ const d = document.createElement('div'); d.innerHTML = String(html||''); return d.textContent || ''; }
+function moveExercise(i, j){
+  if(j < 0 || j >= state.exam.data.exercises.length || i === j) return;
+  pushUndo();
+  const exs = state.exam.data.exercises, aks = state.exam.data.answerKey;
+  const [ex] = exs.splice(i,1); exs.splice(j,0,ex);
+  if(aks && aks[i]){ const [ak] = aks.splice(i,1); aks.splice(j,0,ak); }
+  activeExIdx = j;
+  markDirty(); renderPaper();
+}
 function bindPaperEvents(page){
   page.oninput = e=>{
     const el = e.target.closest('[contenteditable]');
     if(!el || !state.exam) return;
     pushUndoDeb();
-    const val = el.innerText;
-    if(el.dataset.bind === 'title'){ state.exam.data.title = val; }
+    if(el.dataset.skey){
+      const store = state.exam.paper.elStyles = state.exam.paper.elStyles || {};
+      const st = el.getAttribute('style');
+      if(st) store[el.dataset.skey] = st; else delete store[el.dataset.skey];
+    }
+    if(el.dataset.bind === 'title'){ state.exam.data.title = el.innerHTML; }
+    else if(el.dataset.bind === 'foot'){ state.exam.paper.foot = el.innerText; }
+    else if(el.dataset.extra !== undefined && el.dataset.extra !== ''){
+      const ex = state.exam.data.exercises[+el.dataset.extra]; if(ex) ex.extra = el.innerHTML;
+    }
     else if(el.dataset.ak !== undefined && el.dataset.ak !== ''){
-      const ak = state.exam.data.answerKey[+el.dataset.ak]; if(ak) ak[el.dataset.field] = val;
+      const ak = state.exam.data.answerKey[+el.dataset.ak]; if(ak) ak[el.dataset.field] = el.innerHTML;
     } else if(el.dataset.ex !== undefined){
       const ex = state.exam.data.exercises[+el.dataset.ex]; if(!ex) return;
-      if(el.dataset.q !== undefined) ex.questions[+el.dataset.q] = val;
-      else ex[el.dataset.field] = val;
+      if(el.dataset.cell !== undefined && el.dataset.cell !== ''){ if(ex.tableData && ex.tableData[+el.dataset.row]) ex.tableData[+el.dataset.row][+el.dataset.cell] = el.innerText; }
+      else if(el.dataset.q !== undefined) ex.questions[+el.dataset.q] = el.innerHTML;
+      else ex[el.dataset.field] = el.innerHTML;
     }
     markDirty();
   };
+  const setActive = e=>{
+    const blk = e.target.closest('[data-exblock]');
+    if(!blk || !state.exam) return;
+    const idx = +blk.dataset.exblock;
+    if(idx !== activeExIdx){
+      activeExIdx = idx;
+      $$('[data-exblock]', page).forEach(b=> b.classList.toggle('ex-active', +b.dataset.exblock === idx));
+    }
+  };
+  page.onmousedown = e=>{
+    setActive(e);
+    const handle = e.target.closest('[data-drag]');
+    if(handle){ const blk = handle.closest('[data-exblock]'); if(blk) blk.draggable = true; }
+  };
+  page.onfocusin = setActive;
+  let dragSrc = null;
+  page.ondragstart = e=>{
+    const blk = e.target.closest('[data-exblock]');
+    if(blk){ dragSrc = +blk.dataset.exblock; blk.classList.add('dragging'); }
+  };
+  page.ondragover = e=>{ if(dragSrc !== null && e.target.closest('[data-exblock]')) e.preventDefault(); };
+  page.ondrop = e=>{
+    const blk = e.target.closest('[data-exblock]');
+    if(blk && dragSrc !== null){ e.preventDefault(); moveExercise(dragSrc, +blk.dataset.exblock); }
+    dragSrc = null;
+  };
+  page.ondragend = ()=>{ dragSrc = null; $$('[data-exblock]', page).forEach(b=>{ b.draggable = false; b.classList.remove('dragging'); }); };
+  page.onmouseup = ()=>{ if(dragSrc === null) $$('[data-exblock]', page).forEach(b=>{ b.draggable = false; }); };
   page.onclick = async e=>{
+    const tbtn = e.target.closest('button[data-tact]');
+    if(tbtn && state.exam){
+      const i = +tbtn.dataset.i, ex = state.exam.data.exercises[i];
+      if(ex && Array.isArray(ex.tableData) && ex.tableData.length){
+        pushUndo();
+        const rows = ex.tableData, cols = rows[0].length;
+        if(tbtn.dataset.tact==='addR') rows.push(Array(cols).fill(''));
+        if(tbtn.dataset.tact==='delR' && rows.length > 1) rows.pop();
+        if(tbtn.dataset.tact==='addC') rows.forEach((r,ri)=> r.push(ri===0 ? 'عمود ' + (cols+1) : ''));
+        if(tbtn.dataset.tact==='delC' && cols > 1) rows.forEach(r=> r.pop());
+        if(tbtn.dataset.tact==='delT') ex.tableData = null;
+        markDirty(); renderPaper();
+      }
+      return;
+    }
     const btn = e.target.closest('button[data-act]'); if(!btn || !state.exam) return;
     const i = +btn.dataset.i, ex = state.exam.data.exercises[i]; if(!ex) return;
-    if(btn.dataset.act==='plus' || btn.dataset.act==='minus'){
+    const act = btn.dataset.act;
+    if(act==='plus' || act==='minus'){
       pushUndo();
-      ex.points = Math.max(0, (ex.points||0) + (btn.dataset.act==='plus' ? 0.5 : -0.5));
+      ex.points = Math.max(0, (ex.points||0) + (act==='plus' ? 0.5 : -0.5));
       const ak = state.exam.data.answerKey[i]; if(ak) ak.points = ex.points;
       markDirty(); renderPaper();
     }
-    if(btn.dataset.act==='del'){
-      if(await confirmAction('حذف تمرين', ex.label + ' (' + fmt(ex.points,1) + ' ن)')){
+    if(act==='up') moveExercise(i, i-1);
+    if(act==='down') moveExercise(i, i+1);
+    if(act==='addq'){ pushUndo(); ex.questions = ex.questions || []; ex.questions.push('سؤال جديد — حرّره هنا.'); activeExIdx = i; markDirty(); renderPaper(); }
+    if(act==='addline' || act==='delline'){
+      pushUndo();
+      const cur = Math.max(0, Math.min(12, parseInt(ex.answerLines ?? ex.answerLinesCount ?? 0, 10) || 0));
+      ex.answerLines = act==='addline' ? Math.min(12, cur+1) : Math.max(0, cur-1);
+      markDirty(); renderPaper();
+    }
+    if(act==='table'){
+      if(ex.tableData && ex.tableData.length) return toast('لهذا التمرين جدول بالفعل — عدّل خلاياه مباشرة أو احذفه من شريط الجدول.', {error:true});
+      pushUndo();
+      ex.tableData = [['العمود 1','العمود 2','العمود 3'], ['','',''], ['','','']];
+      activeExIdx = i; markDirty(); renderPaper();
+      toast('أُضيف جدول إلى «' + plainTextOf(ex.label) + '» — حرّر خلاياه مباشرة.');
+    }
+    if(act==='delsvg'){ pushUndo(); ex.svgDiagram = ''; markDirty(); renderPaper(); }
+    if(act==='dup'){
+      pushUndo();
+      const copyEx = JSON.parse(JSON.stringify(ex));
+      state.exam.data.exercises.splice(i+1, 0, copyEx);
+      const ak = state.exam.data.answerKey[i];
+      if(ak) state.exam.data.answerKey.splice(i+1, 0, JSON.parse(JSON.stringify(ak)));
+      activeExIdx = i+1;
+      markDirty(); renderPaper();
+      toast('تم تكرار «' + plainTextOf(ex.label) + '».');
+    }
+    if(act==='del'){
+      if(await confirmAction('حذف تمرين', plainTextOf(ex.label) + ' (' + fmt(ex.points,1) + ' ن)')){
         pushUndo();
         const removed = state.exam.data.exercises.splice(i,1)[0];
         const removedAk = state.exam.data.answerKey.splice(i,1)[0];
         markDirty(); renderPaper();
-        toast('حُذف ' + removed.label + '.', { undo: ()=>{ state.exam.data.exercises.splice(i,0,removed); if(removedAk) state.exam.data.answerKey.splice(i,0,removedAk); markDirty(); renderPaper(); }, ms: 8000 });
+        toast('حُذف ' + plainTextOf(removed.label) + '.', { undo: ()=>{ state.exam.data.exercises.splice(i,0,removed); if(removedAk) state.exam.data.answerKey.splice(i,0,removedAk); markDirty(); renderPaper(); }, ms: 8000 });
       }
     }
-    if(btn.dataset.act==='ai') aiAssistExercise(i);
+    if(act==='ai') aiAssistExercise(i);
   };
 }
 async function aiAssistExercise(i){
   const ex = state.exam.data.exercises[i];
   const bg = openModal(
-    '<div class="font-extrabold text-lg mb-2">مساعد الذكاء الاصطناعي — ' + escapeHtml(ex.label) + '</div>' +
+    '<div class="font-extrabold text-lg mb-2">مساعد الذكاء الاصطناعي — ' + escapeHtml(plainTextOf(ex.label)) + '</div>' +
     '<p class="text-sm mb-3">اكتب طلبك (مثال: أعد صياغة السؤال الثاني بلغة أبسط، أو اقترح رسماً توضيحياً SVG).</p>' +
     '<textarea class="inp" id="ai-req" rows="3"></textarea>' +
     '<div class="flex gap-2 mt-3 flex-wrap"><button class="btn btn-brand" id="ai-go">تنفيذ</button><button class="btn btn-ghost" id="ai-close">إغلاق</button></div>' +
@@ -1509,15 +2013,138 @@ const WIDGETS = {
   compass: '<svg viewBox="0 0 100 100" width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="45" fill="none" stroke="#333" stroke-width="2"/><polygon points="50,8 58,50 50,92 42,50" fill="#b3352b"/><text x="50" y="20" text-anchor="middle" font-size="12">ش</text></svg>',
   circuit: '<svg viewBox="0 0 220 90" width="220" height="90" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="10" width="200" height="70" fill="none" stroke="#333" stroke-width="2"/><line x1="100" y1="10" x2="100" y2="26" stroke="#333" stroke-width="2"/><line x1="88" y1="26" x2="112" y2="26" stroke="#333" stroke-width="3"/><line x1="94" y1="33" x2="106" y2="33" stroke="#333" stroke-width="3"/><circle cx="160" cy="80" r="10" fill="none" stroke="#333" stroke-width="2"/><line x1="153" y1="73" x2="167" y2="87" stroke="#333" stroke-width="1.5"/><line x1="167" y1="73" x2="153" y2="87" stroke="#333" stroke-width="1.5"/></svg>'
 };
+function targetExercise(){
+  if(!state.exam || !state.exam.data.exercises.length) return null;
+  const i = (activeExIdx >= 0 && activeExIdx < state.exam.data.exercises.length) ? activeExIdx : state.exam.data.exercises.length - 1;
+  return state.exam.data.exercises[i];
+}
 function insertWidget(kind){
-  if(!state.exam || !state.exam.data.exercises.length) return toast('ولّد امتحاناً أولاً.', {error:true});
+  const ex = targetExercise();
+  if(!ex) return toast('ولّد امتحاناً أولاً.', {error:true});
   pushUndo();
-  const last = state.exam.data.exercises[state.exam.data.exercises.length-1];
-  if(kind==='vertical' || kind==='situation'){ last.questions.push(kind==='vertical' ? 'أنجز العملية التالية عمودياً: (انظر الإطار)' : WIDGETS.situation.replace(/<[^>]+>/g,'')); last.intro = (last.intro||'') ; }
-  else last.svgDiagram = WIDGETS[kind];
-  if(kind==='vertical') last.svgDiagram = '';
+  if(kind==='vertical' || kind==='situation'){
+    ex.extra = (ex.extra || '') + '<div style="margin:6px 0;">' + WIDGETS[kind] + '</div>';
+  } else {
+    ex.svgDiagram = WIDGETS[kind];
+  }
   markDirty(); renderPaper();
-  toast('أُدرجت الودجة في آخر تمرين — عدّلها من الورقة.');
+  toast('أُدرجت الودجة في «' + plainTextOf(ex.label) + '» — عدّلها من الورقة.');
+}
+/* ===== أدوات الإدراج والتنسيق (تبويبا إدراج وتنسيق) ===== */
+const SHAPES = {
+  rect: '<svg viewBox="0 0 200 120" width="200" height="120" xmlns="http://www.w3.org/2000/svg"><rect x="20" y="20" width="160" height="80" fill="none" stroke="#333" stroke-width="2"/></svg>',
+  square: '<svg viewBox="0 0 120 120" width="120" height="120" xmlns="http://www.w3.org/2000/svg"><rect x="15" y="15" width="90" height="90" fill="none" stroke="#333" stroke-width="2"/></svg>',
+  circle: '<svg viewBox="0 0 120 120" width="120" height="120" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="45" fill="none" stroke="#333" stroke-width="2"/></svg>',
+  triangle: '<svg viewBox="0 0 160 120" width="160" height="120" xmlns="http://www.w3.org/2000/svg"><polygon points="80,15 150,105 10,105" fill="none" stroke="#333" stroke-width="2"/></svg>',
+  line: '<svg viewBox="0 0 220 30" width="220" height="30" xmlns="http://www.w3.org/2000/svg"><line x1="10" y1="15" x2="210" y2="15" stroke="#333" stroke-width="2"/><circle cx="10" cy="15" r="3" fill="#333"/><circle cx="210" cy="15" r="3" fill="#333"/></svg>',
+  arrow: '<svg viewBox="0 0 220 30" width="220" height="30" xmlns="http://www.w3.org/2000/svg"><line x1="10" y1="15" x2="195" y2="15" stroke="#333" stroke-width="2"/><polygon points="195,7 212,15 195,23" fill="#333"/></svg>',
+  fracbar: '<svg viewBox="0 0 240 46" width="240" height="46" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="6" width="58" height="34" fill="#146356" stroke="#0f172a" stroke-width="2"/><rect x="62" y="6" width="58" height="34" fill="#146356" stroke="#0f172a" stroke-width="2"/><rect x="120" y="6" width="58" height="34" fill="#146356" stroke="#0f172a" stroke-width="2"/><rect x="178" y="6" width="58" height="34" fill="#ffffff" stroke="#0f172a" stroke-width="2"/></svg>',
+  fracpie: '<svg viewBox="0 0 120 120" width="120" height="120" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="48" fill="none" stroke="#333" stroke-width="2"/><path d="M60 60 L60 12 A48 48 0 0 1 108 60 Z" fill="#146356"/><line x1="60" y1="12" x2="60" y2="108" stroke="#333" stroke-width="1.5"/><line x1="12" y1="60" x2="108" y2="60" stroke="#333" stroke-width="1.5"/></svg>',
+  numberline: '<svg viewBox="0 0 320 44" width="320" height="44" xmlns="http://www.w3.org/2000/svg"><line x1="10" y1="24" x2="305" y2="24" stroke="#333" stroke-width="2"/><polygon points="305,18 318,24 305,30" fill="#333"/>' + Array.from({length:9},(_,k)=>'<line x1="'+(30+k*30)+'" y1="17" x2="'+(30+k*30)+'" y2="31" stroke="#333" stroke-width="1.5"/><text x="'+(30+k*30)+'" y="12" text-anchor="middle" font-size="10">' + k + '</text>').join('') + '</svg>'
+};
+function insertShape(kind){
+  const ex = targetExercise();
+  if(!ex) return toast('ولّد امتحاناً أولاً.', {error:true});
+  if(!SHAPES[kind]) return;
+  pushUndo();
+  ex.extra = (ex.extra || '') + '<div style="text-align:center;margin:6px 0;">' + SHAPES[kind] + '</div>';
+  markDirty(); renderPaper();
+  toast('أُدرج الشكل في «' + plainTextOf(ex.label) + '».');
+}
+function insertChartPrompt(){
+  const ex = targetExercise();
+  if(!ex) return toast('ولّد امتحاناً أولاً.', {error:true});
+  const bg = openModal(
+    '<div class="font-extrabold text-lg mb-2">📊 مخطط أعمدة — يُدرج في «' + escapeHtml(plainTextOf(ex.label)) + '»</div>' +
+    '<label class="lbl" for="chart-labels">العناوين (افصل بفاصلة)</label><input class="inp" id="chart-labels" value="الأحد,الاثنين,الثلاثاء,الأربعاء">' +
+    '<label class="lbl mt-3" for="chart-values">القيم (افصل بفاصلة)</label><input class="inp" id="chart-values" value="12,19,8,15">' +
+    '<div class="flex gap-2 mt-4"><button class="btn btn-brand" id="chart-go">إدراج المخطط</button><button class="btn btn-ghost" id="chart-close">إلغاء</button></div>'
+  );
+  $('#chart-close', bg).onclick = closeModal;
+  $('#chart-go', bg).onclick = ()=>{
+    const labels = $('#chart-labels', bg).value.split(/[,،]/).map(s=>s.trim()).filter(Boolean);
+    const values = $('#chart-values', bg).value.split(/[,،]/).map(s=>parseFloat(normalizeDigits(s))).filter(v=>!isNaN(v));
+    if(!labels.length || labels.length !== values.length) return toast('عدد العناوين يجب أن يساوي عدد القيم.', {error:true});
+    const max = Math.max(...values, 1), W = 320, H = 170, base = 140, bw = Math.min(44, (W-30)/values.length - 10);
+    let bars = '<line x1="28" y1="' + base + '" x2="' + (W-6) + '" y2="' + base + '" stroke="#333" stroke-width="1.5"/><line x1="28" y1="12" x2="28" y2="' + base + '" stroke="#333" stroke-width="1.5"/>';
+    values.forEach((v,idx)=>{
+      const h = Math.round((v/max) * (base-30)), x = 38 + idx * ((W-44)/values.length), w = Math.min(bw, (W-44)/values.length - 8);
+      bars += '<rect x="' + x + '" y="' + (base-h) + '" width="' + w + '" height="' + h + '" fill="#146356" stroke="#0f4c42" stroke-width="1"/>' +
+        '<text x="' + (x + w/2) + '" y="' + (base-h-4) + '" text-anchor="middle" font-size="11" font-weight="bold">' + v + '</text>' +
+        '<text x="' + (x + w/2) + '" y="' + (base+15) + '" text-anchor="middle" font-size="10">' + escapeHtml(labels[idx]) + '</text>';
+    });
+    pushUndo();
+    ex.extra = (ex.extra || '') + '<div style="text-align:center;margin:6px 0;"><svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" xmlns="http://www.w3.org/2000/svg">' + bars + '</svg></div>';
+    markDirty(); renderPaper(); closeModal();
+    toast('أُدرج المخطط في «' + plainTextOf(ex.label) + '».');
+  };
+}
+function insertImageToExercise(file){
+  const ex = targetExercise();
+  if(!ex || !file) return;
+  const reader = new FileReader();
+  reader.onload = ()=>{
+    const img = new Image();
+    img.onload = ()=>{
+      const maxW = 520, scale = Math.min(1, maxW / img.width);
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      const url = c.toDataURL('image/jpeg', 0.85);
+      pushUndo();
+      ex.extra = (ex.extra || '') + '<div style="text-align:center;margin:6px 0;"><img src="' + url + '" alt="صورة مدرجة في التمرين" style="max-width:100%;"></div>';
+      markDirty(); renderPaper();
+      toast('أُدرجت الصورة في «' + plainTextOf(ex.label) + '».');
+    };
+    img.src = String(reader.result);
+  };
+  reader.readAsDataURL(file);
+}
+/* تنسيق التحديد داخل الورقة (على طريقة الوورد) مع حفظ التحديد */
+let savedRange = null;
+document.addEventListener('selectionchange', ()=>{
+  const sel = window.getSelection();
+  if(sel.rangeCount && savedRangeEl()){ try{ savedRange = sel.getRangeAt(0).cloneRange(); }catch(e){} }
+});
+function savedRangeEl(){
+  const sel = window.getSelection();
+  if(!sel.rangeCount) return null;
+  const page = $('#a4-page');
+  return (page && page.contains(sel.anchorNode)) ? sel.anchorNode : null;
+}
+function restoreSelection(){
+  if(!savedRange) return false;
+  const sel = window.getSelection();
+  sel.removeAllRanges(); sel.addRange(savedRange);
+  return true;
+}
+function firePaperInput(){
+  const node = savedRangeEl();
+  const ed = node ? (node.nodeType === 1 ? node : node.parentNode).closest('[contenteditable]') : null;
+  if(ed) ed.dispatchEvent(new Event('input', { bubbles: true }));
+}
+function fmtCmd(cmd, val){
+  if(!state.exam) return toast('ولّد امتحاناً أولاً.', {error:true});
+  restoreSelection();
+  try{ document.execCommand('styleWithCSS', false, true); }catch(e){}
+  try{ document.execCommand(cmd, false, val || null); }catch(e){}
+  firePaperInput();
+}
+function insertHTMLAtSelection(html){
+  const ex = targetExercise();
+  if(restoreSelection() && savedRangeEl()){
+    try{ document.execCommand('insertHTML', false, html); firePaperInput(); return; }catch(e){}
+  }
+  if(!ex) return toast('ولّد امتحاناً أولاً وحدّد موضع الإدراج داخل الورقة.', {error:true});
+  pushUndo();
+  ex.extra = (ex.extra || '') + html;
+  markDirty(); renderPaper();
+}
+function wrapSelectionAsLtrUnit(){
+  if(!savedRange || !savedRangeEl()) return toast('حدّد العدد مع وحدته داخل الورقة أولاً.', {error:true});
+  const txt = savedRange.toString().trim();
+  if(!txt) return toast('التحديد فارغ.', {error:true});
+  insertHTMLAtSelection('<span dir="ltr" class="ltr-unit-token">' + escapeHtml(txt) + '</span>');
 }
 function runQualityCheck(){
   const box = $('#quality-box');
@@ -1548,13 +2175,29 @@ function downloadBlob(blob, name){
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(()=>URL.revokeObjectURL(a.href), 4000);
 }
+function paperExportCSS(){
+  const keep = ['.a4-page', '.tpl-', '.tg-', '.pastel', '.royal', '.andalusi', '.kids', '.minimal-ex', '.custom-ex', '.violet', '.desert', '.mono', '.ex-block', '.ex-style', '.paper-head', '.paper-foot', '.dashed-author-pill', '.dotted-answer-line', '.math-', '.ltr-unit', '.watermark', '.ex-score-pill'];
+  let out = '';
+  try{
+    Array.from(document.styleSheets).forEach(sh=>{
+      let rules; try{ rules = sh.cssRules; }catch(e){ return; }
+      if(!rules) return;
+      Array.from(rules).forEach(r=>{
+        if(r.selectorText && keep.some(k=> r.selectorText.includes(k))) out += r.cssText + '\n';
+      });
+    });
+  }catch(e){}
+  return out;
+}
 function exportPaperHTML(kind){
   if(!state.exam) return toast('لا يوجد امتحان للتصدير.', {error:true});
   const clone = $('#a4-page').cloneNode(true);
+  clone.removeAttribute('id');
+  clone.style.zoom = '';
   $$('[contenteditable]', clone).forEach(el=>el.removeAttribute('contenteditable'));
   $$('.no-print, button', clone).forEach(el=>el.remove());
-  const css = 'body{font-family:Cairo,Arial,sans-serif;direction:rtl;background:#fff;color:#111}.a4-page{width:210mm;margin:0 auto;padding:14mm 12mm;font-size:13.5px;line-height:1.9}.ex-block{border:1px solid #cfd8d2;border-radius:8px;padding:10px 12px;margin-bottom:12px;page-break-inside:avoid}.paper-head{border-bottom:3px double #1d7d57;padding-bottom:8px;margin-bottom:12px}table{border-collapse:collapse}';
-  const doc = '<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>' + escapeHtml(state.exam.data.title) + '</title><style>' + css + '</style></head><body><div class="a4-page">' + clone.innerHTML + '</div></body></html>';
+  const css = 'body{font-family:Cairo,Arial,sans-serif;direction:rtl;background:#fff;color:#111;margin:0}table{border-collapse:collapse}' + paperExportCSS();
+  const doc = '<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>' + escapeHtml(plainTextOf(state.exam.data.title)) + '</title><style>' + css + '</style></head><body>' + clone.outerHTML + '</body></html>';
   if(kind==='word'){
     downloadBlob(new Blob(['\ufeff' + doc], {type:'application/msword'}), paperFileBase() + '.doc');
   } else {
@@ -1567,6 +2210,12 @@ async function exportPaperPNG(){
   if(typeof html2canvas === 'undefined') return toast('مكتبة الصور غير متاحة.', {error:true});
   const canvas = await html2canvas($('#a4-page'), { scale: 2, backgroundColor: '#ffffff' });
   canvas.toBlob(b=>{ downloadBlob(b, paperFileBase() + '-page1.png'); toast('تم تصدير صورة الصفحة الأولى.'); }, 'image/png');
+}
+async function exportPaperJPG(){
+  if(!state.exam) return;
+  if(typeof html2canvas === 'undefined') return toast('مكتبة الصور غير متاحة.', {error:true});
+  const canvas = await html2canvas($('#a4-page'), { scale: 2, backgroundColor: '#ffffff' });
+  canvas.toBlob(b=>{ downloadBlob(b, paperFileBase() + '-page1.jpg'); toast('تم تصدير صورة الصفحة الأولى (JPG).'); }, 'image/jpeg', 0.92);
 }
 function printCurrent(){
   let rootEl, orient = 'portrait';
@@ -2096,7 +2745,94 @@ function init(){
   /* أدوات A4 */
   $('#rb-undo').onclick = ()=>{ if(!undoStack.length) return; redoStack.push(JSON.stringify(state.exam.data)); state.exam.data = JSON.parse(undoStack.pop()); markDirty(); renderPaper(); };
   $('#rb-redo').onclick = ()=>{ if(!redoStack.length) return; undoStack.push(JSON.stringify(state.exam.data)); state.exam.data = JSON.parse(redoStack.pop()); markDirty(); renderPaper(); };
-  $('#rb-checkpoint').onclick = ()=>{ if(!state.exam) return; state.exam.checkpoints.push({ at: new Date().toISOString(), data: JSON.stringify(state.exam.data) }); if(state.exam.checkpoints.length>10) state.exam.checkpoints.shift(); markDirty(); toast('حُفظت نقطة اعتماد (' + state.exam.checkpoints.length + ').'); };
+  $('#rb-checkpoint').onclick = ()=>{ if(!state.exam) return; state.exam.checkpoints.push({ at: new Date().toISOString(), data: JSON.stringify(state.exam.data) }); if(state.exam.checkpoints.length>10) state.exam.checkpoints.shift(); markDirty(); renderCheckpointOptions(); toast('حُفظت نقطة اعتماد (' + state.exam.checkpoints.length + ').'); };
+  $('#rb-checkpoints').onchange = e=>{
+    if(!state.exam || e.target.value === '') return;
+    const cp = (state.exam.checkpoints || [])[+e.target.value];
+    e.target.value = '';
+    if(!cp) return;
+    pushUndo();
+    state.exam.data = JSON.parse(cp.data);
+    markDirty(); renderPaper();
+    toast('استُعيدت نقطة الاعتماد.');
+  };
+  /* تبويبات شريط الاستوديو */
+  $$('.ribbon-tab').forEach(t=> t.onclick = ()=>{
+    $$('.ribbon-tab').forEach(x=> x.classList.toggle('active', x === t));
+    ['format','insert','design','file'].forEach(k=>{ const row = $('#rrow-' + k); if(row) row.classList.toggle('hidden-i', k !== t.dataset.rtab); });
+  });
+  /* تبويب تنسيق */
+  $$('#rrow-format [data-fmt]').forEach(b=>{ b.onmousedown = e=> e.preventDefault(); b.onclick = ()=> fmtCmd(b.dataset.fmt); });
+  $$('#rrow-format [data-color]').forEach(b=>{ b.onmousedown = e=> e.preventDefault(); b.onclick = ()=> fmtCmd('foreColor', b.dataset.color); });
+  $('#fmt-color').oninput = e=> fmtCmd('foreColor', e.target.value);
+  $('#fmt-hilite').oninput = e=> fmtCmd('hiliteColor', e.target.value);
+  $('#fmt-ltrunit').onclick = wrapSelectionAsLtrUnit;
+  /* تبويب إدراج */
+  $('#ins-table').onclick = ()=>{
+    const ex = targetExercise();
+    if(!ex) return toast('ولّد امتحاناً أولاً.', {error:true});
+    if(ex.tableData && ex.tableData.length) return toast('للتمرين المحدد جدول بالفعل — عدّله من شريطه.', {error:true});
+    pushUndo();
+    ex.tableData = [['العمود 1','العمود 2','العمود 3'], ['','',''], ['','','']];
+    markDirty(); renderPaper();
+    toast('أُضيف جدول إلى «' + plainTextOf(ex.label) + '».');
+  };
+  $('#ins-image').onclick = ()=> $('#ins-image-file').click();
+  $('#ins-image-file').onchange = e=>{ if(e.target.files[0]) insertImageToExercise(e.target.files[0]); e.target.value = ''; };
+  $('#ins-shapes').onclick = ()=> $('#shape-bar').classList.toggle('hidden-i');
+  $$('#shape-bar [data-shape]').forEach(b=> b.onclick = ()=> insertShape(b.dataset.shape));
+  $('#ins-chart').onclick = insertChartPrompt;
+  $('#ins-math').onclick = ()=> $('#math-bar').classList.toggle('hidden-i');
+  $('#math-ins-frac').onclick = ()=> insertHTMLAtSelection('<span class="math-inline"><span class="math-frac"><span class="math-num">' + escapeHtml($('#math-frac-num').value || '3') + '</span><span class="math-den">' + escapeHtml($('#math-frac-den').value || '4') + '</span></span></span>');
+  $('#math-ins-sqrt').onclick = ()=> insertHTMLAtSelection('<span class="math-inline"><span class="math-sqrt"><span>√</span><span class="math-radicand">25</span></span></span>');
+  $$('#math-bar [data-symbol]').forEach(b=>{ b.onmousedown = e=> e.preventDefault(); b.onclick = ()=> insertHTMLAtSelection('<span class="math-inline">' + escapeHtml(b.dataset.symbol) + '</span>'); });
+  $('#ins-dotted').onclick = ()=>{
+    const ex = targetExercise();
+    if(!ex) return toast('ولّد امتحاناً أولاً.', {error:true});
+    pushUndo();
+    const cur = Math.max(0, Math.min(12, parseInt(ex.answerLines ?? ex.answerLinesCount ?? 0, 10) || 0));
+    ex.answerLines = Math.min(12, cur + 1);
+    markDirty(); renderPaper();
+  };
+  /* تبويب تصميم وقوالب */
+  $('#tpl-cards').onclick = e=>{
+    const c = e.target.closest('[data-tpl]');
+    if(!c || !state.exam) return;
+    state.exam.paper.tpl = c.dataset.tpl;
+    markDirty(); renderPaper();
+    toast('طُبّق «' + TEMPLATES[c.dataset.tpl].name.replace(/^\d+\.\s*/, '') + '» مع الحفاظ على كل تعديلاتك.');
+  };
+  const paperSet = (id, key)=>{
+    const el = $(id); if(!el) return;
+    el.onchange = ()=>{ if(!state.exam) return; state.exam.paper[key] = el.value; markDirty(); renderPaper(); };
+  };
+  paperSet('#paper-font','font'); paperSet('#paper-fontsize','fontSize');
+  paperSet('#paper-palette','palette'); paperSet('#paper-exstyle','exStyle'); paperSet('#paper-margin','margin');
+  const zoomEl = $('#paper-zoom');
+  if(zoomEl) zoomEl.onchange = ()=>{ if(!state.exam) return; state.exam.paper.zoom = zoomEl.value; markDirty(); try{ $('#a4-page').style.zoom = zoomEl.value; }catch(e){} };
+  const ecoEl2 = $('#paper-eco');
+  if(ecoEl2) ecoEl2.onchange = ()=>{ if(!state.exam) return; state.exam.paper.eco = ecoEl2.checked; markDirty(); renderPaper(); };
+  const dirEl2 = $('#paper-dir-ltr');
+  if(dirEl2) dirEl2.onchange = ()=>{ if(!state.exam) return; state.exam.paper.dir = dirEl2.checked ? 'ltr' : 'rtl'; markDirty(); renderPaper(); };
+  $('#paper-logo-file').onchange = e=>{
+    const f = e.target.files[0]; e.target.value = '';
+    if(!f || !state.exam) return;
+    const r = new FileReader();
+    r.onload = ()=>{
+      const img = new Image();
+      img.onload = ()=>{
+        const maxW = 200, s = Math.min(1, maxW / img.width);
+        const c = document.createElement('canvas');
+        c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        state.exam.paper.logo = c.toDataURL('image/png');
+        markDirty(); renderPaper();
+        toast('أُضيف شعار المدرسة إلى ترويسة الورقة.');
+      };
+      img.src = String(r.result);
+    };
+    r.readAsDataURL(f);
+  };
   $('#rb-add-ex').onclick = ()=>{ if(!state.exam) return toast('ولّد امتحاناً أولاً.', {error:true}); pushUndo(); const n = state.exam.data.exercises.length + 1; state.exam.data.exercises.push({ label:'تمرين إضافي ' + n, topic:'', points:0, intro:'', questions:['سؤال جديد — حرّره هنا.'], tableData:null, svgDiagram:'' }); state.exam.data.answerKey.push({ label:'تمرين إضافي ' + n, points:0, solution:'', criteria:'' }); markDirty(); renderPaper(); };
   $('#rb-widgets').onclick = ()=> $('#widget-bar').classList.toggle('hidden-i');
   $$('#widget-bar [data-widget]').forEach(b=> b.onclick = ()=> insertWidget(b.dataset.widget));
@@ -2116,6 +2852,7 @@ function init(){
   $('#rb-word').onclick = ()=> exportPaperHTML('word');
   $('#rb-html').onclick = ()=> exportPaperHTML('html');
   $('#rb-png').onclick = exportPaperPNG;
+  $('#rb-jpg').onclick = exportPaperJPG;
   const paperField = (id, key)=>{ const el = $(id); if(el) el.onchange = ()=>{ if(!state.exam) return; state.exam.paper[key] = el.type==='checkbox' ? el.checked : el.value; markDirty(); renderPaper(); }; };
   paperField('#paper-date','date'); paperField('#paper-section','section'); paperField('#paper-duration','duration');
   paperField('#paper-orient','orient'); paperField('#paper-view','view'); paperField('#paper-grid','grid'); paperField('#paper-wm','wm');
