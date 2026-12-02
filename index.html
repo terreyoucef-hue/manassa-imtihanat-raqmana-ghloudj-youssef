@@ -453,6 +453,7 @@ html.dark .voice-pending{ background:#4a3d12 !important; }
           </div>
           <div><label class="lbl" for="cfg-count">عدد التمارين</label>
             <select class="inp" id="cfg-count">
+              <option value="struct">حسب بنية المادة من الإعدادات (أنواع التمارين ونقاطها)</option>
               <option value="3">3 تمارين</option>
               <option value="4s" selected>4 تمارين + وضعية إدماجية</option>
               <option value="5">5 تمارين</option>
@@ -497,6 +498,7 @@ html.dark .voice-pending{ background:#4a3d12 !important; }
             توليد الامتحان</button>
           <span class="muted text-sm" id="gen-status"></span>
         </div>
+        <div id="struct-editor" class="mt-3"></div>
         <div id="gen-loading" class="hidden-i mt-3"><div class="skel" style="height:18px;margin-bottom:8px;"></div><div class="skel" style="height:18px;width:70%;"></div></div>
         <div class="surface2 rounded-xl p-3 mt-4 text-sm">
           <b>كيف يعمل؟</b> بالمحرك الذكي يُرسل طلبك إلى Gemini بمفتاحك الخاص (يُرسل في ترويسة آمنة فقط، ولا يظهر في أي رابط). تُحفظ نسخة أصلية من النتيجة لا تُعدَّل، وتحرّر أنت نسخة العمل في ورقة A4 — وكل تعديل يُحفظ تلقائياً ويُستعاد عند تحديث الصفحة، ويُحفظ الامتحان أيضاً في «بنك الاختبارات» للرجوع إليه وتعديله أو حذفه في أي وقت.
@@ -563,6 +565,12 @@ html.dark .voice-pending{ background:#4a3d12 !important; }
         <input type="file" id="ins-image-file" class="hidden-i" accept="image/*">
         <button type="button" class="ribbon-btn" id="ins-shapes">📐 أشكال</button>
         <button type="button" class="ribbon-btn" id="ins-chart">📊 مخطط أعمدة</button>
+        <button type="button" class="ribbon-btn" id="ins-lines2">↗ خطوط وأسهم</button>
+        <button type="button" class="ribbon-btn" id="ins-smartart2">🧠 SmartArt</button>
+        <button type="button" class="ribbon-btn" id="ins-shapes2">⬟ أشكال Word</button>
+        <button type="button" class="ribbon-btn" id="ins-chart2">📈 Chart (أعمدة/خطي/دائري)</button>
+        <button type="button" class="ribbon-btn" id="ins-borders2">▦ حدود الجدول المتقدمة</button>
+        <button type="button" class="ribbon-btn" id="ins-watermark2">💧 العلامة المائية</button>
         <button type="button" class="ribbon-btn" id="ins-math">∑ رياضيات</button>
         <button type="button" class="ribbon-btn" id="ins-dotted">➖ سطر إجابة منقط</button>
         <button type="button" class="ribbon-btn" id="rb-widgets">🧮 ودجات بيداغوجية</button>
@@ -570,6 +578,7 @@ html.dark .voice-pending{ background:#4a3d12 !important; }
       </div>
       <!-- تبويب: تصميم وقوالب -->
       <div class="ribbon-row hidden-i" id="rrow-design" role="toolbar" aria-label="التصميم والقوالب">
+        <button type="button" class="ribbon-btn" id="hdr-editor-open" style="background:var(--c-brand);color:#fff;border-color:var(--c-brand);">🏛️ تحرير الترويسة الرسمية (المواضع والمحاذاة)</button>
         <div class="tpl-cards" id="tpl-cards"></div>
         <div class="flex flex-wrap gap-3 items-end mt-2" style="width:100%;">
           <div><label class="lbl" for="paper-palette">لوحة الألوان</label>
@@ -641,6 +650,8 @@ html.dark .voice-pending{ background:#4a3d12 !important; }
         </select>
         <input class="inp" id="ai-sug-note" placeholder="تفاصيل اختيارية: عن الكسور، حول الماء، أعداد عشرية…" style="min-height:40px;flex:1;min-width:180px;" aria-label="تفاصيل الاقتراح المطلوب">
         <button type="button" class="ribbon-btn" id="ai-sug-go" style="background:var(--c-brand);color:#fff;border-color:var(--c-brand);">✨ اقترح وأدرج في الورقة</button>
+        <button type="button" class="ribbon-btn" id="ai-agents-open" style="background:#0f4c42;color:#fff;border-color:#0f4c42;">🤖 وكلاء الذكاء المتخصصون</button>
+        <button type="button" class="ribbon-btn" id="ai-agents-history">🕘 سجل الوكلاء والنسخ السابقة</button>
         <span class="ribbon-lbl">يُدرج العنصر في التمرين المحدد (انقر أي تمرين لتحديده). بمفتاح Gemini يُولَّد الاقتراح ذكياً، وعند غياب المفتاح يُدرج اقتراح محلي جاهز للتحرير.</span>
       </div>
       <div class="flex flex-wrap gap-3 items-end mt-3">
@@ -792,6 +803,8 @@ html.dark .voice-pending{ background:#4a3d12 !important; }
       <span class="chip"><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:rgba(22,163,74,.35);border:1px solid var(--c-ok);vertical-align:-2px;"></span> صالح ومطابق</span>
       <span class="chip"><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:rgba(217,119,6,.35);border:1px solid var(--c-warn);vertical-align:-2px;"></span> يحتاج مراجعة / غير مطابق</span>
       <span class="chip"><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:rgba(179,53,43,.35);border:1px solid var(--c-danger);vertical-align:-2px;"></span> مرفوض — خارج 0–10 أو مخالف لخطوة 0.25</span>
+      <button class="btn btn-ghost" id="dig-undo-btn" style="min-height:44px;" title="تراجع خطوة أو عدة خطوات في الرقمنة (Ctrl+Z)">↩ تراجع <span class="chip" id="dig-undo-count">0</span></button>
+      <button class="btn btn-ghost" id="dig-redo-btn" style="min-height:44px;" title="إعادة ما تُراجع عنه (Ctrl+Y)">↪ إعادة <span class="chip" id="dig-redo-count">0</span></button>
       <button class="btn btn-soft mr-auto" id="dig-approve-btn" style="min-height:44px;">اعتماد علامات هذا الشيت</button>
       <span class="chip hidden-i" id="dig-approved-chip" style="border-color:var(--c-ok);color:var(--c-ok);"></span>
     </div>
@@ -870,7 +883,7 @@ html.dark .voice-pending{ background:#4a3d12 !important; }
       <div id="cert-print-area" class="surface rounded-2xl p-3" style="overflow:auto;">
         <div id="cert-page" class="cert-frame font-naskh" style="position:relative;width:100%;max-width:820px;aspect-ratio:1.414;margin:0 auto;padding:34px 30px;text-align:center;">
           <div style="font-size:15px;">الجمهورية الجزائرية الديمقراطية الشعبية — وزارة التربية الوطنية</div>
-          <div style="font-size:14px;" id="cert-directorate">مديرية التربية لولاية خنشلة</div>
+          <div style="font-size:14px;" id="cert-directorate">مديرية التربية خنشلة</div>
           <div style="font-size:34px;font-weight:700;color:#1d7d57;margin:14px 0 4px;">شهادة تقدير وتكريم</div>
           <div style="font-size:16px;">تشهد إدارة <span id="cert-school">مدرسة 08 ماي 45 أولاد رشاش</span> بأن التلميذ(ة):</div>
           <div style="font-size:32px;font-weight:700;margin:10px 0;" id="cert-name-out">—</div>
@@ -1435,7 +1448,7 @@ function defaultState(){
     pending: [],
     siteMessages: [],
     loginGuard: { fails: 0, lockedUntil: 0 },
-    org: { directorate: 'مديرية التربية لولاية خنشلة', school: 'مدرسة 08 ماي 45 أولاد رشاش', whatsapp: '' },
+    org: { directorate: 'مديرية التربية خنشلة', school: 'مدرسة 08 ماي 45 أولاد رشاش', whatsapp: '' },
     teachers: [ {name:'أستاذ (مثال)', sections:['5أ1 (مثال)']}, {name:'أستاذة (مثال)', sections:['4أ2 (مثال)']} ],
     appreciations: defaultAppreciations(),
     dig: { fileName:'', subjects: defaultSubjects(), rows: sampleStudents(), doc: defaultDigDoc(), docs: null, activeCtx: '', voiceLog: [], guideSeen: false },
@@ -1445,6 +1458,9 @@ function defaultState(){
     contests: [],
     presentations: [],
     cert: { template:'classic', bg:'' },
+    subjectsLib: null,
+    agentLog: [],
+    certStudio: { els: [], frame: '', bgColor: '', nameColor: '', nameSize: 32, font: '', titleText: 'شهادة تقدير وتكريم' },
     lastSaved: ''
   };
 }
@@ -1849,11 +1865,16 @@ let examSources = [];
 let examSrcSeq = 0;
 let activeSrcIds = null;
 function activeSourceItems(){ return activeSrcIds ? examSources.filter(s=> activeSrcIds.includes(s.id)) : examSources.slice(); }
+let activeSrcFocus = '';
 function buildExamPrompt(cfg){
-  const countDesc = cfg.count==='3' ? '3 تمارين بنقاط 3+3+4' : cfg.count==='5' ? '5 تمارين بنقطتين لكل تمرين' : '4 تمارين (2+2+2) ثم وضعية إدماجية بقيمة 4 نقاط';
+  let countDesc = cfg.count==='3' ? '3 تمارين بنقاط 3+3+4' : cfg.count==='5' ? '5 تمارين بنقطتين لكل تمرين' : '4 تمارين (2+2+2) ثم وضعية إدماجية بقيمة 4 نقاط';
+  const struct = (typeof subjectStructureOf === 'function') ? subjectStructureOf(cfg.subject) : null;
+  if(cfg.count === 'struct' && struct && struct.length)
+    countDesc = 'بنية المادة المعتمدة من الإعدادات — التزم بها حرفياً في العدد والتسميات والنقاط: ' + struct.map(s=> '«' + s.label + '» (' + s.points + ' نقاط' + (s.nq ? '، ' + s.nq + ' أسئلة' : '') + ')').join(' + ') + ' — المجموع 10 تماماً';
   let taskLine = 'وَلِّد موضوعاً جديداً كاملاً.';
   if(cfg.task==='extract') taskLine = 'استخرج الموضوع من المصدر المرفق وأعد تصميمه مع الحفاظ التام والحرفي على محتواه دون تغيير أي سؤال أو رقم.';
   if(cfg.task==='format') taskLine = 'نَسِّق الموضوع الموجود في المصدر وحسّن إخراجه فقط دون تغيير محتواه.';
+  if(activeSrcFocus) taskLine += ' تنبيه حاسم: المصدر المرفق قد يجمع امتحانات عدة مواد — استخرج فقط امتحان مادة «' + activeSrcFocus + '» وحده، ببنيته ومحتواه الحرفي كما هو في المصدر (نفس التمارين والأسئلة والأرقام والترتيب)، وتجاهل امتحانات المواد الأخرى تماماً.';
   return [
     'أنت خبير في إعداد مواضيع التقييم المدرسية الجزائرية.',
     'المهمة: ' + taskLine,
@@ -1872,6 +1893,8 @@ function pointsPlan(count){
   return [2,2,2,4];
 }
 function localGenerateExam(cfg){
+  const struct = (cfg.count === 'struct' && typeof subjectStructureOf === 'function') ? subjectStructureOf(cfg.subject) : null;
+  if(struct && struct.length && typeof localGenerateFromStructure === 'function') return localGenerateFromStructure(cfg, struct);
   const plan = pointsPlan(cfg.count);
   const isMath = cfg.subject === 'الرياضيات';
   const rnd = (a,b)=> a + Math.floor(Math.random()*(b-a+1));
@@ -2012,7 +2035,9 @@ function renderSrcLanding(){
       '<div class="flex gap-2 flex-wrap items-end mt-2">' +
       '<div style="flex:1;min-width:170px;"><label class="lbl">مادة هذا المرفق</label><select class="inp" data-src-subj="' + s.id + '">' + subjOpts(s.subject) + '</select></div>' +
       '<div style="width:130px;"><label class="lbl">عدد الصفحات</label><input type="number" class="inp" min="1" max="8" value="' + (s.pages||1) + '" data-src-pages="' + s.id + '"></div>' +
-      '<button type="button" class="btn btn-brand" data-src-gen="' + s.id + '" style="min-height:44px;">توليد امتحان هذه المادة</button></div>' +
+      '<button type="button" class="btn btn-brand" data-src-gen="' + s.id + '" style="min-height:44px;">توليد امتحان هذه المادة</button>' +
+      (s.kind==='pdf' ? '<button type="button" class="btn btn-soft" data-src-split="' + s.id + '" style="min-height:44px;">🔍 اكتشاف كل المواد داخل PDF وتقسيمه</button><button type="button" class="btn btn-ghost" data-src-dup="' + s.id + '" style="min-height:44px;">⧉ نسخ المرفق لمادة أخرى</button>' : '') +
+      (s.focus ? '<span class="chip" style="border-color:var(--c-ok);color:var(--c-ok);">التركيز: استخراج «' + escapeHtml(s.focus) + '» فقط حرفياً</span>' : '') + '</div>' +
       (s.text ? '<p class="muted text-sm mt-1">نص مستخرج: ' + escapeHtml(s.text.slice(0,140)) + '…</p>' : '') +
       '</div>').join('') +
     '<div class="flex gap-2 flex-wrap"><button type="button" class="btn btn-soft" id="src-gen-all" style="min-height:44px;">توليد الكل — امتحان مستقل لكل مادة</button></div>';
@@ -2022,7 +2047,8 @@ async function generateFromSourceItem(item){
   const subjSel = $('#cfg-subject'); if(subjSel && item.subject) subjSel.value = item.subject;
   const taskSel = $('#cfg-task'); if(taskSel) taskSel.value = 'extract';
   activeSrcIds = [item.id];
-  try{ await generateExamNow(); } finally { activeSrcIds = null; }
+  activeSrcFocus = item.focus || (item.kind === 'pdf' ? (item.subject || '') : '');
+  try{ await generateExamNow(); } finally { activeSrcIds = null; activeSrcFocus = ''; }
 }
 async function generateAllFromSources(){
   for(const item of examSources.slice()) await generateFromSourceItem(item);
@@ -2214,6 +2240,30 @@ function paperTitleHTML(titleText){
   return '<div style="text-align:center;margin-top:6px;">' + (logo || '') +
     '<div style="font-weight:800;font-size:17px;color:var(--tpl-primary);" ' + editable + '>' + title + '</div></div>';
 }
+function defaultPaperHeader(cfg, p){
+  return {
+    l1: { text: 'الجمهورية الجزائرية الديمقراطية الشعبية', align: 'center' },
+    l2: { text: 'وزارة التربية الوطنية', align: 'center' },
+    l3r: { text: (state.org && state.org.directorate) || 'مديرية التربية خنشلة', align: 'right' },
+    l3l: { text: 'السنة الدراسية: ' + String((cfg && cfg.year) || '2026 / 2027').replace('/', ' / '), align: 'left' },
+    l4r: { text: (state.org && state.org.school) || 'مدرسة 08 ماي 45 أولاد رشاش', align: 'right' },
+    l4l: { text: 'المدة: ' + ((p && p.duration) || (cfg && cfg.duration) || 'ساعة ونصف'), align: 'left' },
+    termLine: { align: 'center' }
+  };
+}
+function hdrLineHTML(line, size, bold){
+  const al = line.align === 'left' ? 'left' : line.align === 'center' ? 'center' : 'right';
+  return '<div style="text-align:' + al + ';font-size:' + size + 'px;' + (bold ? 'font-weight:800;' : '') + '">' + escapeHtml(line.text || '') + '</div>';
+}
+function hdrPairHTML(a, b, size){
+  const cell = (line, side)=>{
+    if(!line || line.align === 'center') return '<span style="flex:1;text-align:center;">' + escapeHtml(line ? line.text : '') + '</span>';
+    return '<span style="flex:1;text-align:' + (side === 'r' ? 'right' : 'left') + ';">' + escapeHtml(line.text || '') + '</span>';
+  };
+  if(a && a.align === 'center' && b && b.align === 'center')
+    return '<div style="font-size:' + size + 'px;text-align:center;">' + escapeHtml(a.text) + '</div><div style="font-size:' + size + 'px;text-align:center;">' + escapeHtml(b.text) + '</div>';
+  return '<div style="display:flex;justify-content:space-between;gap:8px;font-size:' + size + 'px;">' + cell(a,'r') + cell(b,'l') + '</div>';
+}
 function paperHeaderHTML(view){
   const cfg = state.exam.config, p = state.exam.paper;
   const cols = templateColors();
@@ -2226,22 +2276,19 @@ function paperHeaderHTML(view){
       '<span>التاريخ: ' + escapeHtml(p.date||'') + '</span>' +
       '<span style="font-weight:700;">للأستاذ فقط</span></div></div>';
   }
+  const H = p.header || defaultPaperHeader(cfg, p);
+  const termTxt = cfg.term + ' في مادة ' + cfg.subject + ' — المستوى: ' + cfg.level;
   return '<div class="paper-head" style="border-color:' + cols.primary + ';">' +
-    '<div style="display:flex;justify-content:space-between;flex-wrap:wrap;font-size:12.5px;">' +
-    '<span>الجمهورية الجزائرية الديمقراطية الشعبية</span><span>وزارة التربية الوطنية</span></div>' +
-    '<div style="display:flex;justify-content:space-between;flex-wrap:wrap;font-size:12.5px;">' +
-    '<span>' + escapeHtml(state.org.directorate) + '</span>' +
-    '<span>' + escapeHtml(state.org.school) + '</span>' +
-    '<span>السنة الدراسية: ' + escapeHtml(cfg.year||'') + '</span></div>' +
+    hdrLineHTML(H.l1, 15, true) +
+    hdrLineHTML(H.l2, 13.5, true) +
+    hdrPairHTML(H.l3r, H.l3l, 12.5) +
+    hdrPairHTML(H.l4r, H.l4l, 12.5) +
     paperTitleHTML(state.exam.data.title || '') +
+    '<div style="text-align:' + (H.termLine.align || 'center') + ';font-size:13.5px;font-weight:800;margin-top:2px;">' + escapeHtml(termTxt) + '</div>' +
     '<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:12.5px;margin-top:6px;">' +
-    '<span>المادة: <b>' + escapeHtml(cfg.subject) + '</b></span>' +
-    '<span>المستوى: <b>' + escapeHtml(cfg.level) + '</b></span>' +
-    '<span><b>' + escapeHtml(cfg.term) + '</b></span>' +
     '<span>نوع التقييم: <b>' + escapeHtml(cfg.evalType) + '</b></span>' +
     '<span>التاريخ: <b>' + escapeHtml(p.date||'') + '</b></span>' +
-    '<span>الفوج: <b>' + escapeHtml(p.section||'……') + '</b></span>' +
-    '<span>المدة: <b>' + escapeHtml(p.duration||'') + '</b></span></div>' +
+    '<span>الفوج: <b>' + escapeHtml(p.section||'……') + '</b></span></div>' +
     (cfg.answerMode==='onpaper' ? '' : '<div style="font-size:12px;margin-top:4px;">ملاحظة: تُقدَّم الإجابة على ورقة منفصلة.</div>') +
     '</div>' +
     '<div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:8px;"><span>الاسم واللقب: …………………………</span><span>القسم: ………</span><span>العلامة: …… / 10</span></div>';
@@ -2265,6 +2312,8 @@ function ensurePaperDefaults(){
   if(p.foot === undefined) p.foot = '';
   if(p.fitOne === undefined) p.fitOne = false;
   if(!p.lineDirs || typeof p.lineDirs !== 'object') p.lineDirs = {};
+  if(!p.header || typeof p.header !== 'object') p.header = defaultPaperHeader(state.exam.config, p);
+  if(!p.watermark || typeof p.watermark !== 'object') p.watermark = { mode:'text', text:'', img:'', opacity:0.14, size:64, rotate:-24 };
   return p;
 }
 /* شريط أدوات كل تمرين على حدة (كما في النسخة الأصلية): نقاط، أسئلة، سطور، جدول، رسم، مساعد AI، تكرار، ترتيب، حذف */
@@ -2303,13 +2352,32 @@ function exBarHTML(ex, i){
 }
 /* جدول التمرين الذكي: خلايا قابلة للتحرير + عمليات صف/عمود لهذا الجدول وحده */
 function exTableHTML(ex, i){
+  const ts = ex.tableStyle || {};
+  const bw = ts.width || '1px', bc = ts.color || '#999';
+  const side = s => ts[s] === false ? 'border-' + s + ':none;' : 'border-' + s + ':' + bw + ' solid ' + bc + ';';
+  const cellB = (ri, ci, lastR, lastC)=>{
+    let st = 'padding:4px 8px;';
+    st += 'border-top:' + (ri === 0 ? (ts.top === false ? 'none' : bw + ' solid ' + bc) : (ts.inner === false ? 'none' : bw + ' solid ' + bc)) + ';';
+    st += 'border-bottom:' + (ri === lastR ? (ts.bottom === false ? 'none' : bw + ' solid ' + bc) : (ts.inner === false ? 'none' : bw + ' solid ' + bc)) + ';';
+    st += 'border-right:' + (ci === 0 ? (ts.right === false ? 'none' : bw + ' solid ' + bc) : (ts.inner === false ? 'none' : bw + ' solid ' + bc)) + ';';
+    st += 'border-left:' + (ci === lastC ? (ts.left === false ? 'none' : bw + ' solid ' + bc) : (ts.inner === false ? 'none' : bw + ' solid ' + bc)) + ';';
+    return st;
+  };
   let h = '<div class="smart-table-wrap"><div class="smart-table-bar no-print">' +
     '<button type="button" class="ex-tool-btn" data-tact="addR" data-i="' + i + '">+ صف</button>' +
     '<button type="button" class="ex-tool-btn" data-tact="delR" data-i="' + i + '">− صف</button>' +
     '<button type="button" class="ex-tool-btn" data-tact="addC" data-i="' + i + '">+ عمود</button>' +
     '<button type="button" class="ex-tool-btn" data-tact="delC" data-i="' + i + '">− عمود</button>' +
+    '<button type="button" class="ex-tool-btn" data-tact="borders" data-i="' + i + '">▦ الحدود والدمج</button>' +
+    '<button type="button" class="ex-tool-btn" data-tact="dir" data-i="' + i + '" title="تبديل اتجاه الجدول RTL/LTR">⇄ ' + (ts.dir === 'ltr' ? 'LTR' : 'RTL') + '</button>' +
     '<button type="button" class="ex-tool-btn ex-tool-btn-del" data-tact="delT" data-i="' + i + '">✕ الجدول</button></div>';
-  h += '<table style="width:100%;border-collapse:collapse;margin:2px 0 6px;">' + ex.tableData.map((row,ri)=>'<tr>' + row.map((cell,ci)=>'<' + (ri===0?'th':'td') + ' contenteditable="true" data-ex="' + i + '" data-row="' + ri + '" data-cell="' + ci + '" style="border:1px solid #999;padding:4px 8px;' + (ri===0?'background:var(--tpl-primary-soft);':'') + '">' + escapeHtml(cell) + '</' + (ri===0?'th':'td') + '>').join('') + '</tr>').join('') + '</table></div>';
+  const merges = ex.tableMerges || {}, hidden = ex.tableHidden || [];
+  const lastR = ex.tableData.length - 1;
+  h += '<div' + (ts.slant ? ' style="transform:skewX(' + ts.slant + 'deg);"' : '') + '><table dir="' + (ts.dir === 'ltr' ? 'ltr' : 'rtl') + '" style="width:100%;border-collapse:collapse;margin:2px 0 6px;">' + ex.tableData.map((row,ri)=>'<tr>' + row.map((cell,ci)=>{
+    if(hidden.includes(ri + ',' + ci)) return '';
+    const cs = merges[ri + ',' + ci] ? ' colspan="' + merges[ri + ',' + ci] + '"' : '';
+    return '<' + (ri===0?'th':'td') + cs + ' contenteditable="true" data-ex="' + i + '" data-row="' + ri + '" data-cell="' + ci + '" style="' + cellB(ri, ci, lastR, row.length - 1) + (ri===0?'background:var(--tpl-primary-soft);':'') + '">' + escapeHtml(cell) + '</' + (ri===0?'th':'td') + '>';
+  }).join('') + '</tr>').join('') + '</table></div></div>';
   return h;
 }
 function renderTplCards(){
@@ -2379,6 +2447,7 @@ function renderPaper(){
       if((ex.questions||[]).length) b += '<ol style="list-style:decimal;padding-inline-start:22px;margin-top:4px;">' +
         ex.questions.map((q,qi)=>'<li contenteditable="true" data-ex="' + i + '" data-q="' + qi + '" data-skey="ex' + i + '.q' + qi + '">' + richHtml(q) + '</li>').join('') + '</ol>';
       if(ex.extra) b += '<div contenteditable="true" data-extra="' + i + '" data-skey="ex' + i + '.extra" style="margin-top:6px;">' + sanitizeRich(ex.extra) + '</div>';
+      if(ex.diagrams && ex.diagrams.length) b += exDiagramsHTML(ex, i);
       const lines = Math.max(0, Math.min(12, parseInt(ex.answerLines ?? ex.answerLinesCount ?? 0, 10) || 0));
       for(let li=0; li<lines; li++) b += '<div class="dotted-answer-line"></div>';
       if(String(ex.label||'').includes('الإدماجية')) b += '<div style="min-height:90px;border-top:1px dashed #bbb;margin-top:8px;"></div>';
@@ -2388,7 +2457,11 @@ function renderPaper(){
   }
   const foot = '<div class="paper-foot"><span class="dashed-author-pill" contenteditable="true" data-bind="foot" data-skey="foot">' + escapeHtml(p.foot || 'الأستاذ: ……………………') + '</span><span>صفحة 1 من 1</span></div>';
   let html = '';
-  if(p.wm) html += '<div class="watermark">' + escapeHtml(state.org.school.split(' ').slice(0,3).join(' ')) + '</div>';
+  if(p.wm){
+    const wmk = p.watermark || {};
+    if(wmk.mode === 'image' && wmk.img) html += '<div class="wm-layer" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:0;overflow:hidden;"><img src="' + wmk.img + '" alt="" style="max-width:70%;opacity:' + (wmk.opacity != null ? wmk.opacity : 0.14) + ';transform:rotate(' + (wmk.rotate || 0) + 'deg);"></div>';
+    else html += '<div class="wm-layer" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:0;overflow:hidden;"><span style="font-weight:900;color:#94a3b8;opacity:' + (wmk.opacity != null ? wmk.opacity : 0.14) + ';font-size:' + (wmk.size || 64) + 'px;transform:rotate(' + (wmk.rotate != null ? wmk.rotate : -24) + 'deg);white-space:nowrap;">' + escapeHtml(wmk.text || state.org.school.split(' ').slice(0,3).join(' ')) + '</span></div>';
+  }
   if(tpl.inner) html += '<div class="tpl-frame ' + tpl.frame + '"><div class="tpl-teal-gold-inner"><div>' + body + '</div>' + foot + '</div></div>';
   else html += '<div class="tpl-frame ' + tpl.frame + '"><div>' + body + '</div>' + foot + '</div>';
   page.innerHTML = html;
@@ -2494,10 +2567,25 @@ function bindPaperEvents(page){
   page.ondragend = ()=>{ dragSrc = null; $$('[data-exblock]', page).forEach(b=>{ b.draggable = false; b.classList.remove('dragging'); }); };
   page.onmouseup = ()=>{ if(dragSrc === null) $$('[data-exblock]', page).forEach(b=>{ b.draggable = false; }); };
   page.onclick = async e=>{
+    const dbtn = e.target.closest('button[data-dact]');
+    if(dbtn && state.exam){
+      const i = +dbtn.dataset.i, di = +dbtn.dataset.di, ex = state.exam.data.exercises[i];
+      if(ex && ex.diagrams && ex.diagrams[di]){
+        const act = dbtn.dataset.dact, d = ex.diagrams[di];
+        if(act==='del'){ pushUndo(); ex.diagrams.splice(di,1); markDirty(); renderPaper(); }
+        if(act==='dir'){ pushUndo(); d.dir = d.dir === 'ltr' ? 'rtl' : 'ltr'; markDirty(); renderPaper(); }
+        if(act==='dup'){ pushUndo(); ex.diagrams.splice(di+1, 0, JSON.parse(JSON.stringify(d))); markDirty(); renderPaper(); }
+        if(act==='up' || act==='down'){ const j = di + (act==='up' ? -1 : 1); if(j >= 0 && j < ex.diagrams.length){ pushUndo(); const [mv] = ex.diagrams.splice(di,1); ex.diagrams.splice(j,0,mv); markDirty(); renderPaper(); } }
+        if(act==='edit') openDiagramEditor(i, di);
+      }
+      return;
+    }
     const tbtn = e.target.closest('button[data-tact]');
     if(tbtn && state.exam){
       const i = +tbtn.dataset.i, ex = state.exam.data.exercises[i];
       if(ex && Array.isArray(ex.tableData) && ex.tableData.length){
+        if(tbtn.dataset.tact==='borders'){ openTableBordersModal(i); return; }
+        if(tbtn.dataset.tact==='dir'){ pushUndo(); ex.tableStyle = ex.tableStyle || {}; ex.tableStyle.dir = ex.tableStyle.dir === 'ltr' ? 'rtl' : 'ltr'; markDirty(); renderPaper(); return; }
         pushUndo();
         const rows = ex.tableData, cols = rows[0].length;
         if(tbtn.dataset.tact==='addR') rows.push(Array(cols).fill(''));
@@ -3524,6 +3612,7 @@ function bindDigInputs(scope){
     if(inp.dataset.boundDig) return; inp.dataset.boundDig = '1';
     inp.onchange = ()=>{
       const row = state.dig.rows.find(r=> String(r.id) === inp.dataset.row); if(!row) return;
+      if(typeof digPushUndo === 'function') digPushUndo();
       if(inp.dataset.comp){
         const res = digApplyMark(row, ctx, inp.dataset.comp, inp.value);
         if(!res.ok){
@@ -5855,7 +5944,7 @@ function renderBulkRows(){
       '<div><label class="lbl">الطور</label>' + bulkSelHTML('cycle', r.cycle, [['primary','ابتدائي'],['middle','متوسط'],['secondary','ثانوي']]) + '</div>' +
       '<div><label class="lbl">المستوى</label>' + bulkSelHTML('level', r.level, lv) + '</div>' +
       '<div><label class="lbl">الفصل</label>' + bulkSelHTML('term', r.term, [['الفصل الأول','الفصل الأول'],['الفصل الثاني','الفصل الثاني'],['الفصل الثالث','الفصل الثالث']]) + '</div>' +
-      '<div><label class="lbl">عدد التمارين</label>' + bulkSelHTML('count', r.count, [['3','3 تمارين'],['4s','4 تمارين + وضعية'],['5','5 تمارين']]) + '</div>' +
+      '<div><label class="lbl">عدد التمارين</label>' + bulkSelHTML('count', r.count, [['struct','حسب بنية المادة من الإعدادات'],['3','3 تمارين'],['4s','4 تمارين + وضعية'],['5','5 تمارين']]) + '</div>' +
       '<div><label class="lbl">الصعوبة</label>' + bulkSelHTML('difficulty', r.difficulty, [['easy','سهلة'],['balanced','متوازنة'],['hard','صعبة']]) + '</div>' +
       '<div><label class="lbl">نوع التقييم</label>' + bulkSelHTML('evalType', r.evalType, [['اختبار','اختبار'],['فرض','فرض'],['تقويم تشخيصي','تقويم تشخيصي'],['تقويم مرحلي','تقويم مرحلي']]) + '</div>' +
       '<div><label class="lbl">محرك التوليد</label>' + bulkSelHTML('engine', r.engine, [['local_fast','محلي سريع'],['gemini_ai','ذكاء اصطناعي (Gemini)']]) + '</div>' +
@@ -6501,5 +6590,749 @@ function initNewFeatures(){
 document.addEventListener('DOMContentLoaded', init);
 
 </script>
+<style>
+.a4-page > .tpl-frame{ position:relative; z-index:1; }
+@media print{ .wm-layer{ display:none !important; } .dg-bar{ display:none !important; } }
+.dg-wrap{ margin:8px 0; text-align:center; }
+.dg-bar{ display:flex; gap:4px; flex-wrap:wrap; justify-content:center; margin-bottom:4px; }
+.dg-svgbox{ display:inline-block; max-width:100%; }
+.dg-svgbox svg{ max-width:100%; height:auto; }
+.subj-row{ display:flex; gap:.5rem; flex-wrap:wrap; align-items:end; }
+.prop-row{ display:flex; gap:.6rem; align-items:flex-start; border:1px solid var(--c-line); border-radius:.75rem; padding:.6rem .75rem; margin-bottom:.5rem; background:var(--c-surface2); }
+.prop-from{ color:var(--c-danger); text-decoration:line-through; }
+.prop-to{ color:var(--c-ok); font-weight:700; }
+.cs-el{ position:absolute; pointer-events:auto; cursor:move; user-select:none; touch-action:none; }
+.cs-el.sel{ outline:2px dashed #2563eb; outline-offset:2px; }
+.cert-studio-bar{ display:flex; gap:.5rem; flex-wrap:wrap; align-items:center; margin-bottom:.75rem; }
+select.inp-sm, input.inp-sm{ min-height:40px; }
+</style>
+<script>
+/* ============================================================
+   جولة التطوير: مكتبة المواد وبنى التمارين — وكلاء الذكاء —
+   مخططات وأشكال وحدود متقدمة — علامة مائية — ترويسة رسمية —
+   تقسيم PDF متعدد المواد — تراجع الرقمنة — استوديو الشهادات
+   ============================================================ */
+
+/* ---------- (1) مكتبة المواد وبنى التمارين ---------- */
+const BUILTIN_SUBJECTS = ['الرياضيات','اللغة العربية','اللغة الفرنسية','اللغة الإنجليزية','التربية العلمية والتكنولوجية','التربية الإسلامية','التربية المدنية','النشاط العلمي'];
+function defaultSubjectsLib(){
+  const S = (label, points, nq)=>({ label, points, nq });
+  return [
+    { name:'اللغة العربية', custom:false, notes:'نص للفهم، أسئلة فهم، أسئلة لغة (نحو وصرف وإملاء)، ثم وضعية إدماجية.', structure:[ S('أسئلة الفهم', 3, 4), S('أسئلة اللغة', 3, 4), S('الوضعية الإدماجية', 4, 1) ] },
+    { name:'الرياضيات', custom:false, notes:'أعداد وحساب، فضاء وهندسة، مقادير وقياس وتنظيم معطيات، ثم وضعية إدماجية قابلة للحل دائماً.', structure:[ S('التمرين الأول: الأعداد والحساب', 2, 2), S('التمرين الثاني: الفضاء والهندسة', 2, 2), S('التمرين الثالث: المقادير والقياس وتنظيم المعطيات', 2, 2), S('الوضعية الإدماجية', 4, 2) ] },
+    { name:'اللغة الفرنسية', custom:false, notes:'Texte, compréhension, langue, production écrite.', structure:[ S('Compréhension de l’écrit', 3, 4), S('Questions de langue', 3, 4), S('Production écrite', 4, 1) ] },
+    { name:'اللغة الإنجليزية', custom:false, notes:'Reading text, comprehension, language use, written production.', structure:[ S('Reading comprehension', 3, 4), S('Language use', 3, 4), S('Written production', 4, 1) ] },
+    { name:'التربية العلمية والتكنولوجية', custom:false, notes:'تمرينان حول دروس الفصل ثم وضعية إدماجية.', structure:[ S('التمرين الأول', 3, 3), S('التمرين الثاني', 3, 3), S('الوضعية الإدماجية', 4, 1) ] },
+    { name:'التربية الإسلامية', custom:false, notes:'أسئلة معرفية ثم وضعية إدماجية قيمية.', structure:[ S('التمرين الأول', 3, 3), S('التمرين الثاني', 3, 3), S('الوضعية الإدماجية', 4, 1) ] },
+    { name:'التربية المدنية', custom:false, notes:'أسئلة معرفية ثم وضعية إدماجية.', structure:[ S('التمرين الأول', 3, 3), S('التمرين الثاني', 3, 3), S('الوضعية الإدماجية', 4, 1) ] },
+    { name:'النشاط العلمي', custom:false, notes:'ملاحظة وتجريب واستنتاج.', structure:[ S('التمرين الأول', 3, 3), S('التمرين الثاني', 3, 3), S('الوضعية الإدماجية', 4, 1) ] }
+  ];
+}
+function ensureSubjectsLib(){
+  if(!Array.isArray(state.subjectsLib) || !state.subjectsLib.length){ state.subjectsLib = defaultSubjectsLib(); markDirty(); }
+  return state.subjectsLib;
+}
+function subjectLibEntry(name){ return ensureSubjectsLib().find(s=> s.name === name) || null; }
+function subjectStructureOf(name){ const e = subjectLibEntry(name); return e && Array.isArray(e.structure) && e.structure.length ? e.structure : null; }
+function syncSubjectSelects(){
+  const lib = ensureSubjectsLib();
+  const names = [];
+  lib.forEach(s=>{ if(!names.includes(s.name)) names.push(s.name); });
+  BUILTIN_SUBJECTS.forEach(n=>{ if(!names.includes(n)) names.push(n); });
+  const sel = $('#cfg-subject');
+  if(sel){
+    const cur = sel.value;
+    sel.innerHTML = names.map(n=> '<option>' + escapeHtml(n) + '</option>').join('');
+    if(names.includes(cur)) sel.value = cur;
+  }
+  if(typeof BULK_SUBJECTS !== 'undefined') names.forEach(n=>{ if(!BULK_SUBJECTS.includes(n)) BULK_SUBJECTS.push(n); });
+}
+function localGenerateFromStructure(cfg, struct){
+  const rnd = (a,b)=> a + Math.floor(Math.random()*(b-a+1));
+  const banks = {
+    'اللغة العربية': ['اقرأ النص قراءة متأنية ثم أجب.','استخرج من النص مرادف كلمة واردة فيه وضدّ أخرى.','اشرح الكلمات التالية بجمل من إنشائك.','أعرب ما تحته خط في النص.','حوّل الجملة إلى صيغة أخرى مناسبة.','استخرج من النص فعلاً وفاعلاً وبيّن علامة الإعراب.'],
+    'الرياضيات': ['أنجز العمليات التالية: ' + rnd(120,900) + ' + ' + rnd(40,300) + ' ، ' + rnd(400,900) + ' − ' + rnd(50,200) + '.','رتّب الأعداد التالية من الأصغر إلى الأكبر.','لاحظ الشكل الهندسي ثم سمِّ عناصره واحسب المطلوب.','قارن بين الكسرين باستعمال الرمز المناسب.','حوّل القياسات التالية إلى الوحدة المطلوبة.'],
+    'اللغة الفرنسية': ['Lis le texte puis réponds aux questions.','Trouve dans le texte le synonyme et le contraire demandés.','Conjugue les verbes entre parenthèses au temps demandé.','Réponds par vrai ou faux et justifie.'],
+    'اللغة الإنجليزية': ['Read the text and answer the questions.','Find in the text the opposite of the given word.','Put the verbs in brackets in the correct form.','Answer with True or False and justify.'],
+    'التربية العلمية والتكنولوجية': ['اذكر عناصر الظاهرة المدروسة ووظيفة كل عنصر.','صنّف العناصر التالية مع التعليل.','فسّر الظاهرة الملاحظة في التجربة.'],
+    'التربية الإسلامية': ['اذكر ما تعلّمته حول الموضوع المدروس.','استخرج القيمة الأخلاقية من النص وعلّل.','بيّن الحكم أو السلوك الصحيح في الموقف التالي.'],
+    'التربية المدنية': ['عرّف بالمفهوم التالي.','اذكر واجبات المواطن في الموقف التالي.','فرّق بين المفهومين مع مثال.'],
+    'النشاط العلمي': ['لاحظ الشكل ثم سمِّ عناصره.','رتّب مراحل الظاهرة ترتيباً صحيحاً.','استنتج القاعدة العلمية من الملاحظة.']
+  };
+  const qs = banks[cfg.subject] || banks['اللغة العربية'];
+  const exercises = [], answerKey = [];
+  struct.forEach((part, idx)=>{
+    const isSit = /إدماجية|Production|production/.test(part.label);
+    const nq = Math.max(1, Math.min(8, +part.nq || 2));
+    const questions = [];
+    for(let k = 0; k < nq; k++) questions.push(isSit ? 'حرّر فقرة متماسكة توظّف فيها مكتسباتك حول الموضوع، مراعياً سلامة اللغة وتنظيم الأفكار.' : qs[(idx + k) % qs.length]);
+    exercises.push({ label: part.label, topic: isSit ? 'وضعية إدماجية' : 'حسب بنية المادة المعتمدة', points: +part.points || 0, intro: isSit ? 'سند: موقف من الحياة اليومية يوظّف فيه التلميذ مكتسباته.' : '', questions, tableData: null, svgDiagram: '' });
+    answerKey.push({ label: part.label, points: +part.points || 0, solution: 'حل نموذجي يضبطه الأستاذ وفق شبكة التقييم المعتمدة، مع مراعاة عناصر الإجابة الأساسية لكل سؤال.', criteria: isSit ? 'الملاءمة (40%)، سلامة التوظيف (30%)، الانسجام (20%)، الإتقان (10%).' : 'صحة الإجابة ودقّتها وسلامة اللغة وتنظيم الورقة.' });
+  });
+  return { title: cfg.evalType + ' في مادة ' + cfg.subject + ' — ' + cfg.term, exercises, answerKey, meta: { engine: 'local_fast', structure: true, generatedAt: new Date().toISOString() } };
+}
+/* محرر بنية المادة داخل مرحلة الإعداد */
+function renderStructEditor(){
+  const box = $('#struct-editor'); if(!box) return;
+  const sel = $('#cfg-subject'); const name = sel ? sel.value : '';
+  const entry = subjectLibEntry(name);
+  if(!entry){ box.innerHTML = ''; return; }
+  const total = entry.structure.reduce((a,s)=> a + (+s.points || 0), 0);
+  box.innerHTML = '<div class="surface2 rounded-xl p-3">' +
+    '<div class="flex items-center gap-2 flex-wrap mb-2"><b>بنية تمارين «' + escapeHtml(name) + '»</b>' +
+    '<span class="chip" style="' + (total === 10 ? 'border-color:var(--c-ok);color:var(--c-ok);' : 'border-color:var(--c-danger);color:var(--c-danger);') + '">المجموع: ' + total + ' / 10</span>' +
+    '<span class="muted text-sm">تُستعمل عند اختيار «حسب بنية المادة» في عدد التمارين — عدّل هنا أو من الإعدادات.</span></div>' +
+    entry.structure.map((s,i)=> '<div class="flex gap-2 flex-wrap items-end mb-2">' +
+      '<div style="flex:2;min-width:170px;"><label class="lbl">نوع / اسم الجزء</label><input class="inp" data-st-label="' + i + '" value="' + escapeHtml(s.label) + '"></div>' +
+      '<div style="width:100px;"><label class="lbl">النقاط</label><input class="inp" type="number" step="0.5" min="0" max="10" data-st-points="' + i + '" value="' + s.points + '"></div>' +
+      '<div style="width:100px;"><label class="lbl">عدد الأسئلة</label><input class="inp" type="number" min="1" max="8" data-st-nq="' + i + '" value="' + (s.nq || 2) + '"></div>' +
+      '<button type="button" class="btn btn-ghost" data-st-up="' + i + '" style="min-height:44px;">↑</button>' +
+      '<button type="button" class="btn btn-ghost" data-st-down="' + i + '" style="min-height:44px;">↓</button>' +
+      '<button type="button" class="btn btn-danger" data-st-del="' + i + '" style="min-height:44px;">حذف</button></div>').join('') +
+    '<div class="flex gap-2 flex-wrap"><button type="button" class="btn btn-soft" id="st-add" style="min-height:44px;">+ إضافة جزء / نوع تمرين آخر</button>' +
+    '<button type="button" class="btn btn-ghost" id="st-ai" style="min-height:44px;">✨ اقتراح بنية بالذكاء الاصطناعي</button></div></div>';
+  const upd = (i, key, val)=>{ entry.structure[i][key] = val; markDirty(); renderStructEditor(); };
+  box.querySelectorAll('[data-st-label]').forEach(inp=> inp.onchange = ()=> upd(+inp.dataset.stLabel, 'label', inp.value.trim() || inp.value));
+  box.querySelectorAll('[data-st-points]').forEach(inp=> inp.onchange = ()=> upd(+inp.dataset.stPoints, 'points', Math.max(0, Math.min(10, parseFloat(normalizeDigits(inp.value)) || 0))));
+  box.querySelectorAll('[data-st-nq]').forEach(inp=> inp.onchange = ()=> upd(+inp.dataset.stNq, 'nq', Math.max(1, Math.min(8, +inp.value || 1))));
+  box.querySelectorAll('[data-st-del]').forEach(b=> b.onclick = ()=>{ entry.structure.splice(+b.dataset.stDel, 1); markDirty(); renderStructEditor(); });
+  box.querySelectorAll('[data-st-up]').forEach(b=> b.onclick = ()=>{ const i = +b.dataset.stUp; if(i > 0){ const [x] = entry.structure.splice(i,1); entry.structure.splice(i-1,0,x); markDirty(); renderStructEditor(); } });
+  box.querySelectorAll('[data-st-down]').forEach(b=> b.onclick = ()=>{ const i = +b.dataset.stDown; if(i < entry.structure.length - 1){ const [x] = entry.structure.splice(i,1); entry.structure.splice(i+1,0,x); markDirty(); renderStructEditor(); } });
+  $('#st-add', box).onclick = ()=>{ entry.structure.push({ label:'جزء جديد', points:0, nq:2 }); markDirty(); renderStructEditor(); };
+  $('#st-ai', box).onclick = async ()=>{
+    if(!state.apiKey) return toast('اقتراح البنية بالذكاء يحتاج مفتاح Gemini — أو عدّل البنية يدوياً هنا.', {error:true});
+    try{
+      const { text } = await geminiCall([{ text: 'اقترح بنية امتحان مدرسي جزائري لمادة «' + name + '» مجموع نقاطها 10 تماماً، بأجزاء مثل أسئلة الفهم وأسئلة اللغة والوضعية الإدماجية عند الملاءمة. أعد JSON فقط: {"structure":[{"label":"...","points":3,"nq":4}]}' }], { json:true });
+      const parsed = parseGeminiJSON(text);
+      if(parsed.structure && parsed.structure.length){ entry.structure = parsed.structure.map(s=>({ label:String(s.label||'جزء'), points:+s.points||0, nq: Math.max(1, Math.min(8, +s.nq || 2)) })); markDirty(); renderStructEditor(); toast('طُبّقت البنية المقترحة — راجعها وعدّلها كما تشاء.'); }
+    }catch(e){ toast('تعذّر الاقتراح: ' + e.message, {error:true}); }
+  };
+}
+/* بطاقة المواد في الإعدادات */
+function renderSubjectsSettings(){
+  const card = $('#subjects-lib-card'); if(!card) return;
+  const lib = ensureSubjectsLib();
+  $('#subjects-lib-list', card).innerHTML = lib.map((s,i)=>{
+    const total = s.structure.reduce((a,x)=> a + (+x.points || 0), 0);
+    return '<div class="surface2 rounded-xl p-3 mb-2"><div class="flex items-center gap-2 flex-wrap"><b>' + escapeHtml(s.name) + '</b>' +
+      (s.custom ? '<span class="chip">مادة مضافة</span>' : '<span class="chip">أساسية</span>') +
+      '<span class="chip">المجموع ' + total + '/10</span>' +
+      '<span class="mr-auto flex gap-2"><button type="button" class="btn btn-soft" data-subj-edit="' + i + '" style="min-height:40px;">تحكم شامل (البنية والشروط)</button>' +
+      (s.custom ? '<button type="button" class="btn btn-danger" data-subj-del="' + i + '" style="min-height:40px;">حذف المادة</button>' : '') + '</span></div>' +
+      '<div class="muted text-sm mt-1">' + s.structure.map(x=> escapeHtml(x.label) + ' (' + x.points + 'ن)').join(' + ') + '</div>' +
+      (s.notes ? '<div class="muted text-sm">' + escapeHtml(s.notes) + '</div>' : '') + '</div>';
+  }).join('') || '<p class="muted text-sm">لا مواد بعد.</p>';
+  card.querySelectorAll('[data-subj-edit]').forEach(b=> b.onclick = ()=> openSubjectEditor(+b.dataset.subjEdit));
+  card.querySelectorAll('[data-subj-del]').forEach(b=> b.onclick = async ()=>{
+    const s = lib[+b.dataset.subjDel];
+    if(await confirmAction('حذف مادة', 'المادة «' + s.name + '» وبنية تمارينها', 'حذف المادة')){ lib.splice(+b.dataset.subjDel, 1); markDirty(); syncSubjectSelects(); renderSubjectsSettings(); renderStructEditor(); toast('حُذفت المادة «' + s.name + '».'); }
+  });
+}
+function openSubjectEditor(idx){
+  const lib = ensureSubjectsLib();
+  const isNew = idx === null || idx === undefined;
+  const entry = isNew ? { name:'', custom:true, notes:'', structure:[{label:'التمرين الأول', points:3, nq:3},{label:'التمرين الثاني', points:3, nq:3},{label:'الوضعية الإدماجية', points:4, nq:1}] } : JSON.parse(JSON.stringify(lib[idx]));
+  const rowsHTML = ()=> entry.structure.map((s,i)=> '<div class="flex gap-2 flex-wrap items-end mb-2">' +
+    '<div style="flex:2;min-width:160px;"><label class="lbl">نوع / اسم الجزء</label><input class="inp" data-se-label="' + i + '" value="' + escapeHtml(s.label) + '"></div>' +
+    '<div style="width:96px;"><label class="lbl">النقاط</label><input class="inp" type="number" step="0.5" min="0" max="10" data-se-points="' + i + '" value="' + s.points + '"></div>' +
+    '<div style="width:96px;"><label class="lbl">الأسئلة</label><input class="inp" type="number" min="1" max="8" data-se-nq="' + i + '" value="' + (s.nq || 2) + '"></div>' +
+    '<button type="button" class="btn btn-ghost" data-se-up="' + i + '" style="min-height:44px;">↑</button>' +
+    '<button type="button" class="btn btn-ghost" data-se-down="' + i + '" style="min-height:44px;">↓</button>' +
+    '<button type="button" class="btn btn-danger" data-se-del="' + i + '" style="min-height:44px;">حذف</button></div>').join('');
+  const bg = openModal('<div class="font-extrabold text-lg mb-2">' + (isNew ? '➕ إضافة مادة جديدة' : 'تحكم شامل — ' + escapeHtml(entry.name)) + '</div>' +
+    '<label class="lbl" for="se-name">اسم المادة</label><input class="inp" id="se-name" value="' + escapeHtml(entry.name) + '" placeholder="مثال: التربية الفنية والجمالية">' +
+    '<label class="lbl mt-3" for="se-notes">شروط المادة وملاحظاتها (توجّه التوليد والمراجعة)</label><textarea class="inp" id="se-notes" rows="2">' + escapeHtml(entry.notes || '') + '</textarea>' +
+    '<div class="font-extrabold mt-3 mb-1">بنية التمارين وأنواع الأسئلة</div><div id="se-rows">' + rowsHTML() + '</div>' +
+    '<button type="button" class="btn btn-soft" id="se-add-row" style="min-height:44px;">+ إضافة نوع تمرين / مقترح آخر</button>' +
+    '<div class="flex gap-2 mt-4 flex-wrap"><button class="btn btn-brand" id="se-save">حفظ المادة وبنيتها</button><button class="btn btn-ghost" id="se-close">إلغاء</button></div>', { wide:true });
+  const rerender = ()=>{ $('#se-rows', bg).innerHTML = rowsHTML(); bindRows(); };
+  const bindRows = ()=>{
+    bg.querySelectorAll('[data-se-label]').forEach(inp=> inp.onchange = ()=> entry.structure[+inp.dataset.seLabel].label = inp.value);
+    bg.querySelectorAll('[data-se-points]').forEach(inp=> inp.onchange = ()=> entry.structure[+inp.dataset.sePoints].points = Math.max(0, Math.min(10, parseFloat(normalizeDigits(inp.value)) || 0)));
+    bg.querySelectorAll('[data-se-nq]').forEach(inp=> inp.onchange = ()=> entry.structure[+inp.dataset.seNq].nq = Math.max(1, Math.min(8, +inp.value || 1)));
+    bg.querySelectorAll('[data-se-del]').forEach(b=> b.onclick = ()=>{ entry.structure.splice(+b.dataset.seDel, 1); rerender(); });
+    bg.querySelectorAll('[data-se-up]').forEach(b=> b.onclick = ()=>{ const i = +b.dataset.seUp; if(i > 0){ const [x] = entry.structure.splice(i,1); entry.structure.splice(i-1,0,x); rerender(); } });
+    bg.querySelectorAll('[data-se-down]').forEach(b=> b.onclick = ()=>{ const i = +b.dataset.seDown; if(i < entry.structure.length - 1){ const [x] = entry.structure.splice(i,1); entry.structure.splice(i+1,0,x); rerender(); } });
+  };
+  bindRows();
+  $('#se-add-row', bg).onclick = ()=>{ entry.structure.push({ label:'نوع تمرين جديد', points:0, nq:2 }); rerender(); };
+  $('#se-close', bg).onclick = closeModal;
+  $('#se-save', bg).onclick = ()=>{
+    entry.name = $('#se-name', bg).value.trim();
+    entry.notes = $('#se-notes', bg).value.trim();
+    if(!entry.name) return toast('اكتب اسم المادة.', {error:true});
+    if(!entry.structure.length) return toast('أضف نوع تمرين واحداً على الأقل.', {error:true});
+    if(isNew){ if(lib.some(s=> s.name === entry.name)) return toast('هذه المادة موجودة من قبل — عدّلها من قائمتها.', {error:true}); lib.push(entry); }
+    else lib[idx] = entry;
+    markDirty(); syncSubjectSelects(); renderSubjectsSettings(); renderStructEditor(); closeModal();
+    toast('حُفظت المادة «' + entry.name + '» وبنيتها — تُحفظ أيضاً في النسخة الاحتياطية.');
+  };
+}
+
+/* ---------- (2) المخططات والأشكال والخطوط داخل الورقة ---------- */
+function dgEsc(s){ return escapeHtml(String(s == null ? '' : s)); }
+function shapePoints(kind, w, h){
+  if(kind === 'star'){ const cx = w/2, cy = h/2, R = Math.min(w,h)/2 - 4, r = R * 0.45; let pts = []; for(let k = 0; k < 10; k++){ const ang = -Math.PI/2 + k * Math.PI/5, rad = k % 2 ? r : R; pts.push((cx + rad * Math.cos(ang)).toFixed(1) + ',' + (cy + rad * Math.sin(ang)).toFixed(1)); } return pts.join(' '); }
+  if(kind === 'diamond') return (w/2) + ',4 ' + (w-4) + ',' + (h/2) + ' ' + (w/2) + ',' + (h-4) + ' 4,' + (h/2);
+  if(kind === 'hexagon'){ const m = 8; return m + ',' + (h/2) + ' ' + (w*0.28) + ',4 ' + (w*0.72) + ',4 ' + (w-m) + ',' + (h/2) + ' ' + (w*0.72) + ',' + (h-4) + ' ' + (w*0.28) + ',' + (h-4); }
+  if(kind === 'triangle') return (w/2) + ',6 ' + (w-6) + ',' + (h-6) + ' 6,' + (h-6);
+  if(kind === 'arrowblock') return '6,' + (h*0.32) + ' ' + (w*0.62) + ',' + (h*0.32) + ' ' + (w*0.62) + ',6 ' + (w-4) + ',' + (h/2) + ' ' + (w*0.62) + ',' + (h-4) + ' ' + (w*0.62) + ',' + (h*0.68) + ' 6,' + (h*0.68);
+  return '';
+}
+function diagramSVG(d){
+  const c = d.color || '#146356';
+  const labels = (d.labels || []).filter(x=> String(x).trim() !== '');
+  const values = (d.values || []).map(v=> parseFloat(v) || 0);
+  if(d.kind === 'chart'){
+    if(d.sub === 'line' && labels.length){
+      const W = 340, H = 190, base = 155, max = Math.max(...values, 1), stepX = (W - 60) / Math.max(1, labels.length - 1);
+      let pts = values.map((v,i)=> (40 + i * stepX) + ',' + (base - (v / max) * (base - 25))).join(' ');
+      let inner = '<line x1="34" y1="' + base + '" x2="' + (W - 8) + '" y2="' + base + '" stroke="#333" stroke-width="1.5"/><line x1="34" y1="14" x2="34" y2="' + base + '" stroke="#333" stroke-width="1.5"/><polyline points="' + pts + '" fill="none" stroke="' + c + '" stroke-width="2.5"/>';
+      values.forEach((v,i)=>{ const x = 40 + i * stepX, y = base - (v / max) * (base - 25); inner += '<circle cx="' + x + '" cy="' + y + '" r="4" fill="' + c + '"/><text x="' + x + '" y="' + (y - 8) + '" text-anchor="middle" font-size="11" font-weight="bold">' + v + '</text><text x="' + x + '" y="' + (base + 16) + '" text-anchor="middle" font-size="10">' + dgEsc(labels[i]) + '</text>'; });
+      return '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" xmlns="http://www.w3.org/2000/svg">' + inner + '</svg>';
+    }
+    if(d.sub === 'pie' && labels.length){
+      const total = values.reduce((a,b)=> a + b, 0) || 1, cx = 90, cy = 90, r = 78;
+      const cols = ['#146356','#d9a036','#2563eb','#dc2626','#7c3aed','#0891b2','#65a30d','#db2777'];
+      let a0 = -Math.PI / 2, slices = '';
+      values.forEach((v,i)=>{ const a1 = a0 + (v / total) * Math.PI * 2; const x0 = cx + r * Math.cos(a0), y0 = cy + r * Math.sin(a0), x1 = cx + r * Math.cos(a1), y1 = cy + r * Math.sin(a1); const large = (a1 - a0) > Math.PI ? 1 : 0; slices += '<path d="M' + cx + ' ' + cy + ' L' + x0.toFixed(1) + ' ' + y0.toFixed(1) + ' A' + r + ' ' + r + ' 0 ' + large + ' 1 ' + x1.toFixed(1) + ' ' + y1.toFixed(1) + ' Z" fill="' + cols[i % cols.length] + '" stroke="#fff" stroke-width="1.5"/>'; a0 = a1; });
+      let legend = values.map((v,i)=> '<circle cx="196" cy="' + (30 + i * 22) + '" r="6" fill="' + ['#146356','#d9a036','#2563eb','#dc2626','#7c3aed','#0891b2','#65a30d','#db2777'][i % 8] + '"/><text x="208" y="' + (34 + i * 22) + '" font-size="11">' + dgEsc(labels[i]) + ': ' + v + '</text>').join('');
+      return '<svg viewBox="0 0 320 180" width="320" xmlns="http://www.w3.org/2000/svg">' + slices + legend + '</svg>';
+    }
+    return barChartSVG(labels.length ? labels : ['أ','ب','ج'], values.length ? values : [3,5,2]);
+  }
+  if(d.kind === 'shape'){
+    const W = 200, H = 140;
+    if(d.sub === 'rect') return '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="14" width="172" height="112" fill="' + c + '22" stroke="' + c + '" stroke-width="2.5"/></svg>';
+    if(d.sub === 'circle') return '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" xmlns="http://www.w3.org/2000/svg"><circle cx="100" cy="70" r="56" fill="' + c + '22" stroke="' + c + '" stroke-width="2.5"/></svg>';
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" xmlns="http://www.w3.org/2000/svg"><polygon points="' + shapePoints(d.sub, W, H) + '" fill="' + c + '22" stroke="' + c + '" stroke-width="2.5" stroke-linejoin="round"/></svg>';
+  }
+  if(d.kind === 'line'){
+    if(d.sub === 'vline') return '<svg viewBox="0 0 60 170" width="60" xmlns="http://www.w3.org/2000/svg"><line x1="30" y1="8" x2="30" y2="162" stroke="' + c + '" stroke-width="2.5"/></svg>';
+    if(d.sub === 'vlineArrow') return '<svg viewBox="0 0 60 170" width="60" xmlns="http://www.w3.org/2000/svg"><line x1="30" y1="16" x2="30" y2="150" stroke="' + c + '" stroke-width="2.5"/><polygon points="30,2 22,16 38,16" fill="' + c + '"/><polygon points="30,168 22,154 38,154" fill="' + c + '"/></svg>';
+    const W = 330, H = 64;
+    if(d.sub === 'slantUp') return '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" xmlns="http://www.w3.org/2000/svg"><line x1="10" y1="54" x2="320" y2="10" stroke="' + c + '" stroke-width="2.5"/></svg>';
+    if(d.sub === 'slantDown') return '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" xmlns="http://www.w3.org/2000/svg"><line x1="10" y1="10" x2="320" y2="54" stroke="' + c + '" stroke-width="2.5"/></svg>';
+    if(d.sub === 'doubleArrow') return '<svg viewBox="0 0 ' + W + ' 30" width="' + W + '" xmlns="http://www.w3.org/2000/svg"><line x1="16" y1="15" x2="314" y2="15" stroke="' + c + '" stroke-width="2.5"/><polygon points="2,15 16,7 16,23" fill="' + c + '"/><polygon points="328,15 314,7 314,23" fill="' + c + '"/></svg>';
+    if(d.sub === 'arrow') return '<svg viewBox="0 0 ' + W + ' 30" width="' + W + '" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="15" x2="306" y2="15" stroke="' + c + '" stroke-width="2.5"/><polygon points="306,6 324,15 306,24" fill="' + c + '"/></svg>';
+    return '<svg viewBox="0 0 ' + W + ' 30" width="' + W + '" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="15" x2="322" y2="15" stroke="' + c + '" stroke-width="2.5"/></svg>';
+  }
+  if(d.kind === 'smartart'){
+    const items = labels.length ? labels : ['عنصر 1','عنصر 2','عنصر 3'];
+    if(d.sub === 'hierarchy'){
+      const W = 420, bw = Math.min(120, (W - 20) / Math.max(1, items.length - 1) - 8), kids = items.slice(1);
+      let s = '<rect x="' + (W/2 - 60) + '" y="6" width="120" height="34" rx="7" fill="' + c + '"/><text x="' + (W/2) + '" y="28" text-anchor="middle" font-size="12" fill="#fff" font-weight="bold">' + dgEsc(items[0]) + '</text>';
+      if(kids.length){ s += '<line x1="' + (W/2) + '" y1="40" x2="' + (W/2) + '" y2="54" stroke="' + c + '" stroke-width="2"/>'; const span = (kids.length - 1) * (bw + 10); const x0 = W/2 - span/2; s += '<line x1="' + (x0 + bw/2) + '" y1="54" x2="' + (x0 + span + bw/2) + '" y2="54" stroke="' + c + '" stroke-width="2"/>';
+        kids.forEach((t,i)=>{ const x = x0 + i * (bw + 10); s += '<line x1="' + (x + bw/2) + '" y1="54" x2="' + (x + bw/2) + '" y2="66" stroke="' + c + '" stroke-width="2"/><rect x="' + x + '" y="66" width="' + bw + '" height="32" rx="7" fill="' + c + '2e" stroke="' + c + '" stroke-width="1.5"/><text x="' + (x + bw/2) + '" y="86" text-anchor="middle" font-size="11">' + dgEsc(t) + '</text>'; }); }
+      return '<svg viewBox="0 0 ' + W + ' 106" width="' + W + '" xmlns="http://www.w3.org/2000/svg">' + s + '</svg>';
+    }
+    if(d.sub === 'cycle'){
+      const n = items.length, cx = 130, cy = 100, R = 62;
+      let s = '';
+      items.forEach((t,i)=>{ const ang = -Math.PI/2 + i * 2 * Math.PI / n, x = cx + R * Math.cos(ang), y = cy + R * Math.sin(ang); s += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="27" fill="' + c + '2e" stroke="' + c + '" stroke-width="2"/><text x="' + x.toFixed(1) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="middle" font-size="10.5">' + dgEsc(t) + '</text>'; });
+      return '<svg viewBox="0 0 260 200" width="260" xmlns="http://www.w3.org/2000/svg">' + s + '</svg>';
+    }
+    if(d.sub === 'process'){
+      const W = Math.max(300, items.length * 128), bw = 112, rtl = d.dir !== 'ltr';
+      let s = '';
+      items.forEach((t,i)=>{ const x = rtl ? W - 10 - bw - i * (bw + 14) : 10 + i * (bw + 14); s += '<rect x="' + x + '" y="16" width="' + bw + '" height="38" rx="8" fill="' + c + '2e" stroke="' + c + '" stroke-width="1.8"/><text x="' + (x + bw/2) + '" y="39" text-anchor="middle" font-size="11.5" font-weight="bold">' + dgEsc(t) + '</text>'; if(i < items.length - 1){ const ax = rtl ? x - 12 : x + bw + 2; s += '<text x="' + ax + '" y="41" font-size="15" fill="' + c + '">' + (rtl ? '◀' : '▶') + '</text>'; } });
+      return '<svg viewBox="0 0 ' + W + ' 70" width="' + W + '" xmlns="http://www.w3.org/2000/svg">' + s + '</svg>';
+    }
+    const W = 300; let s = '';
+    items.forEach((t,i)=>{ s += '<rect x="30" y="' + (8 + i * 44) + '" width="240" height="36" rx="9" fill="' + c + '2e" stroke="' + c + '" stroke-width="1.8"/><text x="150" y="' + (31 + i * 44) + '" text-anchor="middle" font-size="12" font-weight="bold">' + dgEsc(t) + '</text>'; });
+    return '<svg viewBox="0 0 ' + W + ' ' + (items.length * 44 + 8) + '" width="' + W + '" xmlns="http://www.w3.org/2000/svg">' + s + '</svg>';
+  }
+  return '';
+}
+function exDiagramsHTML(ex, i){
+  return ex.diagrams.map((d, di)=> '<div class="dg-wrap" dir="' + (d.dir === 'ltr' ? 'ltr' : 'rtl') + '">' +
+    '<div class="dg-bar no-print">' +
+    '<button type="button" class="ex-tool-btn" data-dact="edit" data-i="' + i + '" data-di="' + di + '">✏️ تحرير البيانات</button>' +
+    '<button type="button" class="ex-tool-btn" data-dact="dir" data-i="' + i + '" data-di="' + di + '">⇄ ' + (d.dir === 'ltr' ? 'LTR' : 'RTL') + '</button>' +
+    '<button type="button" class="ex-tool-btn" data-dact="up" data-i="' + i + '" data-di="' + di + '">↑ نقل</button>' +
+    '<button type="button" class="ex-tool-btn" data-dact="down" data-i="' + i + '" data-di="' + di + '">↓ نقل</button>' +
+    '<button type="button" class="ex-tool-btn" data-dact="dup" data-i="' + i + '" data-di="' + di + '">⧉ حقن نسخة</button>' +
+    '<button type="button" class="ex-tool-btn ex-tool-btn-del" data-dact="del" data-i="' + i + '" data-di="' + di + '">✕ فك الحقن (حذف)</button></div>' +
+    (d.title ? '<div style="font-weight:800;font-size:.92em;">' + dgEsc(d.title) + '</div>' : '') +
+    '<div class="dg-svgbox">' + diagramSVG(d) + '</div></div>').join('');
+}
+function addDiagramToExercise(d){
+  const ex = targetExercise();
+  if(!ex) return toast('ولّد امتحاناً وحدّد تمريناً أولاً.', {error:true});
+  pushUndo();
+  ex.diagrams = ex.diagrams || [];
+  ex.diagrams.push(d);
+  markDirty(); renderPaper();
+  toast('حُقن العنصر في «' + plainTextOf(ex.label) + '» — حرّكه أو بدّل اتجاهه أو فكّ حقنه من شريطه.');
+}
+function openDiagramInsert(kind){
+  const ex = targetExercise();
+  if(!ex) return toast('ولّد امتحاناً وحدّد تمريناً أولاً.', {error:true});
+  let title = '', body = '';
+  if(kind === 'line'){ title = '↗ خطوط وأسهم (مثل Word)'; body = '<label class="lbl" for="dg-sub">نوع الخط / السهم</label><select class="inp" id="dg-sub"><option value="hline">خط أفقي</option><option value="arrow">سهم أفقي</option><option value="doubleArrow">سهم مزدوج الاتجاه</option><option value="slantUp">خط مائل لأعلى (يميناً)</option><option value="slantDown">خط مائل لأسفل (شمالاً)</option><option value="vline">خط عمودي</option><option value="vlineArrow">سهم عمودي مزدوج</option></select>'; }
+  if(kind === 'shape'){ title = '⬟ أشكال Word الجاهزة'; body = '<label class="lbl" for="dg-sub">الشكل</label><select class="inp" id="dg-sub"><option value="rect">مستطيل</option><option value="circle">دائرة / بيضاوي</option><option value="triangle">مثلث</option><option value="star">نجمة</option><option value="diamond">معيّن</option><option value="hexagon">سداسي</option><option value="arrowblock">سهم كتلي</option></select>'; }
+  if(kind === 'smartart'){ title = '🧠 SmartArt — مخططات جاهزة قابلة للتحرير'; body = '<label class="lbl" for="dg-sub">نوع المخطط</label><select class="inp" id="dg-sub"><option value="hierarchy">هرمي / تنظيمي</option><option value="process">عملية (خطوات متتابعة)</option><option value="cycle">دائري</option><option value="list">قائمة</option></select><label class="lbl mt-3" for="dg-labels">العناصر (عنصر في كل سطر — في الهرمي: الأول هو الجذر)</label><textarea class="inp" id="dg-labels" rows="4">المدير\nالأستاذ\nالتلاميذ</textarea>'; }
+  if(kind === 'chart'){ title = '📈 Chart — رسم بياني ببيانات قابلة للتحرير'; body = '<label class="lbl" for="dg-sub">نوع الرسم</label><select class="inp" id="dg-sub"><option value="bar">أعمدة</option><option value="line">خطي</option><option value="pie">دائري</option></select><label class="lbl mt-3" for="dg-labels">العناوين (افصل بفاصلة)</label><input class="inp" id="dg-labels" value="الأحد,الاثنين,الثلاثاء,الأربعاء"><label class="lbl mt-3" for="dg-values">القيم (افصل بفاصلة)</label><input class="inp" id="dg-values" value="12,19,8,15">'; }
+  const bg = openModal('<div class="font-extrabold text-lg mb-2">' + title + '</div>' + body +
+    '<label class="lbl mt-3" for="dg-title">عنوان اختياري فوق العنصر</label><input class="inp" id="dg-title">' +
+    '<div class="grid grid-cols-2 gap-2 mt-3"><div><label class="lbl" for="dg-color">اللون</label><input type="color" class="inp" id="dg-color" value="#146356" style="padding:.2rem;"></div>' +
+    '<div><label class="lbl" for="dg-dir">الاتجاه</label><select class="inp" id="dg-dir"><option value="rtl">RTL (عربي)</option><option value="ltr">LTR</option></select></div></div>' +
+    '<div class="flex gap-2 mt-4"><button class="btn btn-brand" id="dg-go">حقن في التمرين المحدد</button><button class="btn btn-ghost" id="dg-close">إلغاء</button></div>');
+  $('#dg-close', bg).onclick = closeModal;
+  $('#dg-go', bg).onclick = ()=>{
+    const d = { kind, sub: $('#dg-sub', bg).value, title: $('#dg-title', bg).value.trim(), color: $('#dg-color', bg).value, dir: $('#dg-dir', bg).value, labels: [], values: [] };
+    const lb = $('#dg-labels', bg);
+    if(lb) d.labels = (kind === 'smartart' ? lb.value.split('\n') : lb.value.split(/[,،]/)).map(s=> s.trim()).filter(Boolean);
+    const vl = $('#dg-values', bg);
+    if(vl) d.values = vl.value.split(/[,،]/).map(s=> parseFloat(normalizeDigits(s))).filter(v=> !isNaN(v));
+    if(kind === 'chart' && d.labels.length !== d.values.length) return toast('عدد العناوين يجب أن يساوي عدد القيم.', {error:true});
+    closeModal(); addDiagramToExercise(d);
+  };
+}
+function openDiagramEditor(i, di){
+  const ex = state.exam.data.exercises[i]; const d = ex.diagrams[di]; if(!d) return;
+  const needsData = d.kind === 'chart' || d.kind === 'smartart';
+  const bg = openModal('<div class="font-extrabold text-lg mb-2">✏️ تحرير العنصر المحقون</div>' +
+    '<label class="lbl" for="de-title">العنوان</label><input class="inp" id="de-title" value="' + dgEsc(d.title || '') + '">' +
+    (needsData ? '<label class="lbl mt-3" for="de-labels">' + (d.kind === 'chart' ? 'العناوين (افصل بفاصلة)' : 'العناصر (عنصر في كل سطر)') + '</label><textarea class="inp" id="de-labels" rows="4">' + dgEsc((d.labels || []).join(d.kind === 'chart' ? ',' : '\n')) + '</textarea>' : '') +
+    (d.kind === 'chart' ? '<label class="lbl mt-3" for="de-values">القيم (افصل بفاصلة)</label><input class="inp" id="de-values" value="' + dgEsc((d.values || []).join(',')) + '">' : '') +
+    '<div class="grid grid-cols-2 gap-2 mt-3"><div><label class="lbl" for="de-color">اللون</label><input type="color" class="inp" id="de-color" value="' + (d.color || '#146356') + '" style="padding:.2rem;"></div>' +
+    '<div><label class="lbl" for="de-dir">الاتجاه</label><select class="inp" id="de-dir"><option value="rtl"' + (d.dir !== 'ltr' ? ' selected' : '') + '>RTL</option><option value="ltr"' + (d.dir === 'ltr' ? ' selected' : '') + '>LTR</option></select></div></div>' +
+    '<div class="flex gap-2 mt-4"><button class="btn btn-brand" id="de-save">حفظ التعديل</button><button class="btn btn-ghost" id="de-close">إلغاء</button></div>');
+  $('#de-close', bg).onclick = closeModal;
+  $('#de-save', bg).onclick = ()=>{
+    pushUndo();
+    d.title = $('#de-title', bg).value.trim(); d.color = $('#de-color', bg).value; d.dir = $('#de-dir', bg).value;
+    const lb = $('#de-labels', bg); if(lb) d.labels = lb.value.split(d.kind === 'chart' ? /[,،]/ : '\n').map(s=> s.trim()).filter(Boolean);
+    const vl = $('#de-values', bg); if(vl) d.values = vl.value.split(/[,،]/).map(s=> parseFloat(normalizeDigits(s))).filter(v=> !isNaN(v));
+    markDirty(); renderPaper(); closeModal(); toast('حُفظ تعديل العنصر.');
+  };
+}
+/* ---------- (3) حدود الجدول المتقدمة والدمج والتقسيم ---------- */
+function openTableBordersModal(i){
+  const ex = state.exam.data.exercises[i]; if(!ex || !ex.tableData) return;
+  ex.tableStyle = ex.tableStyle || { top:true, bottom:true, right:true, left:true, inner:true, width:'1px', color:'#999999', slant:0, dir:'rtl' };
+  const ts = ex.tableStyle;
+  const cellOpts = []; ex.tableData.forEach((row, ri)=> row.forEach((c, ci)=> cellOpts.push('<option value="' + ri + ',' + ci + '">صف ' + (ri+1) + ' — عمود ' + (ci+1) + (c ? ': ' + dgEsc(String(c).slice(0,18)) : '') + '</option>')));
+  const chk = (k, lbl)=> '<label class="flex items-center gap-2" style="min-height:44px;"><input type="checkbox" id="tb-' + k + '"' + (ts[k] !== false ? ' checked' : '') + ' style="width:20px;height:20px;"> ' + lbl + '</label>';
+  const bg = openModal('<div class="font-extrabold text-lg mb-2">▦ حدود الجدول المتقدمة — مثل Microsoft Word</div>' +
+    '<div class="grid grid-cols-2 gap-2">' + chk('top','الحد العلوي') + chk('bottom','الحد السفلي') + chk('right','الحد الأيمن') + chk('left','الحد الأيسر') + chk('inner','الحدود الداخلية (صفوف وأعمدة)') + '</div>' +
+    '<div class="grid grid-cols-3 gap-2 mt-2"><div><label class="lbl" for="tb-width">سماكة الحدود</label><select class="inp" id="tb-width"><option value="1px">رفيعة 1</option><option value="2px">متوسطة 2</option><option value="3px">سميكة 3</option></select></div>' +
+    '<div><label class="lbl" for="tb-color">لون الحدود</label><input type="color" class="inp" id="tb-color" value="' + (ts.color || '#999999') + '" style="padding:.2rem;"></div>' +
+    '<div><label class="lbl" for="tb-slant">ميلان الجدول</label><select class="inp" id="tb-slant"><option value="0">دون ميلان</option><option value="-4">ميلان شمالاً</option><option value="4">ميلان يميناً</option><option value="-8">ميلان شمالاً قوي</option><option value="8">ميلان يميناً قوي</option></select></div></div>' +
+    '<div class="mt-2"><label class="lbl" for="tb-dir">اتجاه الجدول</label><select class="inp" id="tb-dir"><option value="rtl">RTL (عربي)</option><option value="ltr">LTR</option></select></div>' +
+    '<hr class="line my-3"><div class="font-extrabold mb-1">دمج الخلايا وتقسيمها</div>' +
+    '<div class="flex gap-2 flex-wrap items-end"><div style="flex:1;min-width:150px;"><label class="lbl" for="tb-cell-a">الخلية الأولى</label><select class="inp" id="tb-cell-a">' + cellOpts.join('') + '</select></div>' +
+    '<div style="flex:1;min-width:150px;"><label class="lbl" for="tb-cell-b">الخلية المجاورة (نفس الصف)</label><select class="inp" id="tb-cell-b">' + cellOpts.join('') + '</select></div>' +
+    '<button type="button" class="btn btn-soft" id="tb-merge" style="min-height:44px;">دمج</button>' +
+    '<button type="button" class="btn btn-ghost" id="tb-split" style="min-height:44px;">تقسيم الخلية الأولى إن كانت مدمجة</button></div>' +
+    '<div class="flex gap-2 mt-4"><button class="btn btn-brand" id="tb-save">تطبيق الحدود والميلان</button><button class="btn btn-ghost" id="tb-close">إغلاق</button></div>', { wide:true });
+  $('#tb-width', bg).value = ts.width || '1px'; $('#tb-slant', bg).value = String(ts.slant || 0); $('#tb-dir', bg).value = ts.dir || 'rtl';
+  $('#tb-close', bg).onclick = closeModal;
+  $('#tb-save', bg).onclick = ()=>{
+    pushUndo();
+    ['top','bottom','right','left','inner'].forEach(k=> ts[k] = $('#tb-' + k, bg).checked);
+    ts.width = $('#tb-width', bg).value; ts.color = $('#tb-color', bg).value; ts.slant = +$('#tb-slant', bg).value; ts.dir = $('#tb-dir', bg).value;
+    markDirty(); renderPaper(); closeModal(); toast('طُبّقت خصائص حدود الجدول.');
+  };
+  $('#tb-merge', bg).onclick = ()=>{
+    const [r1, c1] = $('#tb-cell-a', bg).value.split(',').map(Number), [r2, c2] = $('#tb-cell-b', bg).value.split(',').map(Number);
+    if(r1 !== r2 || Math.abs(c1 - c2) !== 1) return toast('الدمج يتطلب خليتين متجاورتين في الصف نفسه.', {error:true});
+    const lo = Math.min(c1, c2), hi = Math.max(c1, c2);
+    pushUndo();
+    ex.tableMerges = ex.tableMerges || {}; ex.tableHidden = ex.tableHidden || [];
+    ex.tableMerges[r1 + ',' + lo] = (ex.tableMerges[r1 + ',' + lo] || 1) + 1;
+    if(!ex.tableHidden.includes(r1 + ',' + hi)) ex.tableHidden.push(r1 + ',' + hi);
+    const t = (ex.tableData[r1][lo] + ' ' + ex.tableData[r1][hi]).trim();
+    ex.tableData[r1][lo] = t; ex.tableData[r1][hi] = '';
+    markDirty(); renderPaper(); closeModal(); toast('دُمجت الخليتان.');
+  };
+  $('#tb-split', bg).onclick = ()=>{
+    const [r1, c1] = $('#tb-cell-a', bg).value.split(',').map(Number);
+    if(!ex.tableMerges || !ex.tableMerges[r1 + ',' + c1]) return toast('الخلية المحددة ليست مدمجة.', {error:true});
+    pushUndo();
+    const span = ex.tableMerges[r1 + ',' + c1];
+    ex.tableHidden = (ex.tableHidden || []).filter(h=>{ const [hr, hc] = h.split(',').map(Number); return !(hr === r1 && hc > c1 && hc < c1 + span); });
+    delete ex.tableMerges[r1 + ',' + c1];
+    markDirty(); renderPaper(); closeModal(); toast('قُسّمت الخلية المدمجة.');
+  };
+}
+/* ---------- (4) العلامة المائية ---------- */
+function openWatermarkModal(){
+  if(!state.exam) return toast('ولّد امتحاناً أولاً.', {error:true});
+  const p = state.exam.paper; p.watermark = p.watermark || { mode:'text', text:'', img:'', opacity:0.14, size:64, rotate:-24 };
+  const w = p.watermark;
+  const bg = openModal('<div class="font-extrabold text-lg mb-2">💧 العلامة المائية خلف الكتابة</div>' +
+    '<label class="lbl" for="wm-mode">النوع</label><select class="inp" id="wm-mode"><option value="text">نص</option><option value="image">صورة / شعار</option></select>' +
+    '<label class="lbl mt-3" for="wm-text">نص العلامة (اتركه فارغاً لاستعمال اسم المدرسة)</label><input class="inp" id="wm-text" value="' + dgEsc(w.text || '') + '" placeholder="مثال: مدرسة 08 ماي 45">' +
+    '<label class="lbl mt-3" for="wm-file">صورة العلامة</label><input type="file" class="inp" id="wm-file" accept="image/*" style="padding-top:.6rem;">' +
+    '<div class="grid grid-cols-3 gap-2 mt-3"><div><label class="lbl" for="wm-opacity">الشفافية</label><input class="inp" type="number" id="wm-opacity" step="0.02" min="0.04" max="0.6" value="' + (w.opacity != null ? w.opacity : 0.14) + '"></div>' +
+    '<div><label class="lbl" for="wm-size">حجم النص</label><input class="inp" type="number" id="wm-size" min="24" max="140" value="' + (w.size || 64) + '"></div>' +
+    '<div><label class="lbl" for="wm-rotate">الميلان (درجة)</label><input class="inp" type="number" id="wm-rotate" min="-60" max="60" value="' + (w.rotate != null ? w.rotate : -24) + '"></div></div>' +
+    '<div class="flex gap-2 mt-4 flex-wrap"><button class="btn btn-brand" id="wm-apply">تطبيق وتفعيل</button><button class="btn btn-danger" id="wm-del">حذف العلامة</button><button class="btn btn-ghost" id="wm-close">إغلاق</button></div>');
+  $('#wm-mode', bg).value = w.mode || 'text';
+  $('#wm-close', bg).onclick = closeModal;
+  $('#wm-file', bg).onchange = e=>{ const f = e.target.files[0]; if(!f) return; const r = new FileReader(); r.onload = ()=>{ w.img = String(r.result); w.mode = 'image'; $('#wm-mode', bg).value = 'image'; toast('حُمّلت صورة العلامة — اضغط «تطبيق وتفعيل».'); }; r.readAsDataURL(f); };
+  $('#wm-apply', bg).onclick = ()=>{
+    w.mode = $('#wm-mode', bg).value; w.text = $('#wm-text', bg).value.trim();
+    w.opacity = Math.max(0.04, Math.min(0.6, parseFloat($('#wm-opacity', bg).value) || 0.14));
+    w.size = Math.max(24, Math.min(140, +$('#wm-size', bg).value || 64));
+    w.rotate = Math.max(-60, Math.min(60, +$('#wm-rotate', bg).value || 0));
+    p.wm = true; const cb = $('#paper-wm'); if(cb) cb.checked = true;
+    markDirty(); renderPaper(); closeModal(); toast('فُعّلت العلامة المائية خلف الكتابة (لا تُطبع).');
+  };
+  $('#wm-del', bg).onclick = ()=>{ p.wm = false; w.text = ''; w.img = ''; const cb = $('#paper-wm'); if(cb) cb.checked = false; markDirty(); renderPaper(); closeModal(); toast('حُذفت العلامة المائية.'); };
+}
+/* ---------- (5) محرر الترويسة الرسمية ---------- */
+function openHeaderEditor(){
+  if(!state.exam) return toast('ولّد امتحاناً أولاً.', {error:true});
+  const p = state.exam.paper; const H = p.header;
+  const alignSel = (k)=> '<select class="inp" id="he-al-' + k + '"><option value="right">يمين</option><option value="center">وسط</option><option value="left">يسار</option></select>';
+  const row = (k, lbl)=> '<div class="flex gap-2 flex-wrap items-end mb-2"><div style="flex:2;min-width:200px;"><label class="lbl">' + lbl + '</label><input class="inp" id="he-tx-' + k + '" value="' + dgEsc(H[k].text || '') + '"></div><div style="width:130px;"><label class="lbl">الموضع</label>' + alignSel(k) + '</div></div>';
+  const bg = openModal('<div class="font-extrabold text-lg mb-2">🏛️ الترويسة الرسمية — تحكم شامل في النصوص والمواضع</div>' +
+    row('l1','السطر الأول (الأعلى)') + row('l2','السطر الثاني (أسفله)') +
+    row('l3r','السطر الثالث — الجهة الأولى (افتراضياً يمين: المديرية)') + row('l3l','السطر الثالث — الجهة المقابلة (افتراضياً يسار: السنة الدراسية)') +
+    row('l4r','السطر الرابع — الجهة الأولى (افتراضياً يمين: المدرسة)') + row('l4l','السطر الرابع — الجهة المقابلة (افتراضياً يسار: المدة)') +
+    '<div class="flex gap-2 flex-wrap items-end mb-2"><div style="flex:2;min-width:200px;"><label class="lbl">سطر الفصل والمادة والمستوى: «الفصل … في مادة … — المستوى: …» (يُملأ آلياً من إعدادات الامتحان)</label></div><div style="width:130px;"><label class="lbl">الموضع</label>' + alignSel('termLine') + '</div></div>' +
+    '<div class="flex gap-2 mt-4 flex-wrap"><button class="btn btn-brand" id="he-save">تطبيق الترويسة</button><button class="btn btn-ghost" id="he-reset">استعادة الترويسة الرسمية الافتراضية</button><button class="btn btn-ghost" id="he-close">إغلاق</button></div>', { wide:true });
+  ['l1','l2','l3r','l3l','l4r','l4l','termLine'].forEach(k=>{ const s = $('#he-al-' + k, bg); if(s) s.value = H[k].align || 'right'; });
+  $('#he-close', bg).onclick = closeModal;
+  $('#he-reset', bg).onclick = ()=>{ p.header = defaultPaperHeader(state.exam.config, p); markDirty(); renderPaper(); closeModal(); toast('استُعيدت الترويسة الرسمية الافتراضية بالمواضع المطلوبة.'); };
+  $('#he-save', bg).onclick = ()=>{
+    ['l1','l2','l3r','l3l','l4r','l4l'].forEach(k=>{ H[k].text = $('#he-tx-' + k, bg).value; H[k].align = $('#he-al-' + k, bg).value; });
+    H.termLine.align = $('#he-al-termLine', bg).value;
+    markDirty(); renderPaper(); closeModal(); toast('طُبّقت الترويسة — تُحفظ مع هذا الامتحان.');
+  };
+}
+
+/* ---------- (6) وكلاء الذكاء المتخصصون: اقتراح «من... إلى...» ثم تنفيذ بعد الموافقة ---------- */
+function agentLogPush(agent, desc){
+  state.agentLog = Array.isArray(state.agentLog) ? state.agentLog : [];
+  state.agentLog.unshift({ at: new Date().toISOString(), agent, desc });
+  state.agentLog = state.agentLog.slice(0, 40);
+  markDirty();
+}
+function renderProposals(box, proposals, agentName){
+  if(!proposals.length){ box.innerHTML = '<p class="muted text-sm">لا مقترحات — كل شيء سليم حسب الفحص الحالي.</p>'; return; }
+  box.innerHTML = '<div class="font-extrabold mb-2">مقترحات الوكيل — راجع «من ← إلى» ثم وافق على التطبيق:</div>' +
+    proposals.map((p, i)=> '<div class="prop-row"><input type="checkbox" data-prop="' + i + '" checked style="width:20px;height:20px;margin-top:4px;"><div style="flex:1;"><div class="font-bold text-sm">' + dgEsc(p.label) + '</div>' +
+      '<div class="text-sm"><span class="prop-from">من: ' + dgEsc(p.from || '—') + '</span><br><span class="prop-to">إلى: ' + dgEsc(p.to || '—') + '</span></div></div></div>').join('') +
+    '<button type="button" class="btn btn-brand" id="props-apply" style="min-height:44px;">✔ تطبيق المعتمد عليه</button>';
+  $('#props-apply', box).onclick = ()=>{
+    const chosen = Array.from(box.querySelectorAll('[data-prop]')).filter(c=> c.checked).map(c=> proposals[+c.dataset.prop]);
+    if(!chosen.length) return toast('حدّد مقترحاً واحداً على الأقل.', {error:true});
+    chosen.forEach(p=>{ try{ p.apply(); }catch(e){} });
+    agentLogPush(agentName, 'طُبّق ' + chosen.length + ' مقترحاً: ' + chosen.map(p=> p.label).join('؛ '));
+    if(state.exam) renderPaper();
+    renderCertSafe();
+    box.innerHTML = '<p class="text-sm" style="color:var(--c-ok);font-weight:700;">✔ طُبّقت المقترحات المعتمدة وحُفظت آلياً — وسُجّلت في سجل الوكلاء. يمكنك التراجع من شريط الاستوديو (↩ تراجع).</p>';
+    toast('نفّذ الوكيل المقترحات المعتمدة بنجاح.');
+  };
+}
+function renderCertSafe(){ try{ if($('#cert-page')) renderCert(); }catch(e){} }
+async function agentReviewProposals(){
+  const out = [];
+  if(!state.exam) return out;
+  const d = state.exam.data, total = examTotal(d);
+  if(total !== 10) out.push({ label:'ضبط مجموع النقاط على 10', from: fmt(total,1) + ' / 10', to:'10 / 10 بتوزيع الفرق على أكبر تمرين', apply(){ const diff = 10 - examTotal(state.exam.data); const exs = state.exam.data.exercises; let bi = 0; exs.forEach((e,i)=>{ if((e.points||0) > (exs[bi].points||0)) bi = i; }); pushUndo(); exs[bi].points = Math.max(0, (exs[bi].points||0) + diff); const ak = state.exam.data.answerKey[bi]; if(ak) ak.points = exs[bi].points; markDirty(); } });
+  d.exercises.forEach((ex, i)=>{
+    if(!(ex.questions || []).length) out.push({ label:'تمرين بلا أسئلة: ' + plainTextOf(ex.label), from:'0 سؤال', to:'إضافة سؤال مقترح قابل للتحرير', apply(){ pushUndo(); ex.questions = ['سؤال مقترح — حرّره هنا بما يناسب الدرس.']; markDirty(); } });
+    const ak = (d.answerKey || [])[i];
+    if(ak && !String(ak.criteria || '').trim()) out.push({ label:'معايير تصحيح فارغة: ' + plainTextOf(ex.label), from:'(فارغة)', to:'معايير افتراضية: صحة الإجابة ودقّتها وسلامة اللغة', apply(){ pushUndo(); ak.criteria = 'صحة الإجابة ودقّتها، وسلامة اللغة وتنظيم الورقة.'; markDirty(); } });
+  });
+  if(state.apiKey){
+    try{
+      const { text } = await geminiCall([{ text: 'راجع هذا الامتحان المدرسي الجزائري مهنياً واقترح تحسينات دقيقة قابلة للتطبيق على الأسئلة فقط. الامتحان: ' + JSON.stringify(d.exercises.map(e=>({ label: plainTextOf(e.label), questions: e.questions }))) + '\nأعد JSON فقط: {"fixes":[{"ex":0,"q":0,"to":"الصياغة المحسّنة للسؤال"}]} — بحد أقصى 4 تحسينات، وحافظ على المعنى والأرقام.' }], { json:true });
+      const parsed = parseGeminiJSON(text);
+      (parsed.fixes || []).forEach(f=>{
+        const ex = d.exercises[f.ex]; if(!ex || !ex.questions || ex.questions[f.q] === undefined) return;
+        const fromTxt = plainTextOf(ex.questions[f.q]);
+        if(String(f.to) && String(f.to) !== fromTxt) out.push({ label:'تحسين صياغة سؤال — ' + plainTextOf(ex.label), from: fromTxt, to: String(f.to), apply(){ pushUndo(); ex.questions[f.q] = dgEsc(String(f.to)); markDirty(); } });
+      });
+    }catch(e){ /* يبقى الفحص المحلي وحده */ }
+  }
+  return out;
+}
+function agentFormatProposals(){
+  const out = []; if(!state.exam) return out;
+  const p = state.exam.paper;
+  out.push({ label:'ترويسة رسمية بالمواضع المعتمدة', from:'الترويسة الحالية', to:'الجمهورية وسطاً، الوزارة وسطاً، المديرية يميناً، المدرسة يميناً، السنة يساراً، المدة يساراً', apply(){ state.exam.paper.header = defaultPaperHeader(state.exam.config, state.exam.paper); markDirty(); } });
+  out.push({ label:'خط الورقة Cairo بحجم 14.5', from:(p.font || '') + ' / ' + (p.fontSize || ''), to:"'Cairo', sans-serif / 14.5px", apply(){ state.exam.paper.font = "'Cairo', sans-serif"; state.exam.paper.fontSize = '14.5px'; markDirty(); } });
+  out.push({ label:'علامة مائية باسم المدرسة خلف الكتابة', from: p.wm ? 'مفعّلة' : 'غير مفعّلة', to:'مفعّلة بشفافية 0.12', apply(){ const pp = state.exam.paper; pp.wm = true; pp.watermark = pp.watermark || { mode:'text', text:'', img:'', opacity:0.12, size:64, rotate:-24 }; pp.watermark.opacity = 0.12; const cb = $('#paper-wm'); if(cb) cb.checked = true; markDirty(); } });
+  out.push({ label:'طباعة في صفحة واحدة (تحجيم ذكي)', from: p.fitOne ? 'مفعّل' : 'غير مفعّل', to:'مفعّل', apply(){ state.exam.paper.fitOne = true; const cb = $('#paper-fit'); if(cb) cb.checked = true; markDirty(); } });
+  return out;
+}
+function agentCertProposals(note){
+  const phrases = ['تقديراً لتفوقه وتميّزه واجتهاده المتواصل خلال هذا الفصل الدراسي، متمنّين له دوام النجاح والتألق.','عرفاناً بجهوده المتميزة وانضباطه المثالي وروحه الإيجابية داخل القسم.','تشجيعاً له على مواصلة التميز وحب التعلم، وليكون قدوة لزملائه.'];
+  const pick = phrases[Math.floor(Math.random() * phrases.length)];
+  return [
+    { label:'عبارة التكريم', from: ($('#cert-note') ? $('#cert-note').value : ''), to: note || pick, apply(){ const el = $('#cert-note'); if(el) el.value = note || pick; } },
+    { label:'عنوان الشهادة', from: (state.certStudio && state.certStudio.titleText) || 'شهادة تقدير وتكريم', to:'شهادة شرف وتكريم', apply(){ state.certStudio.titleText = 'شهادة شرف وتكريم'; } },
+    { label:'إطار ذهبي ملكي للشهادة', from:'الإطار الحالي', to:'إطار مزدوج ذهبي مع خلفية عاجية', apply(){ state.certStudio.frame = 'royal'; } }
+  ];
+}
+function openAgentsModal(focusAgent){
+  const bg = openModal('<div class="font-extrabold text-lg mb-2">🤖 وكلاء الذكاء المتخصصون — يساعدون وينفّذون بعد موافقتك</div>' +
+    '<div class="flex gap-2 flex-wrap mb-3" role="tablist">' +
+    '<button type="button" class="btn btn-soft" data-agent="gen">✨ وكيل التوليد</button>' +
+    '<button type="button" class="btn btn-soft" data-agent="review">🛡️ وكيل التصحيح والمراجعة</button>' +
+    '<button type="button" class="btn btn-soft" data-agent="format">🎨 وكيل التنسيق والإخراج</button>' +
+    '<button type="button" class="btn btn-soft" data-agent="cert">🏆 وكيل الشهادات</button></div>' +
+    '<div id="agent-panel"></div><div id="agent-props" class="mt-3"></div>' +
+    '<div class="flex gap-2 mt-3"><button class="btn btn-ghost" id="agents-close">إغلاق</button></div>', { wide:true });
+  $('#agents-close', bg).onclick = closeModal;
+  const panel = $('#agent-panel', bg), props = $('#agent-props', bg);
+  const show = (agent)=>{
+    bg.querySelectorAll('[data-agent]').forEach(b=> b.className = 'btn ' + (b.dataset.agent === agent ? 'btn-brand' : 'btn-soft'));
+    props.innerHTML = '';
+    if(agent === 'gen'){
+      panel.innerHTML = '<p class="text-sm mb-2">يولّد أسئلة أو امتحاناً كاملاً وينفّذ فور موافقتك. اكتب موضوع السؤال المطلوب:</p>' +
+        '<div class="flex gap-2 flex-wrap"><input class="inp" id="ag-topic" placeholder="مثال: الكسور، الماء في الطبيعة، السيرة النبوية…" style="flex:1;min-width:200px;"><button type="button" class="btn btn-brand" id="ag-go" style="min-height:44px;">اقتراح سؤال للتمرين المحدد</button></div>' +
+        '<p class="muted text-sm mt-2">لتوليد امتحان كامل جديد استعمل زر «توليد الامتحان» في مرحلة الإعداد — يقرأ بنية المادة من مكتبة الإعدادات.</p>';
+      $('#ag-go', bg).onclick = async ()=>{
+        const topic = $('#ag-topic', bg).value.trim(); if(!topic) return toast('اكتب الموضوع أولاً.', {error:true});
+        const ex = targetExercise(); if(!ex) return toast('ولّد امتحاناً وحدّد تمريناً أولاً.', {error:true});
+        let q = 'سؤال حول «' + topic + '»: اشرح الفكرة الأساسية مدعّماً بمثال، ثم طبّقها في وضعية قصيرة.';
+        if(state.apiKey){ try{ const { text } = await geminiCall([{ text: 'اكتب سؤالاً مدرسياً جزائرياً واحداً واضحاً حول: ' + topic + ' — لمادة ' + (state.exam.config.subject || '') + ' مستوى ' + (state.exam.config.level || '') + '. أعد نص السؤال فقط دون شرح.' }], {}); if(text && text.trim().length > 8) q = text.trim(); }catch(e){} }
+        renderProposals(props, [{ label:'إضافة سؤال إلى «' + plainTextOf(ex.label) + '»', from:'(سؤال جديد)', to: q, apply(){ pushUndo(); ex.questions = ex.questions || []; ex.questions.push(dgEsc(q)); markDirty(); } }], 'وكيل التوليد');
+      };
+    }
+    if(agent === 'review'){
+      panel.innerHTML = '<p class="text-sm mb-2">يفحص الامتحان الحالي (المجموع، الأسئلة الفارغة، معايير التصحيح' + (state.apiKey ? '، وصياغة الأسئلة بالذكاء الاصطناعي' : '') + ') ويقترح إصلاحات «من ← إلى».</p><button type="button" class="btn btn-brand" id="ag-go" style="min-height:44px;">بدء المراجعة الآن</button>';
+      $('#ag-go', bg).onclick = async ()=>{ props.innerHTML = '<p class="muted text-sm">جارٍ الفحص…</p>'; renderProposals(props, await agentReviewProposals(), 'وكيل التصحيح والمراجعة'); };
+    }
+    if(agent === 'format'){
+      panel.innerHTML = '<p class="text-sm mb-2">يحسّن إخراج الورقة: الترويسة الرسمية، الخط، العلامة المائية، والطباعة في صفحة واحدة.</p>';
+      renderProposals(props, agentFormatProposals(), 'وكيل التنسيق والإخراج');
+    }
+    if(agent === 'cert'){
+      panel.innerHTML = '<p class="text-sm mb-2">يكتب عبارات التكريم ويقترح عنوان الشهادة وإطارها — يطبّق في قسم الشهادات.</p>' +
+        '<div class="flex gap-2 flex-wrap"><input class="inp" id="ag-cert-note" placeholder="عبارة تكريم خاصة (اختياري)…" style="flex:1;min-width:220px;"><button type="button" class="btn btn-brand" id="ag-go" style="min-height:44px;">اقتراح تصميم الشهادة</button></div>';
+      $('#ag-go', bg).onclick = ()=> renderProposals(props, agentCertProposals($('#ag-cert-note', bg).value.trim()), 'وكيل الشهادات');
+    }
+  };
+  bg.querySelectorAll('[data-agent]').forEach(b=> b.onclick = ()=> show(b.dataset.agent));
+  show(focusAgent || 'gen');
+}
+function openAgentsHistory(){
+  const log = Array.isArray(state.agentLog) ? state.agentLog : [];
+  const cps = (state.exam && state.exam.checkpoints) || [];
+  openModal('<div class="font-extrabold text-lg mb-2">🕘 سجل الوكلاء والنسخ السابقة</div>' +
+    '<div class="font-extrabold mb-1">عمليات الوكلاء المنفّذة</div>' +
+    (log.length ? log.map(l=> '<div class="surface2 rounded-xl p-2 mb-2 text-sm"><b>' + dgEsc(l.agent) + '</b> — ' + dgEsc(l.desc) + '<br><span class="muted">' + new Date(l.at).toLocaleString('ar-DZ') + '</span></div>').join('') : '<p class="muted text-sm">لا عمليات بعد — نفّذ مقترحاً من أحد الوكلاء وسيظهر هنا.</p>') +
+    '<div class="font-extrabold mb-1 mt-3">نقاط اعتماد الورقة المحفوظة (' + cps.length + ')</div>' +
+    '<p class="muted text-sm">استعد أي نقطة من قائمة «📌 النسخ المعتمدة» في تبويب «ملف وتصدير» بشريط الاستوديو، أو تراجع خطوة بخطوة بزرّي ↩/↪ (أو Ctrl+Z / Ctrl+Y).</p>' +
+    '<button class="btn btn-ghost mt-3" onclick="closeModal()">إغلاق</button>', { wide:true });
+}
+/* ---------- (7) تراجع متعدد الخطوات في الرقمنة + حفظ آلي موثّق ---------- */
+let digUndoStack = [], digRedoStack = [];
+function digSnapshot(){ try{ return JSON.stringify({ rows: state.dig.rows, docs: state.dig.docs, activeCtx: state.dig.activeCtx, doc: state.dig.doc, fileName: state.dig.fileName }); }catch(e){ return ''; } }
+function digUndoCounts(){ const u = $('#dig-undo-count'), r = $('#dig-redo-count'); if(u) u.textContent = digUndoStack.length; if(r) r.textContent = digRedoStack.length; }
+function digPushUndo(){ const s = digSnapshot(); if(!s) return; if(digUndoStack[digUndoStack.length - 1] === s) return; digUndoStack.push(s); if(digUndoStack.length > 40) digUndoStack.shift(); digRedoStack = []; digUndoCounts(); }
+function digRestoreSnap(s){ try{ const o = JSON.parse(s); state.dig.rows = o.rows; state.dig.docs = o.docs; state.dig.activeCtx = o.activeCtx; if(o.doc) state.dig.doc = o.doc; state.dig.fileName = o.fileName || ''; markDirty(); renderDigTable(); digUndoCounts(); }catch(e){} }
+function digDoUndo(){ if(!digUndoStack.length) return toast('لا خطوة سابقة للتراجع عنها في الرقمنة.', {error:true}); digRedoStack.push(digSnapshot()); digRestoreSnap(digUndoStack.pop()); toast('تُراجع خطوة في الرقمنة — والحفظ الآلي موثّق في الأعلى (حُفظ ✓).'); }
+function digDoRedo(){ if(!digRedoStack.length) return toast('لا خطوة للإعادة في الرقمنة.', {error:true}); digUndoStack.push(digSnapshot()); digRestoreSnap(digRedoStack.pop()); toast('أُعيدت الخطوة في الرقمنة.'); }
+/* ---------- (8) تقسيم PDF متعدد المواد ---------- */
+async function splitPdfItem(item){
+  if(!item || item.kind !== 'pdf') return;
+  if(!state.apiKey){ toast('التقسيم التلقائي يحتاج مفتاح الذكاء الاصطناعي. البديل اليدوي متاح الآن: انسخ المرفق بزر «نسخ المرفق لمادة أخرى» ثم عيّن مادة مختلفة لكل نسخة — وسيستخرج كلٌّ منها مادته فقط حرفياً.', {error:true, ms:10000}); return; }
+  toast('جارٍ اكتشاف كل المواد داخل ملف PDF…');
+  try{
+    const { text } = await geminiCall([{ text: 'هذا ملف PDF قد يجمع امتحانات عدة مواد مدرسية جزائرية. اذكر فقط المواد التي يوجد لها امتحان فعلي داخل الملف، بأسمائها الرسمية من هذه القائمة: ' + BUILTIN_SUBJECTS.join('، ') + '. أعد JSON فقط: {"subjects":["...","..."]}' }, { inlineData: { mimeType: 'application/pdf', data: item.b64 } }], { json: true });
+    const subs = ((parseGeminiJSON(text) || {}).subjects || []).map(s=> String(s).trim()).filter(Boolean);
+    if(!subs.length) return toast('لم تُكتشف أي مادة داخل PDF.', {error:true});
+    if(subs.length === 1){ item.subject = subs[0]; item.focus = subs[0]; renderSrcLanding(); toast('الملف خاص بمادة واحدة: «' + subs[0] + '» — عُيّنت وستُستخرج حرفياً.'); return; }
+    const idx = examSources.indexOf(item); if(idx < 0) return;
+    const items = subs.map(s=> Object.assign({}, item, { id: ++examSrcSeq, subject: s, focus: s, name: item.name + ' — ' + s }));
+    examSources.splice(idx, 1, ...items);
+    renderSrcLanding();
+    toast('قُسّم PDF إلى ' + subs.length + ' مواد: ' + subs.join('، ') + ' — كل مادة مستقلة بصفحاتها، وزر «توليد الكل» يولّد امتحاناً لكل مادة يطابق محتواها المستورد حرفياً.');
+  }catch(e){ toast('تعذّر تقسيم PDF: ' + e.message, {error:true, ms:9000}); }
+}
+/* ---------- (9) استوديو الشهادات (أسلوب Canva) ---------- */
+const CERT_STUDIO_FRAMES = {
+  royal: { label:'👑 ملكي ذهبي', border:'8px double #b8860b', outline:'2px solid #b8860b', bg:'linear-gradient(135deg,#fffdf5,#fdf6e3)' },
+  emerald: { label:'🌿 زمردي', border:'8px double #047857', outline:'2px solid #a7f3d0', bg:'linear-gradient(135deg,#f0fdf9,#ecfdf5)' },
+  kids: { label:'⭐ أطفال مرح', border:'6px dashed #f59e0b', outline:'3px solid #38bdf8', bg:'linear-gradient(135deg,#fffbeb,#eff6ff)' },
+  modern: { label:'◼ حديث بسيط', border:'3px solid #111827', outline:'none', bg:'#ffffff' },
+  andalusi: { label:'✦ أندلسي', border:'10px ridge #92400e', outline:'2px solid #f59e0b', bg:'linear-gradient(135deg,#fffbeb,#fef3c7)' }
+};
+let certSelEl = null;
+function certStudioEls(){ state.certStudio = state.certStudio || { els: [], frame:'', bgColor:'', nameColor:'', nameSize:32, font:'', titleText:'شهادة تقدير وتكريم' }; if(!Array.isArray(state.certStudio.els)) state.certStudio.els = []; return state.certStudio.els; }
+function applyCertStudio(){
+  const page = $('#cert-page'); if(!page) return;
+  const cs = state.certStudio || {};
+  const fr = CERT_STUDIO_FRAMES[cs.frame];
+  if(fr){ page.style.border = fr.border; page.style.outline = fr.outline; page.style.outlineOffset = '6px'; if(!cs.bgColor) page.style.background = fr.bg; }
+  if(cs.bgColor) page.style.background = cs.bgColor;
+  if(cs.font) page.style.fontFamily = cs.font;
+  const nameOut = $('#cert-name-out');
+  if(nameOut){ if(cs.nameColor) nameOut.style.color = cs.nameColor; if(cs.nameSize) nameOut.style.fontSize = cs.nameSize + 'px'; }
+  let titleEl = $('#cert-studio-title', page);
+  if(cs.titleText){ if(!titleEl){ titleEl = document.createElement('div'); titleEl.id = 'cert-studio-title'; titleEl.style.cssText = 'font-size:26px;font-weight:900;margin:4px 0 8px;'; const anchor = $('#cert-directorate', page); if(anchor && anchor.nextSibling) page.insertBefore(titleEl, anchor.nextSibling); else page.prepend(titleEl); } titleEl.textContent = cs.titleText; }
+  const box = $('#cert-extra'); if(!box) return;
+  box.innerHTML = certStudioEls().map(el=> '<div class="cs-el' + (certSelEl === el.id ? ' sel' : '') + '" data-csel="' + el.id + '" style="left:' + el.x + '%;top:' + el.y + '%;opacity:' + (el.opacity != null ? el.opacity : 1) + ';transform:rotate(' + (el.rotate || 0) + 'deg) scale(' + (el.scale || 1) + ');">' + el.html + '</div>').join('');
+  box.querySelectorAll('[data-csel]').forEach(node=>{
+    node.addEventListener('pointerdown', e=>{
+      certSelEl = node.dataset.csel; applyCertStudioLayersPanel();
+      const el = certStudioEls().find(x=> x.id === certSelEl); if(!el) return;
+      const rect = box.getBoundingClientRect(); const sx = e.clientX, sy = e.clientY, ox = el.x, oy = el.y;
+      const move = ev=>{ el.x = Math.max(0, Math.min(92, ox + (ev.clientX - sx) / rect.width * 100)); el.y = Math.max(0, Math.min(92, oy + (ev.clientY - sy) / rect.height * 100)); node.style.left = el.x + '%'; node.style.top = el.y + '%'; };
+      const up = ()=>{ document.removeEventListener('pointermove', move); document.removeEventListener('pointerup', up); markDirty(); applyCertStudio(); };
+      document.addEventListener('pointermove', move); document.addEventListener('pointerup', up);
+      e.preventDefault();
+    });
+  });
+  applyCertStudioLayersPanel();
+}
+function applyCertStudioLayersPanel(){
+  const panel = $('#cert-layers'); if(!panel) return;
+  const els = certStudioEls();
+  panel.innerHTML = els.length ? els.map((el, i)=> '<span class="chip' + (certSelEl === el.id ? ' active' : '') + '" data-layer="' + el.id + '" style="cursor:pointer;">طبقة ' + (i + 1) + ': ' + dgEsc(el.name || 'عنصر') + '</span>').join('') : '<span class="muted text-sm">لا طبقات بعد — أضف شكلاً أو ختماً أو نصاً من شريط الاستوديو.</span>';
+  panel.querySelectorAll('[data-layer]').forEach(ch=> ch.onclick = ()=>{ certSelEl = ch.dataset.layer; applyCertStudio(); });
+}
+function certAddEl(kind){
+  const els = certStudioEls();
+  const id = 'cs' + Date.now().toString(36) + Math.floor(Math.random() * 999);
+  const base = { id, x: 38 + Math.random() * 18, y: 30 + Math.random() * 30, scale: 1, opacity: 1, rotate: 0 };
+  if(kind === 'star') Object.assign(base, { name:'نجمة ذهبية', html:'<svg width="64" height="64" viewBox="0 0 100 100"><polygon points="' + shapePoints('star', 100, 100) + '" fill="#f59e0b" stroke="#b45309" stroke-width="3"/></svg>' });
+  else if(kind === 'seal') Object.assign(base, { name:'ختم رسمي', html:'<div style="width:92px;height:92px;border:3px double #b91c1c;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#b91c1c;font-weight:900;font-size:13px;text-align:center;padding:6px;">ختم<br>المدرسة</div>' });
+  else if(kind === 'ribbon') Object.assign(base, { name:'شريط تكريم', html:'<div style="background:linear-gradient(90deg,#b8860b,#f59e0b,#b8860b);color:#fff;font-weight:900;padding:4px 18px;border-radius:999px;font-size:14px;">★ تكريم وتفوق ★</div>' });
+  else if(kind === 'flower') Object.assign(base, { name:'زخرفة', html:'<div style="font-size:34px;">❀</div>' });
+  else Object.assign(base, { name:'نص حر', html:'<div style="font-size:18px;font-weight:800;">نص — انقر طبقتَه ثم عدّله من الأسفل</div>' });
+  els.push(base); certSelEl = id; markDirty(); applyCertStudio();
+}
+function injectCertStudio(){
+  const area = $('#cert-print-area'); if(!area || $('#cert-studio-bar')) return;
+  const bar = document.createElement('div');
+  bar.id = 'cert-studio-bar'; bar.className = 'card mb-3';
+  bar.innerHTML = '<div class="font-extrabold mb-2">🎨 استوديو الشهادات — شريط أدوات عبقري (أسلوب Canva)</div>' +
+    '<div class="cert-studio-bar">' +
+    '<select class="inp inp-sm" id="cs-frame" style="width:auto;"><option value="">إطار القالب الحالي</option>' + Object.keys(CERT_STUDIO_FRAMES).map(k=> '<option value="' + k + '">' + CERT_STUDIO_FRAMES[k].label + '</option>').join('') + '</select>' +
+    '<select class="inp inp-sm" id="cs-font" style="width:auto;"><option value="">خط الشهادة</option><option value="\'Cairo\',sans-serif">Cairo</option><option value="\'Amiri\',serif">Amiri (نسخ)</option><option value="\'Aref Ruqaa\',serif">رقعة</option><option value="\'Scheherazade New\',serif">شهرزاد</option><option value="\'Reem Kufi\',sans-serif">ريم كوفي</option></select>' +
+    '<label class="text-sm font-bold">لون الاسم <input type="color" id="cs-namecolor" value="#1d7d57" style="width:44px;height:36px;vertical-align:middle;"></label>' +
+    '<label class="text-sm font-bold">حجم الاسم <input type="number" id="cs-namesize" class="inp inp-sm" value="32" min="18" max="54" style="width:76px;"></label>' +
+    '<label class="text-sm font-bold">خلفية <input type="color" id="cs-bg" value="#fffef8" style="width:44px;height:36px;vertical-align:middle;"></label>' +
+    '<input class="inp inp-sm" id="cs-title" placeholder="عنوان الشهادة" style="flex:1;min-width:170px;">' +
+    '</div>' +
+    '<div class="cert-studio-bar">' +
+    '<button type="button" class="btn btn-soft" data-csadd="star" style="min-height:40px;">⭐ نجمة</button>' +
+    '<button type="button" class="btn btn-soft" data-csadd="seal" style="min-height:40px;">🔴 ختم</button>' +
+    '<button type="button" class="btn btn-soft" data-csadd="ribbon" style="min-height:40px;">🎀 شريط تكريم</button>' +
+    '<button type="button" class="btn btn-soft" data-csadd="flower" style="min-height:40px;">❀ زخرفة</button>' +
+    '<button type="button" class="btn btn-soft" data-csadd="text" style="min-height:40px;">✏️ نص حر</button>' +
+    '<span class="ribbon-sep"></span>' +
+    '<label class="text-sm font-bold">شفافية الطبقة <input type="range" id="cs-opacity" min="0.15" max="1" step="0.05" value="1" style="vertical-align:middle;"></label>' +
+    '<label class="text-sm font-bold">حجمها <input type="range" id="cs-scale" min="0.5" max="2.4" step="0.1" value="1" style="vertical-align:middle;"></label>' +
+    '<button type="button" class="btn btn-ghost" id="cs-forward" style="min-height:40px;">⬆ تقديم طبقة</button>' +
+    '<button type="button" class="btn btn-danger" id="cs-del" style="min-height:40px;">حذف الطبقة</button>' +
+    '<button type="button" class="btn btn-brand" id="cs-ai" style="min-height:40px;">🤖 وكيل الشهادات الذكي</button>' +
+    '</div>' +
+    '<div class="flex gap-2 flex-wrap items-center" id="cert-layers"></div>' +
+    '<p class="muted text-sm mt-1">اسحب أي عنصر داخل الشهادة لنقله — تُحفظ الطبقات والخلفية والألوان آلياً مع بياناتك.</p>';
+  area.parentElement.insertBefore(bar, area);
+  const cs = state.certStudio || {};
+  if(cs.frame) $('#cs-frame', bar).value = cs.frame;
+  if(cs.font) $('#cs-font', bar).value = cs.font;
+  if(cs.titleText) $('#cs-title', bar).value = cs.titleText;
+  $('#cs-frame', bar).onchange = e=>{ state.certStudio.frame = e.target.value; markDirty(); applyCertStudio(); };
+  $('#cs-font', bar).onchange = e=>{ state.certStudio.font = e.target.value; markDirty(); applyCertStudio(); };
+  $('#cs-namecolor', bar).oninput = e=>{ state.certStudio.nameColor = e.target.value; markDirty(); applyCertStudio(); };
+  $('#cs-namesize', bar).onchange = e=>{ state.certStudio.nameSize = +e.target.value || 32; markDirty(); applyCertStudio(); };
+  $('#cs-bg', bar).oninput = e=>{ state.certStudio.bgColor = e.target.value; markDirty(); applyCertStudio(); };
+  $('#cs-title', bar).onchange = e=>{ state.certStudio.titleText = e.target.value.trim(); markDirty(); applyCertStudio(); };
+  bar.querySelectorAll('[data-csadd]').forEach(b=> b.onclick = ()=> certAddEl(b.dataset.csadd));
+  const selEl = ()=> certStudioEls().find(x=> x.id === certSelEl);
+  $('#cs-opacity', bar).oninput = e=>{ const el = selEl(); if(el){ el.opacity = +e.target.value; markDirty(); applyCertStudio(); } };
+  $('#cs-scale', bar).oninput = e=>{ const el = selEl(); if(el){ el.scale = +e.target.value; markDirty(); applyCertStudio(); } };
+  $('#cs-forward', bar).onclick = ()=>{ const els = certStudioEls(); const i = els.findIndex(x=> x.id === certSelEl); if(i >= 0 && i < els.length - 1){ const [x] = els.splice(i,1); els.push(x); markDirty(); applyCertStudio(); } };
+  $('#cs-del', bar).onclick = ()=>{ const els = certStudioEls(); const i = els.findIndex(x=> x.id === certSelEl); if(i >= 0){ els.splice(i,1); certSelEl = null; markDirty(); applyCertStudio(); } else toast('حدّد طبقة أولاً من قائمة الطبقات أو بالنقر عليها.', {error:true}); };
+  $('#cs-ai', bar).onclick = ()=> openAgentsModal('cert');
+  const tplSel = $('#cert-template');
+  if(tplSel && !tplSel.querySelector('option[value="royal2"]')){
+    const extra = [['royal2','👑 ملكي ذهبي (استوديو)'],['emerald2','🌿 زمردي (استوديو)'],['kids2','⭐ أطفال (استوديو)'],['modern2','◼ حديث (استوديو)'],['andalusi2','✦ أندلسي (استوديو)']];
+    extra.forEach(([v, l])=>{ const o = document.createElement('option'); o.value = v; o.textContent = l; tplSel.appendChild(o); });
+    tplSel.addEventListener('change', ()=>{ const map = { royal2:'royal', emerald2:'emerald', kids2:'kids', modern2:'modern', andalusi2:'andalusi' }; if(map[tplSel.value]){ state.certStudio.frame = map[tplSel.value]; markDirty(); applyCertStudio(); } });
+  }
+}
+/* ---------- (10) مقترحات ذكية للحقول ---------- */
+const FIELD_SUGGESTIONS = {
+  '#cfg-duration': ['ساعة ونصف','ساعة واحدة','45 دقيقة','ساعتان','ساعة و15 دقيقة'],
+  '#cfg-section-name': ['5أ1','5أ2','4أ1','3أ1','2أ1','1أ1'],
+  '#cert-subject': ['التفوق الدراسي','حسن السلوك والانضباط','المشاركة الفعالة في القسم','حفظ القرآن الكريم','التميز في الرياضيات','التميز في اللغة العربية'],
+  '#cert-note': ['تقديراً لتفوقه وتميّزه خلال هذا الفصل الدراسي','عرفاناً بجهوده المتميزة وانضباطه المثالي','تشجيعاً له على مواصلة التميز وحب التعلم','نظير اجتهاده المتواصل وروحه الإيجابية']
+};
+function attachFieldSuggestions(){
+  Object.keys(FIELD_SUGGESTIONS).forEach(sel=>{
+    const inp = $(sel); if(!inp || inp.dataset.sugBound) return; inp.dataset.sugBound = '1';
+    const btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'btn btn-ghost'; btn.style.cssText = 'min-height:36px;margin-top:4px;font-size:.78rem;';
+    btn.textContent = '💡 مقترحات ذكية لهذا الحقل';
+    btn.onclick = ()=>{
+      const list = FIELD_SUGGESTIONS[sel];
+      const bg = openModal('<div class="font-extrabold text-lg mb-2">💡 مقترحات ذكية</div>' +
+        list.map((s, i)=> '<button type="button" class="btn btn-soft w-full mb-2" data-sug="' + i + '" style="min-height:44px;text-align:right;">' + dgEsc(s) + '</button>').join('') +
+        (state.apiKey ? '<button type="button" class="btn btn-brand w-full mb-2" id="sug-ai" style="min-height:44px;">✨ اقتراح بالذكاء الاصطناعي حسب السياق</button>' : '') +
+        '<button class="btn btn-ghost w-full" onclick="closeModal()">إلغاء</button>');
+      bg.querySelectorAll('[data-sug]').forEach(b=> b.onclick = ()=>{ inp.value = list[+b.dataset.sug]; inp.dispatchEvent(new Event('input', { bubbles:true })); inp.dispatchEvent(new Event('change', { bubbles:true })); closeModal(); });
+      const aiB = $('#sug-ai', bg);
+      if(aiB) aiB.onclick = async ()=>{ aiB.textContent = 'جارٍ الاقتراح…'; try{ const { text } = await geminiCall([{ text: 'اقترح قيمة واحدة قصيرة مناسبة لحقل في منصة مدرسية جزائرية. القيمة الحالية: «' + inp.value + '». أعد القيمة المقترحة فقط دون شرح.' }], {}); if(text && text.trim()){ inp.value = text.trim().split('\n')[0]; inp.dispatchEvent(new Event('input', { bubbles:true })); inp.dispatchEvent(new Event('change', { bubbles:true })); closeModal(); } }catch(e){ toast('تعذّر الاقتراح: ' + e.message, {error:true}); } };
+    };
+    inp.insertAdjacentElement('afterend', btn);
+  });
+}
+/* ---------- التهيئة ---------- */
+document.addEventListener('DOMContentLoaded', ()=>{
+  try{
+    ensureSubjectsLib(); syncSubjectSelects();
+    const settings = $('#section-settings');
+    if(settings && !$('#subjects-lib-card')){
+      const card = document.createElement('div');
+      card.className = 'card'; card.id = 'subjects-lib-card';
+      card.innerHTML = '<div class="flex items-center gap-2 flex-wrap mb-3"><div class="font-extrabold">📚 المواد وبنى التمارين — تحكم شامل</div><button type="button" class="btn btn-brand mr-auto" id="subj-add-btn" style="min-height:44px;">➕ إضافة مادة أخرى</button></div><div id="subjects-lib-list"></div><p class="muted text-sm">كل مادة ببنيتها (أنواع التمارين ونقاطها وشروطها) تُحفظ في النسخة الاحتياطية، وتوجّه التوليد المحلي وتوليد الذكاء الاصطناعي معاً.</p>';
+      const grid = settings.querySelector('.grid') || settings;
+      grid.appendChild(card);
+      $('#subj-add-btn', card).onclick = ()=> openSubjectEditor(null);
+    }
+    renderSubjectsSettings();
+    renderStructEditor();
+    const subjSel = $('#cfg-subject'); if(subjSel) subjSel.addEventListener('change', renderStructEditor);
+    const bind = (id, fn)=>{ const el = $(id); if(el) el.onclick = fn; };
+    bind('#ins-lines2', ()=> openDiagramInsert('line'));
+    bind('#ins-shapes2', ()=> openDiagramInsert('shape'));
+    bind('#ins-smartart2', ()=> openDiagramInsert('smartart'));
+    bind('#ins-chart2', ()=> openDiagramInsert('chart'));
+    bind('#ins-watermark2', openWatermarkModal);
+    bind('#hdr-editor-open', openHeaderEditor);
+    bind('#ai-agents-open', ()=> openAgentsModal('gen'));
+    bind('#ai-agents-history', openAgentsHistory);
+    bind('#ins-borders2', ()=>{ const ex = targetExercise(); if(!ex) return toast('ولّد امتحاناً وحدّد تمريناً أولاً.', {error:true}); if(!ex.tableData || !ex.tableData.length) return toast('التمرين المحدد بلا جدول — أضف جدولاً أولاً من زر «📋 جدول».', {error:true}); const idx = state.exam.data.exercises.indexOf(ex); openTableBordersModal(idx); });
+    const land = $('#src-landing');
+    if(land) land.addEventListener('click', e=>{
+      const sp = e.target.closest('[data-src-split]'); if(sp){ const it = examSources.find(s=> s.id === +sp.dataset.srcSplit); if(it) splitPdfItem(it); return; }
+      const dp = e.target.closest('[data-src-dup]'); if(dp){ const it = examSources.find(s=> s.id === +dp.dataset.srcDup); if(it){ examSources.push(Object.assign({}, it, { id: ++examSrcSeq, name: it.name + ' (نسخة)' })); renderSrcLanding(); toast('نُسخ المرفق — عيّن للنسخة مادة مختلفة من قائمتها، وسيستخرج كلٌّ مادته فقط.'); } }
+    });
+    const digU = $('#dig-undo-btn'); if(digU) digU.onclick = digDoUndo;
+    const digR = $('#dig-redo-btn'); if(digR) digR.onclick = digDoRedo;
+    const addRowBtn = $('#dig-add-row');
+    if(addRowBtn && addRowBtn.onclick){ const old = addRowBtn.onclick; addRowBtn.onclick = e=>{ digPushUndo(); old(e); }; }
+    digUndoCounts();
+    document.addEventListener('keydown', e=>{
+      if(!(e.ctrlKey || e.metaKey)) return;
+      const tag = (document.activeElement && document.activeElement.tagName) || '';
+      if(tag === 'TEXTAREA') return;
+      const k = e.key.toLowerCase();
+      if(k === 'z' && !e.shiftKey){ if(currentTab === 'digitization'){ e.preventDefault(); digDoUndo(); } else if(currentTab === 'exams'){ const b = $('#rb-undo'); if(b){ e.preventDefault(); b.click(); } } }
+      if(k === 'y' || (k === 'z' && e.shiftKey)){ if(currentTab === 'digitization'){ e.preventDefault(); digDoRedo(); } else if(currentTab === 'exams'){ const b = $('#rb-redo'); if(b){ e.preventDefault(); b.click(); } } }
+    });
+    injectCertStudio();
+    const _renderCertOrig = renderCert;
+    renderCert = function(){ _renderCertOrig(); try{ applyCertStudio(); }catch(e){} };
+    try{ applyCertStudio(); }catch(e){}
+    attachFieldSuggestions();
+  }catch(err){ console.warn('addon init', err); }
+});
+</script>
+
 </body>
 </html>
