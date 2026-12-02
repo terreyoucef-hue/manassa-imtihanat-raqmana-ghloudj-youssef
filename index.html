@@ -3128,12 +3128,52 @@ function digParseMeta(aoa, headerRow){
   const lv = all.match(/السنة\s*:?\s*(الأولى|الثانية|الثالثة|الرابعة|الخامسة|الاولى|1|2|3|4|5)/);
   if(lv) meta.level = 'السنة ' + ({'الأولى':'الأولى','الاولى':'الأولى','1':'الأولى','الثانية':'الثانية','2':'الثانية','الثالثة':'الثالثة','3':'الثالثة','الرابعة':'الرابعة','4':'الرابعة','الخامسة':'الخامسة','5':'الخامسة'})[lv[1]];
   meta.group = digAfter(all, 'الفوج التربوي', ['مادة','السنة الدراسية','الفصل','|']).replace(/[:：]$/,'').trim();
-  let subjRaw = digAfter(all, 'مادة', ['الفصل','السنة الدراسية','الفوج','|']);
-  if(subjRaw){
-    const hit = DIG_SUBJECTS.find(s=> subjRaw.includes(s) || s.includes(subjRaw));
-    meta.subject = hit || subjRaw.slice(0, 40);
+  /* المستوى قد لا يُذكر بلفظ «السنة» بل داخل نص الفوج نفسه: «الفوج التربوي: خامسة إبتدائي 1»
+     — تُستخرج السنة من نص الفوج (أو من أي نص العنوان) بجميع الصيغ: أولى/ثانية/ثالثة/رابعة/خامسة
+     أو رقم 1–5، مع «ابتدائي»/«إبتدائي»، وتُستعمل في مفتاح سياق الشيت. */
+  if(!meta.level){
+    const ordWord = {'اولي':'الأولى','ثانية':'الثانية','ثالثة':'الثالثة','رابعة':'الرابعة','خامسة':'الخامسة'};
+    const ordDigit = {'1':'الأولى','2':'الثانية','3':'الثالثة','4':'الرابعة','5':'الخامسة'};
+    const fromText = (txt)=>{
+      const norm = digNormLabel(normalizeDigits(txt));
+      const hasPrim = norm.includes('ابتدائي');
+      const ow = norm.match(/(اولي)(?!اء)|(ثانية|ثالثة|رابعة|خامسة)/);
+      if(ow) return 'السنة ' + (ow[1] ? 'الأولى' : ordWord[ow[2]]) + (hasPrim ? ' ابتدائي' : '');
+      if(hasPrim){
+        const dg = norm.match(/ابتدائي[^0-9]{0,4}([1-5])/) || norm.match(/(^|[^0-9])([1-5])\s*ابتدائي/);
+        if(dg) return 'السنة ' + ordDigit[dg[dg.length-1]] + ' ابتدائي';
+      }
+      return '';
+    };
+    meta.level = fromText(meta.group) || fromText(all);
   }
+  let subjRaw = digAfter(all, 'مادة', ['الفصل','السنة الدراسية','الفوج','|']);
+  if(subjRaw) meta.subject = digCanonSubjectName(subjRaw);
   return meta;
+}
+/* تطبيع اسم مادة مكتوب مختصراً أو بصيغة قريبة إلى اسمها الرسمي الكامل للعرض والسياق
+   («ت العلمية و التكنولوجية» ← «التربية العلمية والتكنولوجية») — اسم الشيت الأصلي يبقى كما هو للتصدير الجراحي */
+function digCanonSubjectName(raw){
+  const n = digNormLabel(raw);
+  if(!n) return '';
+  const exact = DIG_SUBJECTS.find(s=> digNormLabel(s) === n);
+  if(exact) return exact;
+  const kw = [
+    ['علمية','التربية العلمية والتكنولوجية'], ['تكنولوجية','التربية العلمية والتكنولوجية'], ['تكنولوجيا','التربية العلمية والتكنولوجية'],
+    ['اسلامية','التربية الإسلامية'],
+    ['مدنية','التربية المدنية'],
+    ['تشكيلية','التربية التشكيلية'], ['تشكيلي','التربية التشكيلية'],
+    ['موسيقية','التربية الموسيقية'], ['موسيقي','التربية الموسيقية'],
+    ['بدنية','التربية البدنية والصحية'], ['رياضية','التربية البدنية والصحية'],
+    ['جغرافيا','التاريخ والجغرافيا'], ['تاريخ','التاريخ والجغرافيا'],
+    ['عربية','اللغة العربية'], ['عربي','اللغة العربية'],
+    ['فرنسية','اللغة الفرنسية'], ['فرنسي','اللغة الفرنسية'],
+    ['انجليزية','اللغة الإنجليزية'], ['انجليزي','اللغة الإنجليزية'],
+    ['رياضيات','الرياضيات']
+  ];
+  for(const pair of kw){ if(n.includes(pair[0])) return pair[1]; }
+  const inc = DIG_SUBJECTS.find(s=> digNormLabel(s).includes(n) || n.includes(digNormLabel(s)));
+  return inc || String(raw||'').trim().slice(0, 40);
 }
 function digAutoSlot(label, mapKey){
   const n = digNormLabel(label);
@@ -3204,19 +3244,57 @@ function digEditMapping(){
 }
 
 /* ---------- الاستيراد الذكي المرن — ملف متعدد الأوراق ---------- */
+/* حرف عمود الإكسيل من رقمه (0 ← A، 25 ← Z، 26 ← AA) */
+function digColLetter(ci){
+  let s = '', n = ci + 1;
+  while(n > 0){ const m = (n - 1) % 26; s = String.fromCharCode(65 + m) + s; n = Math.floor((n - 1) / 26); }
+  return s;
+}
+/* مطابقة مرنة على تسمية عمود الرقم التعريفي المدرسي: أي خلية تحوي «تعريف» بأي صيغة
+   (الرقم التعريفي، رقم التعريف، التعريفي المدرسي…) أو «رقم» مقترناً بـ«مدرسي/تلميذ/هوية/وطني/معرف» */
+function digIsSidLabel(n){
+  if(!n) return false;
+  if(n.includes('تعريف')) return true;
+  if(n.includes('رقم') && (n.includes('مدرسي') || n.includes('تلميذ') || n.includes('هوية') || n.includes('وطني') || n.includes('معرف'))) return true;
+  return false;
+}
 /* تصنيف أعمدة شيت واحد من التسميات — لا رقم صف ولا رقم عمود مثبّتاً.
-   عمود الرقم التعريفي المدرسي يُكتشف من تسميته ويُعامَل مدخل هوية ثابتاً. */
+   عمود الرقم التعريفي المدرسي يُكتشف من تسميته، فإن غابت التسمية أو اختلفت صيغتها
+   يُكتشف من محتواه: عمود قيمه أرقام طويلة (10–16 رقماً) — بخلاف عمود «الرقم» التسلسلي
+   (أعداد صغيرة 1، 2، 3…) وأعمدة العلامات (0–10) وتواريخ الميلاد (8 أرقام). */
 function digClassifyCols(aoa, h, mapKey){
   const cols = { num:-1, sid:-1, fam:h.fam, nam:h.nam, birth:-1, marks:[] };
   (aoa[h.row]||[]).forEach((c,ci)=>{
     if(ci===cols.fam || ci===cols.nam) return;
     const raw = digCellText(c); if(!raw) return;
     const n = digNormLabel(raw);
-    if(n.includes('تعريفي')){ cols.sid = ci; return; }
+    if(digIsSidLabel(n)){ cols.sid = ci; return; }
     if(n.includes('الميلاد') || n.includes('الازدياد')){ cols.birth = ci; return; }
     if(n==='الرقم' || n==='رقم' || n.includes('رقم التسجيل')){ cols.num = ci; return; }
     cols.marks.push({ ci, label: raw, slot: digAutoSlot(raw, mapKey) });
   });
+  if(cols.sid < 0){
+    const used = new Set([cols.fam, cols.nam, cols.num, cols.birth].filter(x=> x >= 0));
+    let width = 0;
+    for(let r = 0; r < Math.min(aoa.length, h.row + 2); r++) width = Math.max(width, (aoa[r]||[]).length);
+    let best = -1, bestScore = 0;
+    for(let ci = 0; ci < width; ci++){
+      if(used.has(ci)) continue;
+      let longN = 0, total = 0;
+      for(let r = h.row + 1; r < Math.min(aoa.length, h.row + 41); r++){
+        const t = digCellText((aoa[r]||[])[ci]);
+        if(!t) continue;
+        total++;
+        const digits = normalizeDigits(t).replace(/[^0-9]/g,'');
+        if(digits.length >= 10 && digits.length <= 16) longN++;
+      }
+      if(total >= 3 && longN >= 3 && longN / total >= 0.6 && longN > bestScore){ best = ci; bestScore = longN; }
+    }
+    if(best >= 0){
+      cols.sid = best;
+      cols.marks = cols.marks.filter(mc=> mc.ci !== best);
+    }
+  }
   return cols;
 }
 /* إدخال بيانات شيت واحد: وثيقته تُحفظ منفصلة بمفتاح سياقه، والتلاميذ يُطابَقون بالهوية الثابتة */
@@ -3299,6 +3377,17 @@ async function digProcessSheets(file, buf, isXlsx, chosen){
 function openDigSheetPicker(file, buf, isXlsx, descs){
   const rowsHtml = descs.map((d,i)=>{
     if(!d.ok) return '<div class="flex items-center gap-2 flex-wrap mb-2 surface2 rounded-lg p-2"><span class="font-bold">«' + escapeHtml(d.sheetName) + '»</span><span class="chip" style="border-color:var(--c-danger);color:var(--c-danger);">لا صف ترويسة (اللقب/الاسم) — لن تُعالج</span></div>';
+    const sidZone = d.cols.sid >= 0
+      ? '<span class="chip" data-sid-chip="' + i + '">الرقم التعريفي المدرسي: عمود ' + digColLetter(d.cols.sid) + ' ✓</span>'
+      : '<span class="chip" data-sid-chip="' + i + '" style="border-color:var(--c-danger);color:var(--c-danger);">الرقم التعريفي المدرسي: لا عمود — تُستخدم المطابقة بالاسم وتاريخ الميلاد</span>' +
+        '<select class="inp" data-sid-pick="' + i + '" style="max-width:280px;" title="تعيين عمود الرقم التعريفي المدرسي يدوياً">' +
+        '<option value="">تعيين العمود يدوياً…</option>' +
+        (d.aoa[d.h.row]||[]).map((c,ci)=>{
+          if(ci===d.cols.fam || ci===d.cols.nam) return '';
+          const t = digCellText(c);
+          return '<option value="' + ci + '">عمود ' + digColLetter(ci) + (t ? ' — ' + escapeHtml(t) : ' (بلا تسمية)') + '</option>';
+        }).join('') +
+        '</select>';
     return '<label class="flex items-start gap-2 flex-wrap mb-2 surface2 rounded-lg p-2" style="cursor:pointer;">' +
       '<input type="checkbox" data-sheet-pick="' + i + '" checked style="width:22px;height:22px;margin-top:2px;">' +
       '<span class="font-bold">«' + escapeHtml(d.sheetName) + '»</span>' +
@@ -3306,17 +3395,32 @@ function openDigSheetPicker(file, buf, isXlsx, descs){
       '<span class="chip">المستوى: ' + escapeHtml(d.meta.level || '—') + '</span>' +
       '<span class="chip">' + escapeHtml(d.meta.term || '—') + '</span>' +
       '<span class="chip">الفوج: ' + escapeHtml(d.meta.group || '—') + '</span>' +
-      '<span class="chip">' + d.cols.marks.length + ' عمود علامات</span>' +
-      '<span class="chip">' + (d.cols.sid>=0 ? 'الرقم التعريفي المدرسي: موجود ✓' : 'الرقم التعريفي المدرسي: لا عمود') + '</span>' +
+      '<span class="chip" data-marks-chip="' + i + '">' + d.cols.marks.length + ' عمود علامات</span>' +
+      sidZone +
       '</label>';
   }).join('');
   const bg = openModal(
     '<div class="font-extrabold text-lg mb-2">أوراق ملف الإكسيل — اختر ما يُعالج</div>' +
-    '<p class="text-sm mb-3">الملف «' + escapeHtml(file.name) + '» يحوي ' + descs.length + ' ورقة. اكتُشفت (السنة/الفوج/المادة) من سطر عنوان كل ورقة. كل ورقة مختارة تُدخَل بياناتها منفصلة في سياقها، والتصدير الجراحي لاحقاً يكتب في كل ورقة في موضعها دون المساس بباقي الأوراق — المختارة وغير المختارة.</p>' +
+    '<p class="text-sm mb-3">الملف «' + escapeHtml(file.name) + '» يحوي ' + descs.length + ' ورقة. اكتُشفت (السنة/الفوج/المادة) من سطر عنوان كل ورقة. كل ورقة مختارة تُدخل بياناتها منفصلة في سياقها، والتصدير الجراحي لاحقاً يكتب في كل ورقة في موضعها دون المساس بباقي الأوراق — المختارة وغير المختارة.</p>' +
     rowsHtml +
     '<div class="flex gap-2 mt-3 flex-wrap"><button class="btn btn-brand" id="sheets-go">معالجة الأوراق المختارة</button><button class="btn btn-ghost" id="sheets-cancel">إلغاء</button></div>',
     { wide:true }
   );
+  /* تعيين عمود الرقم التعريفي يدوياً لورقة لم يُكتشف فيها: يُسحب من أعمدة العلامات ويُعامَل مدخل هوية */
+  bg.querySelectorAll('[data-sid-pick]').forEach(sel=>{
+    sel.addEventListener('change', ()=>{
+      const d = descs[+sel.getAttribute('data-sid-pick')];
+      if(!d || sel.value === '') return;
+      const ci = parseInt(sel.value, 10);
+      d.cols.sid = ci;
+      d.cols.marks = d.cols.marks.filter(mc=> mc.ci !== ci);
+      const chip = bg.querySelector('[data-sid-chip="' + sel.getAttribute('data-sid-pick') + '"]');
+      if(chip){ chip.textContent = 'الرقم التعريفي المدرسي: عمود ' + digColLetter(ci) + ' ✓ (عُيّن يدوياً)'; chip.removeAttribute('style'); }
+      const mc = bg.querySelector('[data-marks-chip="' + sel.getAttribute('data-sid-pick') + '"]');
+      if(mc) mc.textContent = d.cols.marks.length + ' عمود علامات';
+      sel.remove();
+    });
+  });
   $('#sheets-cancel', bg).onclick = closeModal;
   $('#sheets-go', bg).onclick = ()=>{
     const chosen = descs.filter((d,i)=> d.ok && bg.querySelector('[data-sheet-pick="' + i + '"]') && bg.querySelector('[data-sheet-pick="' + i + '"]').checked);
@@ -3375,10 +3479,7 @@ function digValidateMark(v){
 }
 /* توحيد اسم مادة مقروءة مع أسماء المواد المعروفة */
 function digCanonSubject(name){
-  const n = digNormLabel(name);
-  const hit = DIG_SUBJECTS.find(s=> digNormLabel(s) === n) ||
-              DIG_SUBJECTS.find(s=> digNormLabel(s).includes(n) || n.includes(digNormLabel(s)));
-  return hit || String(name||'').trim();
+  return digCanonSubjectName(name) || String(name||'').trim();
 }
 /* ربط علامات مادة مقروءة (كائن مكوّنات أو رقم واحد) بمكوّنات وثيقة الوجهة */
 function digResolveSubjectMarks(rawMarks, destDoc){
