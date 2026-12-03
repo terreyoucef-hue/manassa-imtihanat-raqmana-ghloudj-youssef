@@ -3645,6 +3645,53 @@ function digSyncRow(row, ctx){
     if(sug) row.appr[ctx] = sug; else delete row.appr[ctx];
   }
 }
+/* حلّ علامات صفّ لوثيقة عند التصدير: مخزن سياق الوثيقة نفسها أولاً، فإن غابت قيم
+   لخاناتها بُحث في سياقات وثائق المادة نفسها — شيت منشأ من كشف مقروء، أو جدول
+   افتراضي/سابق، أو ملف رسمي أقدم بصياغة مختلفة للمستوى أو الفوج أو السنة الدراسية.
+   مفتاح السياق سلسلة نصية من خمس صياغات حرة، فاختلاف صياغة واحدة («السنة الخامسة»
+   مقابل «السنة الخامسة ابتدائي») كان يجعل التصدير يقرأ مخزناً فارغاً ويُنزّل الوثيقة
+   بلا أي علامة رغم وجودها في المنصة. قيم سياق الوثيقة نفسها تتقدّم دائماً عند الدمج. */
+function digEffCompFor(row, doc){
+  const exact = (row.comp||{})[doc.ctx] || {};
+  const keys = (doc.comps||[]).map(c=> c.key);
+  const filled = st => keys.filter(k=> st && st[k] !== undefined && st[k] !== null && st[k] !== '').length;
+  if(!keys.length || filled(exact) >= keys.length) return { comp: exact, ctxUsed: doc.ctx };
+  let best = null, bestScore = -1;
+  const candCtxs = new Set();
+  (state.dig.docs||[]).forEach(d=>{
+    if(d.ctx && d.ctx !== doc.ctx && digCanonSubjectName(d.subject) === digCanonSubjectName(doc.subject)) candCtxs.add(d.ctx);
+  });
+  Object.keys(row.comp||{}).forEach(k=>{ if(k !== doc.ctx && digCanonSubjectName(k.split('|')[0]) === digCanonSubjectName(doc.subject)) candCtxs.add(k); });
+  candCtxs.forEach(cx=>{
+    const st = (row.comp||{})[cx]; if(!st) return;
+    const n = filled(st); if(!n) return;
+    const d = (state.dig.docs||[]).find(x=> x.ctx === cx);
+    let score = n * 10;
+    if(d){ if(d.term === doc.term) score += 3; if(d.level === doc.level) score += 2; if(d.group === doc.group) score += 1; }
+    if(score > bestScore){ bestScore = score; best = cx; }
+  });
+  if(!best) return { comp: exact, ctxUsed: doc.ctx };
+  return { comp: Object.assign({}, (row.comp||{})[best], exact), ctxUsed: best };
+}
+function digContAvgOf(comp, doc){
+  const keys = (doc.comps||[]).filter(c=> c.key!=='exam').map(c=> c.key);
+  const vals = keys.map(k=> parseMark(comp[k])).filter(v=> v!==null);
+  if(!vals.length) return null;
+  return vals.reduce((a,b)=>a+b,0)/vals.length;
+}
+function digSubjAvgOf(comp, doc){
+  const ca = digContAvgOf(comp, doc);
+  const ex = parseMark(comp.exam);
+  if(ca===null && ex===null) return null;
+  if(ca===null) return ex;
+  if(ex===null) return ca;
+  return (ca + ex)/2;
+}
+function digEffApprFor(row, doc, effComp, ctxUsed){
+  const stored = (row.appr||{})[doc.ctx] || (ctxUsed && ctxUsed !== doc.ctx ? (row.appr||{})[ctxUsed] : '') || '';
+  if(stored) return stored;
+  return suggestAppreciation(doc.subject, digSubjAvgOf(effComp, doc), row.id + row.name) || '';
+}
 function digAutoAppreciations(){
   const doc = digDoc();
   const ctx = doc.ctx;
@@ -4617,6 +4664,23 @@ function digIngestSheet(desc){
       if(chk.state === 'ok') comp[mc.slot] = chk.value;
       else if(chk.state !== 'empty') rejected.push({ row: seq, col: mc.label, value: digCellText(cell), state: chk.state });
     });
+    /* تبنّي علامات محفوظة تحت سياق وثيقة بلا شيت رسمي بعد (منشأة من كشف مقروء أو من
+       الجدول الافتراضي) للمادة والفصل نفسهما: تُملأ الخانات الفارغة في سياق هذا الشيت
+       فقط، فتظهر العلامات في جدول الشيت الرسمي وتُصدَّر منه — ولا تضيع لمجرد اختلاف
+       صياغة المستوى أو الفوج أو السنة بين مصدر الحفظ وعنوان الملف. */
+    (state.dig.docs||[]).forEach(d=>{
+      if(!d.ctx || d.ctx === ctx || d.sheetName) return;
+      if(digCanonSubjectName(d.subject) !== digCanonSubjectName(doc.subject) || d.term !== doc.term) return;
+      const src = (row.comp||{})[d.ctx];
+      if(src) Object.keys(src).forEach(k=>{ if(comp[k] === undefined || comp[k] === null || comp[k] === '') comp[k] = src[k]; });
+      const sa = (row.appr||{})[d.ctx];
+      if(sa && !(row.appr||{})[ctx]){
+        if(!row.appr) row.appr = {};
+        if(!row.apprLock) row.apprLock = {};
+        row.appr[ctx] = sa;
+        row.apprLock[ctx] = !!(row.apprLock||{})[d.ctx];
+      }
+    });
     digSyncRow(row, ctx);
   }
   return { sheetName, headerRow: h.row + 1, cols, rowOf, ctx, docLabel: (subject || 'مادة غير مكتشفة') + ' · ' + (level || '—') + ' · ' + (meta.term || '—') + ' · ' + (meta.group || '—'), added, merged, skipped, conflicts, ambiguous, nameOnly, rejected, usedTemplate, dupNotes, incomplete };
@@ -5416,7 +5480,7 @@ async function exportDigSurgical(){
   let zip;
   try{ zip = await JSZip.loadAsync(digSession.buf.slice(0)); }catch(e){ return toast('تعذّرت قراءة بايتات الملف الأصلي من الذاكرة.', {error:true}); }
   const targetsBySheet = new Map();
-  let formulaSkips = 0, failed = 0, totalWrites = 0, invalidSkips = 0;
+  let formulaSkips = 0, failed = 0, totalWrites = 0, invalidSkips = 0, markWrites = 0, apprWrites = 0, rescuedRows = 0;
   for(const sheet of digSession.sheets){
     const doc = digDocByCtx(sheet.ctx);
     if(!doc) continue;
@@ -5439,13 +5503,17 @@ async function exportDigSurgical(){
       if(sheet.cols.num >= 0 && row.num !== undefined && row.num !== '' && !isNaN(Number(row.num))){
         writes.push({ ref: digColLetter(sheet.cols.num) + er, val: Number(row.num), isText:false });
       }
-      const comp = (row.comp||{})[ctx] || {};
+      /* العلامات تُحلّ من سياق الشيت أولاً ثم من أي سياق آخر للمادة نفسها (كشف مقروء/
+         جدول سابق بصياغة مختلفة) — فلا تُصدَّر ورقة فارغة وعلامات تلاميذها محفوظة */
+      const eff = digEffCompFor(row, doc);
+      const comp = eff.comp;
+      if(eff.ctxUsed !== ctx) rescuedRows++;
       sheet.cols.marks.forEach(mc=>{
         if(!mc.slot || mc.slot === '__ignore') return;
         let val = null, isText = false;
-        if(mc.slot === 'contAvg'){ const v = digContAvg(row, ctx); if(v !== null) val = +v.toFixed(2); }
-        else if(mc.slot === 'subjAvg'){ const v = digSubjAvg(row, ctx); if(v !== null) val = +v.toFixed(2); }
-        else if(mc.slot === 'appr'){ const t = digApprOf(row, ctx); if(t){ val = t; isText = true; } }
+        if(mc.slot === 'contAvg'){ const v = digContAvgOf(comp, doc); if(v !== null) val = +v.toFixed(2); }
+        else if(mc.slot === 'subjAvg'){ const v = digSubjAvgOf(comp, doc); if(v !== null) val = +v.toFixed(2); }
+        else if(mc.slot === 'appr'){ const t = digEffApprFor(row, doc, comp, eff.ctxUsed); if(t){ val = t; isText = true; } }
         else {
           const stored = comp[mc.slot];
           if(stored !== null && stored !== undefined && stored !== ''){
@@ -5455,11 +5523,11 @@ async function exportDigSurgical(){
           }
         }
         if(val === null) return;
-        writes.push({ ref: digColLetter(mc.ci) + er, val, isText });
+        writes.push({ ref: digColLetter(mc.ci) + er, val, isText, kind: mc.slot === 'appr' ? 'appr' : (mc.slot === 'contAvg' || mc.slot === 'subjAvg' ? 'avg' : 'mark') });
       });
       writes.forEach(w=>{
         const res = digSetCell(xml, w.ref, w.val, w.isText);
-        if(res.ok){ xml = res.xml; targets.add(w.ref); }
+        if(res.ok){ xml = res.xml; targets.add(w.ref); if(w.kind === 'mark') markWrites++; else if(w.kind === 'appr') apprWrites++; }
         else if(res.formula) formulaSkips++;
         else failed++;
       });
@@ -5472,6 +5540,9 @@ async function exportDigSurgical(){
   if(!verdict.ok) return toast('أُلغي التصدير حفاظاً على الوثيقة: ' + verdict.msg, {error:true, ms:12000});
   downloadBlob(blob, digSession.fileName);
   toast('صُدّرت الوثيقة الرسمية «' + digSession.fileName + '» جاهزة للحجز على الأرضية الرقمية.', { ms: 8000, details: verdict.msg +
+    '\nكُتبت فعلياً: ' + markWrites + ' علامة و' + apprWrites + ' تقديراً في خلاياها.' +
+    (rescuedRows ? ' واستُرجعت علامات ' + rescuedRows + ' صفاً كانت محفوظة تحت سياق شيت آخر للمادة نفسها (اختلاف صياغة المستوى/الفوج/السنة) فرُحّلت إلى مواضعها في هذه الوثيقة.' : '') +
+    (!markWrites && !apprWrites ? '\nتنبيه: لم تُكتب أي علامة أو تقدير — لا توجد علامات محفوظة لهذه الأوراق في أي شيت لهذه المواد؛ أدخل النقاط أو رحّلها من كشف أولاً ثم أعد التصدير.' : '') +
     (formulaSkips ? ' تُركت ' + formulaSkips + ' خلية ذات صيغة كما هي.' : '') +
     (invalidSkips ? ' تُخطّيت ' + invalidSkips + ' علامة مخزنة مخالفة لقاعدة 0–10 بخطوة 0.25 ولم تُكتب في الوثيقة.' : '') +
     (failed ? ' تعذّرت ' + failed + ' خلية/ورقة.' : '') });
@@ -5484,13 +5555,16 @@ function exportDigExcel(){
   const ctx = doc.ctx;
   const subj = doc.subject;
   const data = state.dig.rows.map(r=>{
-    const comp = (r.comp||{})[ctx] || {};
+    /* حلّ موحّد مع التصدير الجراحي: علامات الصف تُقرأ من سياق هذه الوثيقة أولاً ثم من
+       أي سياق آخر للمادة نفسها، فلا يخرج الجدول فارغاً وعلامات التلميذ محفوظة في المنصة */
+    const eff = digEffCompFor(r, doc);
+    const comp = eff.comp;
     const o = { 'الرقم التعريفي المدرسي': r.sid||'', 'الرقم': r.num!==undefined && r.num!=='' ? r.num : r.id, 'اللقب والاسم': r.name, 'تاريخ الميلاد': r.birth||'' };
     doc.comps.forEach(c=> o[c.label + ' /10'] = comp[c.key] ?? '');
-    const ca = digContAvg(r, ctx), avg = digSubjAvg(r, ctx);
+    const ca = digContAvgOf(comp, doc), avg = digSubjAvgOf(comp, doc);
     if(doc.comps.some(c=> c.key==='exam') && doc.comps.some(c=> c.key!=='exam')) o['معدل التقويم المستمر'] = ca===null ? '' : +ca.toFixed(2);
     o['معدل المادة'] = avg===null ? '' : +avg.toFixed(2);
-    o['التقدير'] = digApprOf(r, ctx);
+    o['التقدير'] = digEffApprFor(r, doc, comp, eff.ctxUsed);
     return o;
   });
   const ws = XLSX.utils.json_to_sheet(data);
