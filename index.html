@@ -686,7 +686,10 @@ html.dark .voice-pending{ background:#4a3d12 !important; }
           <select class="inp" id="paper-view" style="width:170px;"><option value="exam">ورقة الموضوع</option><option value="answer">الإجابة النموذجية</option></select></div>
         <label class="flex items-center gap-2" style="min-height:44px;"><input type="checkbox" id="paper-grid" style="width:20px;height:20px;"> شبكة مساعدة (لا تُطبع)</label>
         <label class="flex items-center gap-2" style="min-height:44px;"><input type="checkbox" id="paper-wm" style="width:20px;height:20px;"> علامة مائية (لا تُطبع)</label>
-        <label class="flex items-center gap-2" style="min-height:44px;" title="عند الطباعة: إن تجاوز المحتوى الصفحة الأولى بقليل يُصغَّر تلقائياً (الخط والهوامش والمسافات) ليستوعب صفحة واحدة، وإن كان التجاوز كبيراً تُطبع الورقة على صفحتين بعد تنبيهك"><input type="checkbox" id="paper-fit" style="width:20px;height:20px;"> 🗜️ طباعة في صفحة واحدة (تحجيم ذكي)</label>
+        <div><label class="lbl" for="print-mode">🖨️ ضبط صفحات الطباعة A4 — التوزيع</label>
+          <select class="inp" id="print-mode" data-ps="mode" style="width:250px;" title="حجم الصفحة ثابت A4 (210×297مم): «احتواء في صفحة واحدة» يصغّر المحتوى تلقائياً ليدخل كاملاً في صفحة واحدة، و«توزيع نظيف» يوزّعه على صفحات A4 متعددة دون قصّ أي تمرين أو جدول أو سطر"><option value="fit">احتواء في صفحة واحدة (تحجيم تلقائي)</option><option value="flow">توزيع نظيف على صفحات متعددة دون قصّ</option></select></div>
+        <div><label class="lbl" for="print-margin">هوامش A4</label>
+          <select class="inp" id="print-margin" data-ps="margin" style="width:150px;" title="هوامش صفحة A4 عند الطباعة — تُطبَّق على الورقة وكل المخرجات"><option value="narrow">ضيقة (10مم)</option><option value="normal">عادية (15مم)</option><option value="wide">واسعة (20مم)</option></select></div>
       </div>
       <div id="widget-bar" class="hidden-i flex flex-wrap gap-2 mt-3">
         <button class="ribbon-btn" data-widget="vertical">عملية عمودية</button>
@@ -744,7 +747,7 @@ html.dark .voice-pending{ background:#4a3d12 !important; }
     <div class="a4-wrap surface rounded-2xl" id="print-area">
       <div class="a4-page" id="a4-page"></div>
     </div>
-    <p class="muted text-sm mt-2">انقر أي نص داخل الورقة لتحريره مباشرة، وحدّد نصاً ثم نسّقه من تبويب «تنسيق». لكل تمرين شريط أدواته الخاص فوقه: ضبط نقاطه، إضافة سؤال أو سطر إجابة، جدول، رسم، مساعد ذكاء اصطناعي، تكرار، ترتيب وحذف — وكل تمرين يُحرَّر مستقلاً عن غيره. المجموع المستهدف دائماً 10. جديد: زر ⇄ العائم بجانب أي سطر (أو زر «اتجاه السطر» في تبويب تنسيق) يبدّل اتجاه ذلك السطر وحده بين RTL وLTR ويُحفظ مع الامتحان؛ وتبويب «اقتراح بالذكاء الاصطناعي» يقترح ويدرج شكلاً أو مخططاً أو بياناً أو رسماً أو نصاً داخل التمرين المحدد؛ وخيار «طباعة في صفحة واحدة (تحجيم ذكي)» يصغّر الورقة تلقائياً عند الطباعة إن تجاوزت الصفحة بقليل.</p>
+    <p class="muted text-sm mt-2">انقر أي نص داخل الورقة لتحريره مباشرة، وحدّد نصاً ثم نسّقه من تبويب «تنسيق». لكل تمرين شريط أدواته الخاص فوقه: ضبط نقاطه، إضافة سؤال أو سطر إجابة، جدول، رسم، مساعد ذكاء اصطناعي، تكرار، ترتيب وحذف — وكل تمرين يُحرَّر مستقلاً عن غيره. المجموع المستهدف دائماً 10. جديد: زر ⇄ العائم بجانب أي سطر (أو زر «اتجاه السطر» في تبويب تنسيق) يبدّل اتجاه ذلك السطر وحده بين RTL وLTR ويُحفظ مع الامتحان؛ وتبويب «اقتراح بالذكاء الاصطناعي» يقترح ويدرج شكلاً أو مخططاً أو بياناً أو رسماً أو نصاً داخل التمرين المحدد؛ وضبط «صفحات الطباعة A4» فوق الورقة يختار بين احتواء الورقة كاملة في صفحة A4 واحدة بتحجيم تلقائي أو توزيعها نظيفاً على صفحات A4 متعددة دون قصّ أي عنصر، مع ضبط الهوامش (ضيقة/عادية/واسعة) — ويُطبَّق الضبط نفسه على طباعة الشهادات وجدول الرقمنة والتحليل.</p>
   </div>
 </section>
 
@@ -806,7 +809,7 @@ html.dark .voice-pending{ background:#4a3d12 !important; }
       <button class="btn btn-ghost w-full mt-2" id="dig-manual-btn">✍️ إدخال يدوي من صورة (وضع مساعَد)</button>
       <input type="file" id="dig-manual-file" class="hidden-i" accept="image/*">
       <button class="btn btn-ghost w-full mt-2" id="dig-guide-btn">؟ مساعدة — خطوات الرقمنة</button>
-      <p class="muted mt-2" style="font-size:.78rem;">الكشف الواحد يجمع نقاط كل المواد: القراءة بالذكاء الاصطناعي (Gemini Vision بمفتاحك المحفوظ على جهازك) توزّع كل علامة في شيت مادتها — العربية بمكوّناتها والرياضيات بمكوّناتها وكل مادة بعلامتها — مع جدول تحقق بشري إلزامي قبل أي ترحيل يبيّن وجهة كل علامة: مطابقة بالرقم التعريفي المدرسي أولاً ثم الرقم ثم الاسم وتاريخ الميلاد، وتطبيع الأرقام المشرقية، والتحقق أن كل علامة بين 0 و10، والمواد بلا شيت مطابق تُعلَّم لربطها أو إنشاء شيتها.</p>
+      <p class="muted mt-2" style="font-size:.78rem;">الكشف الواحد يجمع نقاط كل المواد: القراءة بالذكاء الاصطناعي (Gemini Vision بمفتاحك المحفوظ على جهازك) توزّع كل علامة في شيت مادتها — العربية بمكوّناتها والرياضيات بمكوّناتها وكل مادة بعلامتها — مع جدول تحقق يبيّن وجهة كل علامة قبل الترحيل: مطابقة بالرقم التعريفي المدرسي أولاً ثم الاسم وتاريخ الميلاد ثم الاسم والرقم معاً، والمطابقات الموثوقة تُعتمد آلياً فور المطابقة دون نقر إضافي، مع زر «تحديد الكل» لتحديد كل الصفوف دفعة واحدة وبقاء التعديل متاحاً مباشرة على أي خلية، وتطبيع الأرقام المشرقية، والتحقق أن كل علامة بين 0 و10، والمواد بلا شيت مطابق تُعلَّم لربطها أو إنشاء شيتها.</p>
     </div>
     <div class="card">
       <div class="font-extrabold mb-2">٣ — التصدير الجراحي دون تغيير الملف</div>
@@ -837,6 +840,9 @@ html.dark .voice-pending{ background:#4a3d12 !important; }
       <span class="chip"><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:rgba(179,53,43,.35);border:1px solid var(--c-danger);vertical-align:-2px;"></span> مرفوض — خارج 0–10 أو مخالف لخطوة 0.25</span>
       <button class="btn btn-ghost" id="dig-undo-btn" style="min-height:44px;" title="تراجع خطوة أو عدة خطوات في الرقمنة (Ctrl+Z)">↩ تراجع <span class="chip" id="dig-undo-count">0</span></button>
       <button class="btn btn-ghost" id="dig-redo-btn" style="min-height:44px;" title="إعادة ما تُراجع عنه (Ctrl+Y)">↪ إعادة <span class="chip" id="dig-redo-count">0</span></button>
+      <span class="flex items-center gap-1 flex-wrap"><span style="font-weight:800;">🖨️ صفحات A4:</span>
+      <select class="inp" data-ps="mode" style="width:auto;min-height:44px;" title="ضبط صفحات الطباعة A4 — توزيع الصفحات: احتواء الجدول في صفحة A4 واحدة أو توزيعه نظيفاً على صفحات متعددة دون قصّ أي صف"><option value="fit">احتواء في صفحة واحدة</option><option value="flow">صفحات متعددة دون قصّ</option></select>
+      <select class="inp" data-ps="margin" style="width:auto;min-height:44px;" title="ضبط صفحات الطباعة A4 — الهوامش"><option value="narrow">هوامش ضيقة (10مم)</option><option value="normal">هوامش عادية (15مم)</option><option value="wide">هوامش واسعة (20مم)</option></select></span>
       <button class="btn btn-soft mr-auto" id="dig-approve-btn" style="min-height:44px;">اعتماد علامات هذا الشيت</button>
       <span class="chip hidden-i" id="dig-approved-chip" style="border-color:var(--c-ok);color:var(--c-ok);"></span>
     </div>
@@ -1485,6 +1491,7 @@ function defaultState(){
     appreciations: defaultAppreciations(),
     dig: { fileName:'', subjects: defaultSubjects(), rows: sampleStudents(), doc: defaultDigDoc(), docs: null, activeCtx: '', voiceLog: [], guideSeen: false },
     digMaps: {},
+    printSetup: { mode:'flow', margin:'normal' },
     exam: null,
     bank: [],
     contests: [],
@@ -1536,7 +1543,10 @@ function pushInternalBackup(reason){
 function loadState(){
   try{
     const raw = localStorage.getItem(STORAGE_KEY);
-    if(raw){ const parsed = JSON.parse(raw); state = Object.assign(defaultState(), parsed); }
+    if(raw){ const parsed = JSON.parse(raw); state = Object.assign(defaultState(), parsed);
+      /* ترحيل ضبط الطباعة القديم: من فعّل «صفحة واحدة (تحجيم ذكي)» في امتحانه المحفوظ يبدأ بوضع الاحتواء */
+      if(!parsed.printSetup && state.exam && state.exam.paper && state.exam.paper.fitOne) state.printSetup = { mode:'fit', margin:'normal' };
+    }
   }catch(e){ state = defaultState(); }
   try{ session = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null'); }catch(e){ session = null; }
 }
@@ -3219,26 +3229,51 @@ function measureOverflowRatio(){
   page.style.zoom = prevZoom; page.style.minHeight = prevMin;
   return h / full;
 }
-/* طباعة ذكية في صفحة واحدة: تجاوز قليل ← تحجيم تلقائي، تجاوز كبير ← تنبيه وطباعة على صفحتين */
+/* ===== ضبط صفحات الطباعة A4: الحجم ثابت A4، والهوامش والتوزيع باختيار المستخدم =====
+   mode: fit = احتواء المحتوى كاملاً في صفحة A4 واحدة بتحجيم تلقائي ·
+         flow = توزيع نظيف على صفحات A4 متعددة دون قصّ أي عنصر (تمرين/جدول/صف).
+   margin: narrow 10mm · normal 15mm · wide 20mm — تُطبَّق كهوامش صفحة للمخرجات العامة
+   وكحشوة داخلية لورقة الامتحان (210×297مم كاملة). يُحفظ الضبط في الحالة والنسخ الاحتياطية. */
+function getPrintSetup(){
+  if(!state.printSetup || typeof state.printSetup !== 'object'){
+    state.printSetup = { mode: (state.exam && state.exam.paper && state.exam.paper.fitOne) ? 'fit' : 'flow', margin: 'normal' };
+  }
+  if(!['fit','flow'].includes(state.printSetup.mode)) state.printSetup.mode = 'flow';
+  if(!['narrow','normal','wide'].includes(state.printSetup.margin)) state.printSetup.margin = 'normal';
+  return state.printSetup;
+}
+function syncPrintSetupControls(){
+  const ps = getPrintSetup();
+  $$('[data-ps]').forEach(sel=>{
+    sel.value = ps[sel.getAttribute('data-ps')] || '';
+    if(sel.dataset.psBound) return;
+    sel.dataset.psBound = '1';
+    sel.onchange = ()=>{
+      getPrintSetup()[sel.getAttribute('data-ps')] = sel.value;
+      if(state.exam && state.exam.paper) state.exam.paper.fitOne = getPrintSetup().mode === 'fit';
+      markDirty(); syncPrintSetupControls();
+      toast('حُفظ ضبط صفحات الطباعة A4 — يُطبَّق على كل طباعة: الامتحان والشهادات وجدول الرقمنة والتحليل.');
+    };
+  });
+}
+/* طباعة ورقة الامتحان حسب ضبط A4: احتواء في صفحة واحدة أو توزيع نظيف متعدد الصفحات */
 async function prepareFitThenPrint(){
   const orient = state.exam.paper.orient || 'portrait';
-  if(state.exam.paper.fitOne){
+  if(getPrintSetup().mode === 'fit'){
     const ratio = measureOverflowRatio();
     if(ratio > 1.005){
       const scale = 1 / ratio;
-      if(scale >= 0.8){
-        toast('🗜️ تحجيم ذكي: تجاوز المحتوى الصفحة بقليل، فصُغّرت الورقة إلى ' + Math.round(scale * 100) + '٪ (الخط والهوامش والمسافات) لتُطبع في صفحة واحدة.');
-        doPrint($('#print-area'), orient, scale);
-        return;
-      }
-      const ok = await confirmAction('تنبيه: تجاوز كبير لصفحة واحدة',
-        'محتوى الورقة يحتاج تصغيراً إلى ' + Math.round(scale * 100) + '٪ فقط ليدخل في صفحة واحدة، وهو تصغير مفرط يُضعف القراءة. ستُطبع الورقة على صفحتين كما هي — أو قلّص المحتوى (أسطر إجابة / حجم الخط) ثم أعد المحاولة.',
-        'طباعة على صفحتين');
-      if(!ok) return;
+      toast('🗜️ ضبط A4 — احتواء في صفحة واحدة: صُغّرت الورقة إلى ' + Math.round(scale * 100) + '٪ لتدخل كاملة في صفحة A4 واحدة دون حذف أو قصّ أي عنصر.');
+      doPrint($('#print-area'), orient, scale);
+      return;
     }
+    doPrint($('#print-area'), orient);
+    return;
   }
+  toast('🖨️ ضبط A4 — توزيع نظيف: تُوزَّع الورقة على صفحات A4 متعددة بالهوامش المضبوطة، دون قصّ أي تمرين أو جدول أو سطر.');
   doPrint($('#print-area'), orient);
 }
+
 function printCurrent(){
   let rootEl, orient = 'portrait';
   if(currentTab === 'certificates'){ rootEl = $('#cert-print-area'); }
@@ -3256,19 +3291,45 @@ function printCurrent(){
 }
 function doPrint(rootEl, orient, fitScale){
   if(!rootEl) return;
+  const ps = getPrintSetup();
+  const mm = { narrow:10, normal:15, wide:20 }[ps.margin] || 15;
+  const hasA4 = rootEl.id === 'print-area' || !!rootEl.querySelector('.a4-page');
+  const isCert = rootEl.id === 'cert-print-area';
+  /* ورقة الامتحان عنصر 210×297مم كامل: هوامشها حشوتها الداخلية، و@page بلا هامش.
+     المخرجات العامة (جدول الرقمنة، التحليل…): هامش @page المضبوط يحمي الحواف من القصّ. */
+  const pageMargin = (!hasA4 && !isCert) ? mm : 0;
   let st = $('#dynamic-print-css');
   if(!st){ st = document.createElement('style'); st.id = 'dynamic-print-css'; document.head.appendChild(st); }
-  st.textContent = '@media print{ @page{ size: A4 ' + (orient==='landscape'?'landscape':'portrait') + '; margin:0; } }';
+  st.textContent = '@media print{ @page{ size: A4 ' + (orient==='landscape'?'landscape':'portrait') + '; margin:' + pageMargin + 'mm; } }';
   $$('.print-root').forEach(e=>e.classList.remove('print-root'));
   rootEl.classList.add('print-root');
   const extra = document.createElement('style');
-  extra.textContent = '@media print{ .print-root, .print-root *{ visibility:visible !important; } .print-root{ position:absolute !important; inset:0 !important; } }';
+  let css = '@media print{ .print-root, .print-root *{ visibility:visible !important; } .print-root{ position:absolute !important; inset:0 !important; } ';
+  if(hasA4){
+    css += '.print-root .a4-page{ padding:' + mm + 'mm ' + Math.max(8, Math.round(mm * 0.85)) + 'mm !important; } ';
+    if(ps.mode === 'flow') css += '.print-root .a4-page{ min-height:auto !important; height:auto !important; } ';
+  }
+  /* التوزيع النظيف: لا يُقصّ تمرين ولا جدول ولا صف جدول ولا بطاقة بين صفحتين، وتتكرر ترويسة الجداول */
+  css += '.print-root .ex-block, .print-root .dig-card, .print-root .card, .print-root tr{ break-inside:avoid !important; page-break-inside:avoid !important; } .print-root thead{ display:table-header-group; } ';
+  css += '}';
+  extra.textContent = css;
   document.head.appendChild(extra);
   const page = $('#a4-page');
   let prevZoom = null;
   if(fitScale && page){ prevZoom = page.style.zoom; page.style.zoom = String(fitScale); }
+  /* احتواء المخرجات العامة في صفحة A4 واحدة عند اختيار وضع الاحتواء */
+  let rootPrevZoom = null;
+  if(ps.mode === 'fit' && !fitScale && !hasA4 && !isCert){
+    const availMm = (orient === 'landscape' ? 210 : 297) - pageMargin * 2;
+    const availPx = availMm * 3.779527559;
+    const h = rootEl.scrollHeight;
+    if(h > availPx && h > 0){
+      rootPrevZoom = rootEl.style.zoom;
+      rootEl.style.zoom = String(Math.max(0.45, availPx / h));
+    }
+  }
   window.print();
-  setTimeout(()=>{ extra.remove(); if(prevZoom !== null && page) page.style.zoom = prevZoom; }, 500);
+  setTimeout(()=>{ extra.remove(); if(prevZoom !== null && page) page.style.zoom = prevZoom; if(rootPrevZoom !== null) rootEl.style.zoom = rootPrevZoom; }, 500);
 }
 
 
@@ -3522,17 +3583,27 @@ function digFindRow(ident, cohortKey){
     if(hits.length === 1) return withConflict(hits[0], 'بالاسم وتاريخ الميلاد', 'nb');
     if(hits.length > 1) return { row: null, how: '', status: 'ambiguous', candidates: hits };
   }
+  /* إصلاح جذري موثّق: الكشف الورقي لا يحمل رقماً تعريفياً ولا تاريخ ميلاد، فكان كل تلميذ
+     يسقط في «الاسم فقط» التي لا ترحّل إلا بنقر تأكيد لكل صف — فتوقّف الترحيل عملياً لكل المواد.
+     الآن يُستشار الرقم قبل الحسم: اتفاق الاسم الفريد والرقم الفريد على الصف نفسه = مطابقة
+     موثوقة تُعتمد آلياً (namenum)، واختلافهما = غموض يُراجَع يدوياً، والاسم وحده بلا رقم
+     مؤيّد يبقى «يحتاج تأكيداً صريحاً» كما هو مقرّر. */
+  const numInt = parseInt(normalizeDigits(ident.num), 10);
+  const numHits = isNaN(numInt) ? [] : inCohort.filter(r=> parseInt(normalizeDigits(r.num),10) === numInt);
   if(full){
     const hits = inCohort.filter(r=> digNormLabel(r.name) === digNormLabel(full));
-    if(hits.length === 1) return { row: null, how: 'بالاسم فقط', status: 'nameonly', candidate: hits[0] };
+    if(hits.length === 1){
+      if(numHits.length === 1){
+        if(numHits[0] === hits[0]) return withConflict(hits[0], 'بالاسم والرقم معاً', 'namenum');
+        return { row: null, how: '', status: 'ambiguous', candidates: [hits[0], numHits[0]] };
+      }
+      if(numHits.length > 1) return { row: null, how: '', status: 'ambiguous', candidates: numHits };
+      return { row: null, how: 'بالاسم فقط', status: 'nameonly', candidate: hits[0] };
+    }
     if(hits.length > 1) return { row: null, how: '', status: 'ambiguous', candidates: hits };
   }
-  const numInt = parseInt(normalizeDigits(ident.num), 10);
-  if(!isNaN(numInt)){
-    const hits = inCohort.filter(r=> parseInt(normalizeDigits(r.num),10) === numInt);
-    if(hits.length === 1) return withConflict(hits[0], 'بالرقم', 'num');
-    if(hits.length > 1) return { row: null, how: '', status: 'ambiguous', candidates: hits };
-  }
+  if(numHits.length === 1) return withConflict(numHits[0], 'بالرقم', 'num');
+  if(numHits.length > 1) return { row: null, how: '', status: 'ambiguous', candidates: numHits };
   return { row: null, how: '', status: 'none' };
 }
 function digMapKey(subject, level){ return String(subject||'') + '|' + String(level||''); }
@@ -4988,6 +5059,15 @@ function digResolveSubjectMarks(rawMarks, destDoc, overrides){
   });
   return { cells: out, lost };
 }
+/* مفتاح مكوّن مؤقت عند إنشاء شيت من كشف مقروء: الخانات المحسوبة (معدل التقويم المستمر/
+   معدل المادة/التقدير) لا تصير مكوّنات إدخال — إلا في التربية البدنية حيث «معدل التقويم
+   المستمر» هو علامتها الوحيدة فيأخذ مفتاح العلامة mark بتسميته الأصلية (كان يسقط قبلاً في
+   مكوّن مخصص c:… فتضيع قيمته عند استيراد الشيت الرسمي لاحقاً). غير ذلك: مكوّن مخصص بتسميته. */
+function digProvCompKey(slot, label, subjectName){
+  if(slot && !['contAvg','subjAvg','appr','__ignore'].includes(slot)) return { key: slot, label: (digSlotDef(slot)||{}).label || label };
+  if(slot === 'contAvg' && /بدنية/.test(String(subjectName||''))) return { key: 'mark', label: String(label || 'معدل التقويم المستمر') };
+  return { key: 'c:' + digNormLabel(label), label: String(label || '') };
+}
 function reviewScannedRows(readRows){
   digEnsureDocs();
   const active = digDoc();
@@ -5037,17 +5117,18 @@ function reviewScannedRows(readRows){
     const seen = {}; const out = [];
     Object.keys(raw).forEach(label=>{
       const slot = digAutoSlot(label, digMapKey(si.name, active.level));
-      const key = (slot && !['contAvg','subjAvg','appr','__ignore'].includes(slot)) ? slot : ('c:' + digNormLabel(label));
-      if(seen[key]) return; seen[key] = true;
-      out.push({ key, label: (digSlotDef(key)||{}).label || label });
+      const kc = digProvCompKey(slot, label, si.name);
+      if(seen[kc.key]) return; seen[kc.key] = true;
+      out.push({ key: kc.key, label: kc.label });
     });
     return out;
   };
   const body = entries.map(e=>{
     let status, link;
-    if(e.status === 'sid') status = '<span class="chip" style="border-color:var(--c-ok);color:var(--c-ok);">مطابق بالرقم التعريفي ✓</span>';
-    else if(e.status === 'nb') status = '<span class="chip" style="border-color:var(--c-ok);color:var(--c-ok);">مطابق بالاسم وتاريخ الميلاد ✓</span>';
-    else if(e.status === 'num') status = '<span class="chip">مطابق بالرقم</span>';
+    if(e.status === 'sid') status = '<span class="chip" style="border-color:var(--c-ok);color:var(--c-ok);">مطابق بالرقم التعريفي ✓ — معتمد آلياً</span>';
+    else if(e.status === 'nb') status = '<span class="chip" style="border-color:var(--c-ok);color:var(--c-ok);">مطابق بالاسم وتاريخ الميلاد ✓ — معتمد آلياً</span>';
+    else if(e.status === 'namenum') status = '<span class="chip" style="border-color:var(--c-ok);color:var(--c-ok);">مطابق بالاسم والرقم معاً ✓ — معتمد آلياً</span>';
+    else if(e.status === 'num') status = '<span class="chip" style="border-color:var(--c-ok);color:var(--c-ok);">مطابق بالرقم ✓ — معتمد آلياً</span>';
     else if(e.status === 'nameonly') status = '<span class="chip" style="border-color:var(--c-warn);color:var(--c-warn);">مطابق بالاسم فقط — تحقّق قبل الترحيل</span>';
     else if(e.status === 'conflict') status = '<span class="chip" style="border-color:var(--c-danger);color:var(--c-danger);">تعارض هوية ⚠</span>';
     else if(e.status === 'ambiguous') status = '<span class="chip" style="border-color:var(--c-danger);color:var(--c-danger);">غامض — يحتاج مراجعة ⚠</span>';
@@ -5094,7 +5175,9 @@ function reviewScannedRows(readRows){
       }
       return '<td><span class="only-mobile">' + escapeHtml(si.name) + '</span>' + (h || '<span class="muted">—</span>') + '</td>';
     }).join('');
+    const pickCell = '<td><span class="only-mobile">التحديد والاعتماد</span><label class="flex items-center gap-1" style="min-height:44px;cursor:pointer;" title="تحديد هذا الصف للترحيل — المطابقات الموثوقة محددة ومعتمدة آلياً مسبقاً"><input type="checkbox" data-pick="' + e.i + '"' + (e.target ? ' checked' : '') + ' style="width:22px;height:22px;">' + (e.target ? '<span class="text-sm" style="color:var(--c-ok);font-weight:800;">معتمد آلياً</span>' : '<span class="text-sm">تحديد للترحيل</span>') + '</label></td>';
     return '<tr' + (e.target ? '' : ' style="background:rgba(179,53,43,.07);"') + '>' +
+      pickCell +
       '<td><span class="only-mobile">الحالة</span>' + status + '</td>' +
       idCells +
       '<td><span class="only-mobile">الربط بجدول الرقمنة</span>' + link + '</td>' + cells + '</tr>';
@@ -5102,8 +5185,9 @@ function reviewScannedRows(readRows){
   const bg = openModal(
     '<div class="font-extrabold text-lg mb-2">التحقق البشري قبل الترحيل الذكي — كل المواد</div>' +
     '<p class="text-sm mb-2" style="font-weight:800;">' + DIG_MARK_RULE + '</p>' +
-    '<p class="text-sm mb-3">راجع كل سطر وصحّح ما يلزم. الهوية عند وجود تلميذ مطابق تُعرض من الملف للقراءة فقط ولا تُكتب من الصورة أبداً — الاستثناء الوحيد تلميذ جديد تُؤخذ هويته من حقول الإدخال اليدوي هنا. المطابقة بالاسم فقط تتطلب تأكيداً صريحاً بخانة الاختيار. كل علامة وجهتها مبيّنة في رأس عمود مادتها — بدّل الوجهة من القائمة إن لزم. الخلايا الحمراء مرفوضة القاعدة وتُرفض عند الترحيل إن بقيت كما هي، والمكوّنات بلا خانة تحتاج قرار ربط أو تجاهل قبل الترحيل. لن يُرحَّل شيء قبل ضغطك «ترحيل».</p>' +
-    '<div class="scan-review-wrap" style="overflow-x:auto;"><table class="data scan-review-table"><thead><tr><th>الحالة</th><th>الرقم التعريفي المدرسي</th><th>الرقم</th><th>اللقب والاسم</th><th>تاريخ الميلاد</th><th>الربط بجدول الرقمنة</th>' + headSubj + '</tr></thead><tbody>' + body + '</tbody></table></div>' +
+    '<p class="text-sm mb-3">راجع كل سطر وصحّح ما يلزم — والتعديل متاح مباشرة على أي خلية كما هو. <b>المطابقات الموثوقة (بالرقم التعريفي، أو بالاسم وتاريخ الميلاد، أو بالاسم والرقم معاً، أو بالرقم) معتمدة ومحددة آلياً فور المطابقة — لا نقر إضافي عليها.</b> المطابقة بالاسم فقط وحدها تتطلب تأكيداً صريحاً بخانة الاختيار في صفها، أو اعتماداً شاملاً بزر «تحديد الكل». الهوية عند وجود تلميذ مطابق تُعرض من الملف للقراءة فقط ولا تُكتب من الصورة أبداً — الاستثناء الوحيد تلميذ جديد تُؤخذ هويته من حقول الإدخال اليدوي هنا. كل علامة وجهتها مبيّنة في رأس عمود مادتها — بدّل الوجهة من القائمة إن لزم. الخلايا الحمراء مرفوضة القاعدة وتُرفض عند الترحيل إن بقيت كما هي، والمكوّنات بلا خانة تحتاج قرار ربط أو تجاهل قبل الترحيل. يُرحَّل فقط ما هو محدد عند ضغطك «ترحيل».</p>' +
+    '<div class="flex gap-2 flex-wrap items-center mb-2"><button type="button" class="btn btn-soft" id="scan-pick-all" style="min-height:44px;">☑ تحديد الكل</button><button type="button" class="btn btn-ghost" id="scan-pick-none" style="min-height:44px;">☐ إلغاء تحديد الكل</button><span class="chip" id="scan-pick-count"></span><span class="text-sm muted">«تحديد الكل» يحدد كل الصفوف دفعة واحدة ويعتمد أيضاً المطابقات بالاسم فقط — راجع الصفوف قبل الترحيل، وأي تعديل يبقى متاحاً على الخلية نفسها.</span></div>' +
+    '<div class="scan-review-wrap" style="overflow-x:auto;"><table class="data scan-review-table"><thead><tr><th>التحديد والاعتماد</th><th>الحالة</th><th>الرقم التعريفي المدرسي</th><th>الرقم</th><th>اللقب والاسم</th><th>تاريخ الميلاد</th><th>الربط بجدول الرقمنة</th>' + headSubj + '</tr></thead><tbody>' + body + '</tbody></table></div>' +
     '<div class="scan-actions flex gap-2 mt-3 flex-wrap"><button class="btn btn-brand" id="scan-merge">ترحيل الأسطر المراجعة إلى شيتاتها</button><button class="btn btn-ghost" id="scan-cancel">إلغاء</button></div>',
     { wide: true }
   );
@@ -5113,6 +5197,28 @@ function reviewScannedRows(readRows){
       $$('[data-link-slot]', bg).forEach(o=>{ if(o !== sel && o.getAttribute('data-label') === sel.getAttribute('data-label') && o.getAttribute('data-subj') === sel.getAttribute('data-subj')) o.value = sel.value; });
     });
   });
+  /* تحديد الصفوف: المطابقات الموثوقة محددة مسبقاً (اعتماد آلي)، و«تحديد الكل» يحدد
+     الجميع دفعة واحدة ويعتمد معه المطابقات بالاسم فقط، والعدّاد يبيّن المحدد لحظياً */
+  const pickCount = ()=>{
+    const all = $$('[data-pick]', bg);
+    const el = $('#scan-pick-count', bg);
+    if(el) el.textContent = 'المحدد للترحيل: ' + all.filter(c=> c.checked).length + ' من ' + all.length + ' صفاً';
+  };
+  $$('[data-pick]', bg).forEach(c=> c.addEventListener('change', pickCount));
+  $$('[data-confirm-name]', bg).forEach(c=> c.addEventListener('change', ()=>{
+    if(c.checked){ const p = bg.querySelector('[data-pick="' + c.getAttribute('data-confirm-name') + '"]'); if(p) p.checked = true; }
+    pickCount();
+  }));
+  const _pa = $('#scan-pick-all', bg);
+  if(_pa) _pa.onclick = ()=>{
+    $$('[data-pick]', bg).forEach(c=>{ c.checked = true; });
+    $$('[data-confirm-name]', bg).forEach(c=>{ c.checked = true; });
+    pickCount();
+    toast('حُدّدت كل الصفوف دفعة واحدة — واعتُمدت بهذا التحديد المطابقات بالاسم فقط أيضاً. راجع ثم اضغط «ترحيل».');
+  };
+  const _pn = $('#scan-pick-none', bg);
+  if(_pn) _pn.onclick = ()=>{ $$('[data-pick]', bg).forEach(c=>{ c.checked = false; }); pickCount(); };
+  pickCount();
   $('#scan-cancel', bg).onclick = closeModal;
   $('#scan-merge', bg).onclick = ()=>{
     /* يُمنع الترحيل ما دام توجد تسمية بلا قرار ربط */
@@ -5152,9 +5258,9 @@ function reviewScannedRows(readRows){
           if(typeof raw !== 'object'){ if(!compSeen['mark']){ compSeen['mark'] = true; compList.push({ key:'mark', label:'العلامة' }); } return; }
           Object.keys(raw).forEach(label=>{
             const slot = digAutoSlot(label, digMapKey(si.name, active.level));
-            const key = (slot && !['contAvg','subjAvg','appr','__ignore'].includes(slot)) ? slot : ('c:' + digNormLabel(label));
-            if(compSeen[key]) return; compSeen[key] = true;
-            compList.push({ key, label: (digSlotDef(key)||{}).label || label });
+            const kc = digProvCompKey(slot, label, si.name);
+            if(compSeen[kc.key]) return; compSeen[kc.key] = true;
+            compList.push({ key: kc.key, label: kc.label });
           });
         });
         if(!compList.length) compList = digSchemaComps(si.name, active.level);
@@ -5168,6 +5274,9 @@ function reviewScannedRows(readRows){
       return v || si.defCtx || null;
     };
     entries.forEach(e=>{
+      /* صف غير محدد لا يُرحَّل — التحديد هو قرار المستخدم (والموثوق محدد آلياً مسبقاً) */
+      const pick = bg.querySelector('[data-pick="' + e.i + '"]');
+      if(pick && !pick.checked){ ignored++; return; }
       let row = e.target;
       if(!row && e.status === 'nameonly' && e.candidate){
         const chkBox = bg.querySelector('[data-confirm-name="' + e.i + '"]');
@@ -5829,6 +5938,7 @@ function init(){
   paperField('#paper-date','date'); paperField('#paper-section','section'); paperField('#paper-duration','duration');
   paperField('#paper-orient','orient'); paperField('#paper-view','view'); paperField('#paper-grid','grid'); paperField('#paper-wm','wm'); paperField('#paper-fit','fitOne');
   /* الرقمنة */
+  syncPrintSetupControls();
   $('#dig-import-btn').onclick = ()=> $('#dig-import').click();
   $('#dig-import').onchange = e=>{ if(e.target.files[0]) importDigExcel(e.target.files[0]); e.target.value=''; };
   $('#dig-scan-btn').onclick = ()=> $('#dig-scan').click();
