@@ -860,7 +860,7 @@ html.dark .voice-pending{ background:#4a3d12 !important; }
     </div>
     <div id="dig-cards" class="hidden-i"></div>
     <div id="dig-voice-log" class="mt-3"></div>
-    <p class="muted text-sm mt-2">مدخلات الهوية الأربعة ثابتة لا تتغير — الرقم التعريفي المدرسي، الرقم، اللقب والاسم، تاريخ الميلاد — وهي مفتاح التلميذ في الجدول عبر كل الفصول والسنوات والشيتات، وتُكتب في الوثيقة الرسمية عند التصدير الجراحي. تُقبل الأرقام العربية والمشرقية (مثال: ٨٫٥). معدل التقويم المستمر = متوسط مكوّنات التقويم، ومعدل المادة = (معدل التقويم المستمر + الاختبار) ÷ 2 عند وجود اختبار. التقدير يُدرج آلياً من ملفات التقديرات الستة حسب مجال معدل المادة، ويمكن تعديله يدوياً قبل التصدير فيُثبَّت كما كتبته.</p>
+    <p class="muted text-sm mt-2">مدخلات الهوية الأربعة ثابتة لا تتغير — الرقم التعريفي المدرسي، الرقم، اللقب والاسم، تاريخ الميلاد — وهي مفتاح التلميذ في الجدول عبر كل الفصول والسنوات والشيتات، وتُكتب في الوثيقة الرسمية عند التصدير الجراحي. تُقبل الأرقام العربية والمشرقية (مثال: ٨٫٥). معدل التقويم المستمر = متوسط مكوّنات التقويم، ومعدل المادة = (معدل التقويم المستمر + الاختبار) ÷ 2 عند وجود اختبار. أما التربية البدنية والتربية التشكيلية والتربية الموسيقية فلا علامة اختبار لها إطلاقاً: علامتها الوحيدة هي «معدل التقويم المستمر /10» كما في الملف الرسمي، وهي نفسها معدل المادة، وتقديرها يُحسب منها. التقدير يُدرج آلياً من ملفات التقديرات الستة حسب مجال معدل المادة، ويمكن تعديله يدوياً قبل التصدير فيُثبَّت كما كتبته.</p>
   </div>
 </section>
 
@@ -3414,8 +3414,10 @@ function digSlotDef(key){ return DIG_SLOT_DEFS.find(d=> d.key===key) || null; }
 /* ===== جداول التخصصات والسنوات — مرجع ملزم لشاشة الإدخال والترحيل والاستيراد =====
    أعمدة كل مادة حسب تخصصها وسنتها: «الكتابة والإملاء» للسنتين الأولى والثانية مقابل
    «الإنتاج الكتابي» للسنوات الثالثة والرابعة والخامسة، ومواد بعلامة اختبار واحدة فقط،
-   وتخصص التربية البدنية بمعدل تقويم مستمر واحد، والإنجليزية والفرنسية كمكوّنات العربية
-   لكن باسم مادتهما. لسان «worksheet» يُتجاهل تماماً في الاستيراد (انظر importDigExcel). */
+   وتخصصات التربية البدنية والتربية التشكيلية والتربية الموسيقية بمعدل تقويم مستمر واحد
+   (عمود «معدل التقويم المستمر /10» في الملف الرسمي — لا علامة اختبار لها إطلاقاً)،
+   والإنجليزية والفرنسية كمكوّنات العربية لكن باسم مادتهما. لسان «worksheet» يُتجاهل
+   تماماً في الاستيراد (انظر importDigExcel). */
 function digLevelYear(level){
   const n = normalizeDigits(digNormLabel(level));
   if(n.includes('اولي')) return 1;
@@ -3427,16 +3429,19 @@ function digLevelYear(level){
   return m ? +m[0] : 0;
 }
 function digSchemaComps(subject, level){
-  const s = String(subject||'');
+  /* المطابقة على الاسم المطبَّع (digNormLabel يوحّد الهمزات) حتى لا تسقط مادة من
+     فرعها بسبب صيغة همزة — كما كانت «التربية الإسلامية» تفلت من فرع الاختبار الواحد
+     لأن النمط «اسلامية» لا يطابق «إسلامية» بالهمزة */
+  const s = digNormLabel(subject);
   const yr = digLevelYear(level);
   const L = k => (digSlotDef(k)||{}).label || k;
-  if(/بدنية/.test(s)) return [{ key:'mark', label:'معدل التقويم المستمر' }];
+  if(/بدنية|تشكيلية|موسيقية/.test(s)) return [{ key:'mark', label:'معدل التقويم المستمر' }];
   if(/عربي|انجليز|إنجليز|فرنسي/.test(s)){
     const wLabel = (/عربي/.test(s) && (yr===1 || yr===2)) ? 'الكتابة والإملاء' : 'الإنتاج الكتابي';
     return [ {key:'oral',label:L('oral')}, {key:'reading',label:L('reading')}, {key:'writing',label:wLabel}, {key:'exam',label:'الاختبار'} ];
   }
   if(/رياضي/.test(s)) return [ {key:'numbers',label:L('numbers')}, {key:'measure',label:L('measure')}, {key:'data',label:L('data')}, {key:'geometry',label:L('geometry')}, {key:'exam',label:'الاختبار'} ];
-  if(/اسلامية|علمية|مدنية|تاريخ|تشكيلية|موسيقية/.test(s)) return [ {key:'exam',label:'الاختبار'} ];
+  if(/اسلامية|علمية|مدنية|تاريخ/.test(s)) return [ {key:'exam',label:'الاختبار'} ];
   return [ {key:'mark', label:'العلامة'} ];
 }
 function digSubjectsForYear(yr){
@@ -3535,6 +3540,45 @@ function digMigrateLegacy(){
         if(store[ctx] === undefined) store[ctx] = store[k];
         if(ctx !== k) delete store[k];
       });
+    });
+  });
+  /* إصلاح موثّق: التربية التشكيلية والتربية الموسيقية (والبدنية) علامتها الوحيدة في
+     الملف الرسمي هي «معدل التقويم المستمر /10» — لا عمود اختبار لها. وثائق حُفظت من
+     إصدار أقدم بمكوّن «الاختبار» أو بمكوّن مخصص لتسمية «معدل التقويم المستمر» كانت
+     توجّه العلامة إلى خانة غير موجودة في شيت الملف فلا تصل أبداً. تُصحَّح بنية هذه
+     الوثائق هنا (بعد توحيد مفاتيح السياق أعلاه)، وتُنقل قيمها المخزنة إلى خانة
+     العلامة الصحيحة دون فقدان أي قيمة، ثم يُعاد حساب معدل المادة والتقدير منها. */
+  state.dig.docs.forEach(d=>{
+    if(!/بدنية|تشكيلية|موسيقية/.test(String(d.subject || ''))) return;
+    const want = digSchemaComps(d.subject, d.level);
+    const curKeys = (d.comps || []).map(c=> c.key);
+    const wrong = curKeys.some(k=> k === 'exam' || String(k).startsWith('c:')) ||
+      JSON.stringify(curKeys) !== JSON.stringify(want.map(c=> c.key)) ||
+      JSON.stringify((d.comps || []).map(c=> c.label)) !== JSON.stringify(want.map(c=> c.label));
+    if(!wrong) return;
+    const oldKeys = curKeys.filter(k=> k !== 'mark');
+    d.comps = want;
+    state.dig.rows.forEach(row=>{
+      const st = (row.comp || {})[d.ctx]; if(!st) return;
+      oldKeys.forEach(k=>{
+        if(st[k] !== undefined && st[k] !== null && st[k] !== '' && (st.mark === undefined || st.mark === null || st.mark === '')) st.mark = st[k];
+        if(k !== 'mark') delete st[k];
+      });
+      digSyncRow(row, d.ctx);
+    });
+  });
+  /* البصمة نفسها في الاتجاه المعاكس: وثيقة إسلامية حُفظت بمكوّن «العلامة» وحده لأن
+     نمط «اسلامية» لم يطابق «إسلامية» بالهمزة في إصدار أقدم — تُعاد إلى مكوّن الاختبار
+     وتُنقل قيمها إليه، فلا تبقى علاماتها بلا خانة في شيت الملف الرسمي */
+  state.dig.docs.forEach(d=>{
+    if(!/إسلامية|اسلامية/.test(String(d.subject || ''))) return;
+    if(!((d.comps || []).length === 1 && d.comps[0].key === 'mark')) return;
+    d.comps = digSchemaComps(d.subject, d.level);
+    state.dig.rows.forEach(row=>{
+      const st = (row.comp || {})[d.ctx]; if(!st) return;
+      if(st.mark !== undefined && st.mark !== null && st.mark !== '' && (st.exam === undefined || st.exam === null || st.exam === '')) st.exam = st.mark;
+      delete st.mark;
+      digSyncRow(row, d.ctx);
     });
   });
   digRenumberRows();
@@ -3716,6 +3760,7 @@ function digDocType(doc){
   const others = keys.filter(k=> k !== 'exam');
   if(hasExam && others.length) return { k:'cont', label:'بتقويم مستمر' };
   if(hasExam) return { k:'examonly', label:'اختبار فقط' };
+  if(keys.length === 1 && keys[0] === 'mark' && /تقويم مستمر/.test(String((doc.comps||[])[0].label || ''))) return { k:'single', label:'معدل تقويم مستمر فقط' };
   return { k:'single', label:'علامة واحدة' };
 }
 function digCtxValueCount(ctx){
@@ -4540,6 +4585,11 @@ function digEditMapping(){
   const doc = digDocByCtx(sheet.ctx) || digDoc();
   openDigMapping(sheet.cols.marks, digMapKey(doc.subject, doc.level), ()=>{
     doc.comps = digDocCompsFromCols(sheet.cols.marks);
+    if(!doc.comps.length && /بدنية|تشكيلية|موسيقية/.test(String(doc.subject || ''))){
+      /* مواد التقويم المستمر الواحد: عمودها «معدل التقويم المستمر» خانة علامة لا خانة محسوبة */
+      sheet.cols.marks.forEach(mc=>{ if(mc.slot === 'contAvg') mc.slot = 'mark'; });
+      doc.comps = digSchemaComps(doc.subject, doc.level);
+    }
     markDirty(); renderDigTable();
     toast('حُدّث ربط أعمدة الورقة «' + sheet.sheetName + '» وحُفظ لهذه المادة والسنة.', digDupNotes.length ? { details: digDupNotes.join('\n') } : {});
   });
@@ -4611,8 +4661,10 @@ function digIngestSheet(desc){
   const dupNotes = digDupNotes.slice();
   let usedTemplate = false;
   if(!comps.length){
-    /* تخصص التربية البدنية: عموده الوحيد «معدل التقويم المستمر» قيمة مُدخلة لا محسوبة */
-    if(/بدنية/.test(subject)) cols.marks.forEach(mc=>{ if(mc.slot==='contAvg') mc.slot='mark'; });
+    /* تخصصات التقويم المستمر الواحد (البدنية والتشكيلية والموسيقية): عمودها الوحيد
+       «معدل التقويم المستمر» قيمة مُدخلة لا محسوبة — يُربط بخانة العلامة فيُقرأ من
+       الملف ويُكتب فيه، بدل توجيهه لخانة اختبار غير موجودة في شيت هذه المواد */
+    if(/بدنية|تشكيلية|موسيقية/.test(subject)) cols.marks.forEach(mc=>{ if(mc.slot==='contAvg') mc.slot='mark'; });
     comps = digSchemaComps(subject, level);
     usedTemplate = true;
   }
@@ -4855,9 +4907,9 @@ function digScanPrompt(){
     'لكل تلميذ أعد: الرقم (num) واللقب (family) والاسم (name) فقط — الكشف لا يحوي عموداً للرقم التعريفي المدرسي ولا لتاريخ الميلاد، فلا تطلبهما ولا تخترع لهما أي قيمة ولا تكتبهما في الناتج إطلاقاً. ' +
     'المواد الممكنة: ' + DIG_SUBJECTS.join('، ') + ' — أعد فقط المواد الظاهرة فعلاً في الكشف. ' +
     'مكوّنات المواد بأسمائها الرسمية الكاملة (وسّع الاختصارات إليها): اللغة العربية واللغة الإنجليزية واللغة الفرنسية: التعبير والتواصل الشفوي، القراءة والمحفوظات، الإنتاج الكتابي (أو الكتابة والإملاء للسنتين الأولى والثانية)، الاختبار. الرياضيات: الأعداد والحساب، المقادير والقياس، تنظيم المعطيات، الفضاء والهندسة، الاختبار. ' +
-    'المواد ذات العلامة الواحدة — التربية الإسلامية، التربية العلمية والتكنولوجية، التربية المدنية، التاريخ، التاريخ والجغرافيا، التربية التشكيلية، التربية الموسيقية — أعد قيمتها على الشكل {"الاختبار": القيمة}. التربية البدنية والرياضية: {"معدل التقويم المستمر": القيمة}. ' +
+    'المواد ذات العلامة الواحدة — التربية الإسلامية، التربية العلمية والتكنولوجية، التربية المدنية، التاريخ، التاريخ والجغرافيا — أعد قيمتها على الشكل {"الاختبار": القيمة}. التربية البدنية والرياضية والتربية التشكيلية والتربية الموسيقية: لا علامة اختبار لها إطلاقاً — أعد قيمتها على الشكل {"معدل التقويم المستمر": القيمة} حصراً. ' +
     'العلامات أرقام من 0 إلى 10 بخطوة 0.25 فقط، كما هي مكتوبة (حوّل الأرقام المشرقية إلى غربية). الخلية الفارغة أو غير الواضحة: احذف مفتاحها ولا تخترع رقماً أبداً، والمادة غير الموجودة في الكشف احذف مفتاحها. ' +
-    'أعد JSON فقط بهذا الشكل: {"rows":[{"num":1,"family":"اللقب","name":"الاسم","subjects":{"اللغة العربية":{"التعبير والتواصل الشفوي":8,"القراءة والمحفوظات":7.5,"الإنتاج الكتابي":9,"الاختبار":8},"الرياضيات":{"الأعداد والحساب":9,"الاختبار":8.5},"التربية التشكيلية":{"الاختبار":7}}}]} — أعد كل الصفوف المقروءة حتى لو لم تتأكد من اسم صاحبها.';
+    'أعد JSON فقط بهذا الشكل: {"rows":[{"num":1,"family":"اللقب","name":"الاسم","subjects":{"اللغة العربية":{"التعبير والتواصل الشفوي":8,"القراءة والمحفوظات":7.5,"الإنتاج الكتابي":9,"الاختبار":8},"الرياضيات":{"الأعداد والحساب":9,"الاختبار":8.5},"التربية التشكيلية":{"معدل التقويم المستمر":7}}}]} — أعد كل الصفوف المقروءة حتى لو لم تتأكد من اسم صاحبها.';
 }
 async function scanMarksFile(file){
   if(!state.apiKey) return toast('القراءة بالذكاء الاصطناعي تحتاج مفتاحاً — اضبطه من زر المفتاح في الترويسة.', {error:true});
@@ -5124,12 +5176,13 @@ function digResolveSubjectMarks(rawMarks, destDoc, overrides){
   return { cells: out, lost };
 }
 /* مفتاح مكوّن مؤقت عند إنشاء شيت من كشف مقروء: الخانات المحسوبة (معدل التقويم المستمر/
-   معدل المادة/التقدير) لا تصير مكوّنات إدخال — إلا في التربية البدنية حيث «معدل التقويم
-   المستمر» هو علامتها الوحيدة فيأخذ مفتاح العلامة mark بتسميته الأصلية (كان يسقط قبلاً في
-   مكوّن مخصص c:… فتضيع قيمته عند استيراد الشيت الرسمي لاحقاً). غير ذلك: مكوّن مخصص بتسميته. */
+   معدل المادة/التقدير) لا تصير مكوّنات إدخال — إلا في مواد التقويم المستمر الواحد
+   (البدنية والتشكيلية والموسيقية) حيث «معدل التقويم المستمر» هو علامتها الوحيدة فيأخذ
+   مفتاح العلامة mark بتسميته الأصلية (كان يسقط قبلاً في مكوّن مخصص c:… فتضيع قيمته عند
+   استيراد الشيت الرسمي لاحقاً). غير ذلك: مكوّن مخصص بتسميته. */
 function digProvCompKey(slot, label, subjectName){
   if(slot && !['contAvg','subjAvg','appr','__ignore'].includes(slot)) return { key: slot, label: (digSlotDef(slot)||{}).label || label };
-  if(slot === 'contAvg' && /بدنية/.test(String(subjectName||''))) return { key: 'mark', label: String(label || 'معدل التقويم المستمر') };
+  if(slot === 'contAvg' && /بدنية|تشكيلية|موسيقية/.test(String(subjectName||''))) return { key: 'mark', label: 'معدل التقويم المستمر' };
   return { key: 'c:' + digNormLabel(label), label: String(label || '') };
 }
 function reviewScannedRows(readRows){
@@ -7023,10 +7076,16 @@ function defaultSubjectsLib(){
     { name:'النشاط العلمي', custom:false, years:[1,2], notes:'ملاحظة وتجريب واستنتاج.', structure:[ S('التمرين الأول', 3, 3), S('التمرين الثاني', 3, 3), S('الوضعية الإدماجية', 4, 1) ] },
     { name:'التاريخ والجغرافيا', custom:false, years:[4,5], notes:'مادة رسمية للسنتين الرابعة والخامسة: تمرين في التاريخ وتمرين في الجغرافيا ثم وضعية إدماجية.', structure:[ S('التمرين الأول: التاريخ', 3, 3), S('التمرين الثاني: الجغرافيا', 3, 3), S('الوضعية الإدماجية', 4, 1) ] },
     { name:'التاريخ', custom:false, years:[3], notes:'مادة رسمية للسنة الثالثة: تمرينان حول دروس الفصل ثم وضعية إدماجية.', structure:[ S('التمرين الأول', 3, 3), S('التمرين الثاني', 3, 3), S('الوضعية الإدماجية', 4, 1) ] },
-    { name:'التربية التشكيلية', custom:false, years:ALL.slice(), notes:'مادة اختبار فقط لكل السنوات: أسئلة حول الألوان والأشكال والعمل الفني، مع نشاط تطبيقي مرسوم.', structure:[ S('الاختبار', 10, 5) ] },
-    { name:'التربية الموسيقية', custom:false, years:ALL.slice(), notes:'مادة اختبار فقط لكل السنوات: أسئلة حول الأناشيد والإيقاع والآلات الموسيقية والاستماع.', structure:[ S('الاختبار', 10, 5) ] }
+    { name:'التربية التشكيلية', custom:false, years:ALL.slice(), notes:'في الرقمنة والملف الرسمي علامتها «معدل التقويم المستمر /10» فقط — لا علامة اختبار لها في أي سنة. ورقة النشاط المولّدة هنا (ألوان وأشكال وعمل فني، مع نشاط تطبيقي مرسوم) تُحتسب علامتها ضمن معدل التقويم المستمر.', structure:[ S('نشاط التقويم المستمر', 10, 5) ] },
+    { name:'التربية الموسيقية', custom:false, years:ALL.slice(), notes:'في الرقمنة والملف الرسمي علامتها «معدل التقويم المستمر /10» فقط — لا علامة اختبار لها في أي سنة. ورقة النشاط المولّدة هنا (أناشيد وإيقاع وآلات موسيقية واستماع) تُحتسب علامتها ضمن معدل التقويم المستمر.', structure:[ S('نشاط التقويم المستمر', 10, 5) ] }
   ];
 }
+/* ملاحظات/بنى افتراضية قديمة للتشكيلية والموسيقية كانت تصفهما بـ«اختبار فقط» — تُصحَّح
+   في المكتبات المحفوظة غير المعدّلة يدوياً لأن علامتهما الرسمية معدل تقويم مستمر فقط */
+const LEGACY_CONT_SUBJ_FIX = {
+  'التربية التشكيلية': 'مادة اختبار فقط لكل السنوات: أسئلة حول الألوان والأشكال والعمل الفني، مع نشاط تطبيقي مرسوم.',
+  'التربية الموسيقية': 'مادة اختبار فقط لكل السنوات: أسئلة حول الأناشيد والإيقاع والآلات الموسيقية والاستماع.'
+};
 function ensureSubjectsLib(){
   if(!Array.isArray(state.subjectsLib) || !state.subjectsLib.length){ state.subjectsLib = defaultSubjectsLib(); markDirty(); return state.subjectsLib; }
   /* دمج المواد الرسمية الناقصة في المكتبات المحفوظة من قبل (تاريخ وجغرافيا، تشكيلية، موسيقية…) دون مساس بمواد المستخدم وتعديلاته،
@@ -7039,6 +7098,11 @@ function ensureSubjectsLib(){
     const ex = state.subjectsLib.find(s=> s.name === d.name);
     if(!ex){ state.subjectsLib.push(JSON.parse(JSON.stringify(d))); changed = true; }
     else if(!Array.isArray(ex.years) || !ex.years.length){ ex.years = d.years.slice(); changed = true; }
+    else if(!ex.custom && LEGACY_CONT_SUBJ_FIX[d.name] && ex.notes === LEGACY_CONT_SUBJ_FIX[d.name]){
+      ex.notes = d.notes;
+      if(Array.isArray(ex.structure) && ex.structure.length === 1 && ex.structure[0].label === 'الاختبار') ex.structure = JSON.parse(JSON.stringify(d.structure));
+      changed = true;
+    }
   });
   state.subjectsLib.forEach(s=>{ if(!Array.isArray(s.years) || !s.years.length){ s.years = [1,2,3,4,5]; changed = true; } });
   if(changed) markDirty();
