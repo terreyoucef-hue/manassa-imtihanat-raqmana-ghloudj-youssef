@@ -186,6 +186,14 @@ select.ribbon-sel{ min-height:40px; padding:.3rem .5rem; border-radius:.55rem; b
 .ex-tool-btn:hover { background: #e2e8f0; }
 .ex-tool-btn-del { background: #fef2f2; color: #dc2626; border-color: #fecaca; }
 .ex-tool-btn-ai { background: #eef2ff; color: #3730a3; border-color: #a5b4fc; }
+.ex-tool-btn-delmode { background: #7f1d1d; color: #fff; border-color: #991b1b; font-weight: 800; }
+.ex-tool-btn-delmode:hover { background: #991b1b; }
+.ex-tool-btn-delmode.on { background: #dc2626; border-color: #b91c1c; }
+/* وضع الحذف الدقيق داخل التمرين: علامة ✕ حمراء بجانب كل عنصر قابل للحذف تحديداً */
+.ex-block.ex-del-mode { outline: 2px dashed #dc2626 !important; outline-offset: 3px; }
+.del-x { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: #dc2626; color: #fff; border: 1.5px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.35); font-size: 12px; font-weight: 900; line-height: 1; cursor: pointer; margin-inline-start: 6px; vertical-align: middle; padding: 0; }
+.del-x:hover { background: #991b1b; transform: scale(1.12); }
+@media print{ .del-x{ display:none !important; } }
 .ex-drag-handle { cursor: grab; user-select: none; background: #ecfdf5; color: #065f46; border: 1px solid #6ee7b7; }
 .ex-block.dragging { opacity: 0.45; }
 .smart-table-bar { display:flex; justify-content:flex-end; gap:3px; margin-bottom:3px; }
@@ -488,6 +496,12 @@ html.dark .voice-pending{ background:#4a3d12 !important; }
       </div>
       <div class="card lg:col-span-2">
         <div class="font-extrabold mb-2">المصدر (للمهمتين: الاستخراج والتنسيق)</div>
+        <div class="mb-3"><label class="lbl" for="cfg-transfer">وضع استيراد المرفقات لغرض توليد الاختبارات</label>
+          <select class="inp" id="cfg-transfer">
+            <option value="literal" selected>📥 نقل حرفي — كما هو مرفق تماماً (نفس عدد التمارين والوضعيات ونوعيتها ونفس العلامات، دون أي اقتراح من الذكاء)</option>
+            <option value="ai">✨ توليد / تحسين بالذكاء الاصطناعي — يسمح للذكاء بالاقتراح وإعادة البناء</option>
+          </select>
+          <p class="muted mt-1" style="font-size:.78rem;">في وضع <b>«النقل الحرفي»</b> يُرحَّل الامتحان المستورد (PDF / Word / صور / ZIP / RAR) شكلاً ومضموناً كما هو مرفق تماماً — بنفس عدد التمارين والوضعيات الإدماجية ونوعية كل تمرين ومقترح علاماته — بالاستخراج الحرفي والمطابقة البنيوية، دون تلخيص أو إعادة صياغة أو تغيير أي علامة. اقتراحات الذكاء التحسينية <b>مغلقة افتراضياً</b> في هذا المسار ولا تُفعَّل إلا باختيار وضع الذكاء هنا أو بطلب صريح منك داخل الاستوديو. وبعد النقل، كل تمرين وكل سؤال وكل سطر وكل علامة قابل للتعديل والحذف والإضافة وإعادة الترتيب في ورقة A4 بمرونة كاملة.</p></div>
         <div class="flex gap-2 flex-wrap mb-2">
           <button class="btn btn-ghost" id="src-file-btn">اختيار ملفات (صور متعددة / ZIP / RAR / PDF / Word)</button>
           <input type="file" id="src-file" class="hidden-i" multiple accept="image/*,.pdf,.doc,.docx,.txt,.zip,.rar">
@@ -1862,6 +1876,7 @@ function getExamConfig(){
   return {
     engine: $('#cfg-engine').value,
     task: $('#cfg-task').value,
+    transfer: ($('#cfg-transfer') && $('#cfg-transfer').value) || 'literal',
     subject: $('#cfg-subject').value,
     cycle: $('#cfg-cycle').value,
     level: $('#cfg-level').value,
@@ -1894,12 +1909,22 @@ function buildExamPrompt(cfg){
   if(cfg.task==='extract') taskLine = 'استخرج الموضوع من المصدر المرفق وأعد تصميمه مع الحفاظ التام والحرفي على محتواه دون تغيير أي سؤال أو رقم.';
   if(cfg.task==='format') taskLine = 'نَسِّق الموضوع الموجود في المصدر وحسّن إخراجه فقط دون تغيير محتواه.';
   if(activeSrcFocus) taskLine += ' تنبيه حاسم: المصدر المرفق قد يجمع امتحانات عدة مواد — استخرج فقط امتحان مادة «' + activeSrcFocus + '» وحده، ببنيته ومحتواه الحرفي كما هو في المصدر (نفس التمارين والأسئلة والأرقام والترتيب)، وتجاهل امتحانات المواد الأخرى تماماً.';
+  /* وضع «النقل الحرفي»: يُرحَّل الامتحان المستورد كما هو مرفق تماماً — لا تغيير في عدد التمارين أو نوعيتها أو علاماتها، ولا أي اقتراح تحسيني من الذكاء */
+  const literal = cfg.literalMode !== undefined ? !!cfg.literalMode : (cfg.transfer === 'literal' && cfg.task !== 'generate');
+  let structLine = 'البنية الإلزامية: ' + countDesc + ' — مجموع النقاط النهائي يجب أن يساوي 10 تماماً.';
+  let diffLine = 'توزيع الصعوبة المطلوب: سهل ' + cfg.difficulty.easy + '%، متوسط ' + cfg.difficulty.med + '%، صعب ' + cfg.difficulty.hard + '%.';
+  if(literal){
+    taskLine = 'انقل الموضوع من المصدر المرفق نقلاً حرفياً كاملاً (شكلاً ومضموناً): انسخ كل تمرين وكل وضعية وكل سؤال وكل رقم وكل جدول كما هو حرفياً، دون تلخيص أو إعادة صياغة أو تغيير ترتيب أو حذف أو إضافة. إن وُجد في المصدر تصحيح نموذجي أو شبكة/مقترح علامات، انقله في answerKey كما هو حرفياً؛ وإن لم يوجد، اترك حقلي solution وcriteria فارغين ولا تخترع أي حلول.';
+    if(activeSrcFocus) taskLine += ' تنبيه حاسم: المصدر قد يجمع امتحانات عدة مواد — انقل فقط امتحان مادة «' + activeSrcFocus + '» وحده كما هو حرفياً، وتجاهل امتحانات المواد الأخرى تماماً.';
+    structLine = 'قاعدة النقل الحرفي الصارمة: حافظ على نفس عدد التمارين والوضعيات الإدماجية الموجودة في المصدر، ونفس نوعية كل تمرين، ونفس نقاط كل تمرين وعلاماته الجزئية كما وردت في المصدر تماماً. مجموع النقاط هو مجموع المصدر نفسه كما هو، حتى لو لم يساوِ 10. ممنوع منعاً باتاً: إضافة تمرين أو حذفه أو دمجه أو تقسيمه، تغيير نقاط أي تمرين أو إعادة توزيعها أو موازنة المجموع إلى 10، أو اقتراح أي تحسين أو بديل.';
+    diffLine = 'لا تطبّق أي توزيع صعوبة ولا أي بنية جاهزة ولا أي قالب محتوى — المصدر المرفق وحده هو المرجع الوحيد للنقل.';
+  }
   return [
     'أنت خبير في إعداد مواضيع التقييم المدرسية الجزائرية.',
     'المهمة: ' + taskLine,
     'المادة: ' + cfg.subject + ' | الطور: ' + cfg.cycle + ' | المستوى: ' + cfg.level + ' | ' + cfg.term + ' | نوع التقييم: ' + cfg.evalType,
-    'البنية الإلزامية: ' + countDesc + ' — مجموع النقاط النهائي يجب أن يساوي 10 تماماً.',
-    'توزيع الصعوبة المطلوب: سهل ' + cfg.difficulty.easy + '%، متوسط ' + cfg.difficulty.med + '%، صعب ' + cfg.difficulty.hard + '%.',
+    structLine,
+    diffLine,
     cfg.sourceText ? ('نص المصدر:\n' + cfg.sourceText) : '',
     'أعد النتيجة بصيغة JSON فقط دون أي شرح، بالمخطط التالي:',
     '{"title":"عنوان الموضوع","exercises":[{"label":"التمرين الأول","topic":"المحور","points":2,"intro":"سند أو مقدمة اختيارية","questions":["سؤال 1","سؤال 2"],"tableData":null,"svgDiagram":""}],"answerKey":[{"label":"التمرين الأول","points":2,"solution":"الحل النموذجي المفصّل","criteria":"معايير التصحيح"}],"meta":{"notes":""}}',
@@ -1985,6 +2010,39 @@ function localGenerateExam(cfg){
     meta: { engine: 'local_fast', generatedAt: new Date().toISOString() }
   };
 }
+/* نقل حرفي محلي بالأكواد والتقنيات: مطابقة بنيوية للنص المستخرج من المرفق (Word/نص ملصوق/نص PDF المستخرج) —
+   نفس التمارين والوضعيات ونقاطها كما وردت حرفياً، دون توليد أو تلخيص أو إعادة صياغة أو اختراع حلول */
+function localLiteralParse(text, cfg){
+  const lines = String(text || '').split(/\r?\n/).map(s=> s.trim()).filter(Boolean);
+  const headRe = /^(التمرين|الوضعية|الجزء|القسم)([\s:：]|$)/;
+  const ptsRe = /\(?\s*(\d+(?:[.,]\d+)?)\s*(نقاط|نقطة|ن)\s*\)?/;
+  /* أسطر الترويسة الرسمية لا تدخل جسم أي تمرين: الورقة تولّد ترويستها الرسمية بنفسها، فتُستبعد من المتن المنقول */
+  const hdrRe = /الجمهورية الجزائرية|وزارة التربية|مديرية التربية|السنة الدراسية|مدرسة\s+\d|المدة\s*[:：]/;
+  const exercises = [];
+  let cur = null, preamble = [];
+  const newEx = line=>{
+    let pts = 0; const m = line.match(ptsRe); if(m) pts = parseFloat(m[1].replace(',', '.')) || 0;
+    const label = line.replace(ptsRe, '').replace(/[:：]\s*$/, '').trim() || 'تمرين كما ورد في المصدر';
+    return { label, topic:'', points: pts, intro:'', questions: [], tableData: null, svgDiagram: '' };
+  };
+  lines.forEach(ln=>{
+    if(headRe.test(ln)){
+      if(cur) exercises.push(cur);
+      cur = newEx(ln);
+      if(preamble.length){ cur.intro = preamble.join('\n'); preamble = []; }
+    } else if(!cur){ if(!hdrRe.test(ln)) preamble.push(ln); }
+    else cur.questions.push(ln);
+  });
+  if(cur) exercises.push(cur);
+  if(!exercises.length)
+    exercises.push({ label:'الموضوع كما ورد في المصدر', topic:'', points:0, intro:'', questions: lines.slice(), tableData: null, svgDiagram: '' });
+  return {
+    title: cfg.evalType + ' في مادة ' + cfg.subject + ' — ' + cfg.term + ' (نقل حرفي من المصدر)',
+    exercises,
+    answerKey: exercises.map(ex=>({ label: ex.label, points: ex.points, solution:'', criteria:'' })),
+    meta: { engine: 'local_literal', literal: true, generatedAt: new Date().toISOString() }
+  };
+}
 function validateExamData(d){
   if(!d || !Array.isArray(d.exercises) || !d.exercises.length) throw new Error('بنية الامتحان غير صالحة');
   d.exercises.forEach(ex=>{
@@ -2001,24 +2059,38 @@ async function generateExamNow(){
   const _srcItems = activeSourceItems();
   const _srcTxt = _srcItems.filter(s=> s.text).map(s=> s.text).join('\n---\n');
   if(_srcTxt) cfg.sourceText = (cfg.sourceText ? cfg.sourceText + '\n' : '') + _srcTxt;
-  if(_srcItems.length === 1 && (_srcItems[0].pages || 1) > 1)
+  if(cfg.engine === 'gemini_ai' && _srcItems.length === 1 && (_srcItems[0].pages || 1) > 1)
     cfg.sourceText = (cfg.sourceText ? cfg.sourceText + '\n' : '') + '[وزّع محتوى هذا الامتحان على ' + _srcItems[0].pages + ' صفحات A4 متتالية خاصة بهذه المادة وحدها، دون خلط مع أي مادة أخرى.]';
   const status = $('#gen-status');
   const loading = $('#gen-loading');
   loading.classList.remove('hidden-i');
   status.textContent = 'جارٍ التوليد…';
+  /* النقل الحرفي يسري على مهام الاستخراج/التنسيق، وعلى أي توليد له مرفق مصدر فعلي حتى لو بقيت المهمة على «توليد» */
+  const literal = cfg.transfer === 'literal' && (cfg.task !== 'generate' || _srcItems.length > 0);
+  cfg.literalMode = literal;
   try{
     let data;
     if(cfg.engine === 'gemini_ai'){
       const parts = [{ text: buildExamPrompt(cfg) }];
       activeSourceItems().forEach(s=>{ if(s.b64) parts.push({ inlineData: { mimeType: s.mime, data: s.b64 } }); });
       if(!activeSourceItems().length && sourceImageB64) parts.push({ inlineData: { mimeType: 'image/jpeg', data: sourceImageB64 } });
-      const { text, model } = await geminiCall(parts, { json: true });
-      data = validateExamData(parseGeminiJSON(text));
-      data.meta = Object.assign({}, data.meta, { engine: 'gemini_ai', model, generatedAt: new Date().toISOString() });
+      try{
+        const { text, model } = await geminiCall(parts, { json: true });
+        data = validateExamData(parseGeminiJSON(text));
+        data.meta = Object.assign({}, data.meta, { engine: 'gemini_ai', model, generatedAt: new Date().toISOString() });
+      }catch(gerr){
+        if(literal && cfg.sourceText){
+          data = validateExamData(localLiteralParse(cfg.sourceText, cfg));
+          toast('تعذّر الاتصال بالذكاء (' + gerr.message + ') — نُفّذ النقل الحرفي محلياً بالأكواد من النص المستخرج، بنفس التمارين والعلامات كما وردت.', {ms:9000});
+        } else throw gerr;
+      }
+    } else if(literal){
+      if(!cfg.sourceText) throw new Error('النقل الحرفي بالمحرك المحلي يحتاج نصاً مستخرجاً: أرفق ملف Word أو نصاً، أو الصق نص الموضوع في حقل المصدر — أما الصور وPDF فتُنقل حرفياً بمحرك Gemini.');
+      data = validateExamData(localLiteralParse(cfg.sourceText, cfg));
     } else {
       data = validateExamData(localGenerateExam(cfg));
     }
+    data.meta = Object.assign({}, data.meta, { transferMode: literal ? 'literal' : 'ai' });
     state.exam = {
       config: cfg,
       data: JSON.parse(JSON.stringify(data)),
@@ -2028,8 +2100,14 @@ async function generateExamNow(){
     };
     const total = examTotal(data);
     saveState();
-    status.textContent = 'تم التوليد بنجاح — المجموع ' + fmt(total,1) + ' / 10';
-    toast(total === 10 ? 'تم توليد الامتحان بنجاح (المجموع 10/10) وحُفظ تلقائياً في بنك الاختبارات.' : 'تم التوليد وحُفظ في بنك الاختبارات — تنبيه: مجموع النقاط ' + fmt(total,1) + ' وليس 10، عدّله في ورقة A4.', {error: total!==10, ms:8000});
+    delModeIdx = -1;
+    if(literal){
+      status.textContent = 'تم النقل الحرفي بنجاح — مجموع النقاط ' + fmt(total,1) + ' نقطة كما ورد في المصدر تماماً';
+      toast('تم النقل الحرفي للامتحان كما هو مرفق تماماً (نفس التمارين والوضعيات والعلامات — مجموع النقاط ' + fmt(total,1) + ' نقطة كما في المصدر) وحُفظ في بنك الاختبارات. كل تمرين وسؤال وسطر وعلامة قابل للتعديل والحذف والإضافة في ورقة A4.', {ms:10000});
+    } else {
+      status.textContent = 'تم التوليد بنجاح — المجموع ' + fmt(total,1) + ' / 10';
+      toast(total === 10 ? 'تم توليد الامتحان بنجاح (المجموع 10/10) وحُفظ تلقائياً في بنك الاختبارات.' : 'تم التوليد وحُفظ في بنك الاختبارات — تنبيه: مجموع النقاط ' + fmt(total,1) + ' وليس 10، عدّله في ورقة A4.', {error: total!==10, ms:8000});
+    }
     showPhase(2);
   }catch(e){
     status.textContent = '';
@@ -2047,11 +2125,13 @@ function renderSrcLanding(){
   if(prev){ const fi = examSources.find(s=> s.kind==='image' && s.dataUrl); prev.innerHTML = fi ? '<img src="' + fi.dataUrl + '" alt="معاينة المصدر" style="max-height:180px;border-radius:10px;border:1px solid var(--c-line);">' : ''; }
   if(!land) return;
   if(!examSources.length){
-    land.innerHTML = '<p class="muted text-sm">لا مرفقات حالياً — أرفق صورة أو أكثر دون حد، أو ملف ZIP أو RAR فيه صور، أو ملف PDF، أو ملف Word: كل مادة تهبط هنا على حدة بصفحاتها المطلوبة (صفحة أو أكثر) دون خلط بين المواد، مع تحكم كامل في التعديل لكل مادة قبل التوليد وبعده. وبعد أي توليد يمكنك مسح المرفقات نهائياً بزر «حذف / تفريغ المرفق» حتى لا تعلق بتوليد قادم.</p>';
+    land.innerHTML = '<p class="muted text-sm">لا مرفقات حالياً — أرفق صورة أو أكثر دون حد، أو ملف ZIP أو RAR فيه صور، أو ملف PDF، أو ملف Word: كل مادة تهبط هنا على حدة بصفحاتها المطلوبة (صفحة أو أكثر) دون خلط بين المواد، مع تحكم كامل في التعديل لكل مادة قبل التوليد وبعده. وضع الاستيراد الافتراضي هو <b>«النقل الحرفي»</b>: يُنقَل كل امتحان كما هو مرفق تماماً (نفس التمارين والوضعيات والعلامات) دون أي تغيير من الذكاء. وبعد أي توليد يمكنك مسح المرفقات نهائياً بزر «حذف / تفريغ المرفق» حتى لا تعلق بتوليد قادم.</p>';
     return;
   }
   const subjOpts = sel => Array.from($('#cfg-subject').options).map(o=> '<option value="' + escapeHtml(o.value) + '"' + (o.value===sel ? ' selected' : '') + '>' + escapeHtml(o.text) + '</option>').join('');
+  const _tfMode = ($('#cfg-transfer') && $('#cfg-transfer').value) || 'literal';
   land.innerHTML = '<div class="font-extrabold mb-2">شاشة الهبوط — ' + examSources.length + ' مرفقاً متصلاً في شاشة واحدة، كل مادة على حدة</div>' +
+    '<p class="muted text-sm mb-2">وضع الاستيراد الحالي: <b>' + (_tfMode === 'literal' ? '📥 نقل حرفي — كل امتحان يُنقَل كما هو مرفق تماماً (نفس التمارين والوضعيات والعلامات)، واقتراحات الذكاء مغلقة' : '✨ توليد / تحسين بالذكاء الاصطناعي — الذكاء مخوَّل بالاقتراح وإعادة البناء') + '</b> — غيّره من قائمة «وضع استيراد المرفقات» أعلاه.</p>' +
     examSources.map(s=> '<div class="surface2 rounded-xl p-3 mb-2">' +
       '<div class="flex items-center gap-2 flex-wrap"><b>' + escapeHtml(s.name) + '</b><span class="chip">' + srcKindLabel(s) + '</span>' +
       '<button type="button" class="btn btn-danger mr-auto" data-src-del="' + s.id + '" style="min-height:40px;">حذف هذا المرفق</button></div>' +
@@ -2164,6 +2244,7 @@ function showPhase(n){
   $('#phase1-btn').className = 'btn ' + (n===1 ? 'btn-soft' : 'btn-ghost');
   $('#phase2-btn').className = 'btn ' + (n===2 ? 'btn-soft' : 'btn-ghost');
   if(n===1 && typeof closePaperElements === 'function') closePaperElements();
+  if(n===1) delModeIdx = -1;
   if(n===2) renderPaper();
 }
 function pushUndo(){
@@ -2328,6 +2409,7 @@ function paperHeaderHTML(view){
   return out;
 }
 let activeExIdx = -1;
+let delModeIdx = -1; /* وضع الحذف الدقيق: فهرس التمرين الذي تظهر فيه علامات ✕ لحذف عنصر محدد داخله */
 let lineDirTarget = null;
 function ensurePaperDefaults(){
   if(!Array.isArray(state.exam.checkpoints)) state.exam.checkpoints = [];
@@ -2375,6 +2457,7 @@ function exToolbarHTML(i){
     '<button type="button" class="ex-tool-btn" data-act="table" data-i="' + i + '">📋 جدول</button>' +
     '<button type="button" class="ex-tool-btn ex-tool-btn-ai" data-act="ai" data-i="' + i + '" title="مساعد الذكاء الاصطناعي لهذا التمرين وحده">🤖 مساعد AI</button>' +
     '<button type="button" class="ex-tool-btn" data-act="dup" data-i="' + i + '" title="تكرار التمرين">📄 تكرار</button>' +
+    '<button type="button" class="ex-tool-btn ex-tool-btn-delmode' + (delModeIdx === i ? ' on' : '') + '" data-act="delmode" data-i="' + i + '" title="حذف عنصر محدد داخل هذا التمرين: سطر، سؤال، سند، علامة، سطور إجابة — مع تأكيد وتراجع">' + (delModeIdx === i ? '✔ إنهاء الحذف الدقيق' : '🎯 حذف عنصر…') + '</button>' +
     '<button type="button" class="ex-tool-btn ex-tool-btn-del" data-act="del" data-i="' + i + '" title="حذف التمرين">🗑️ حذف</button></div>';
 }
 /* شريط عنوان التمرين حسب القالب المختار */
@@ -2490,7 +2573,7 @@ function renderPaper(){
       b += exBarHTML(ex, i);
       b += '<div class="ex-body-content">';
       if(ex.intro) b += '<div contenteditable="true" data-ex="' + i + '" data-field="intro" data-skey="ex' + i + '.intro" style="margin-top:4px;font-weight:600;">' + richHtml(ex.intro) + '</div>';
-      if(ex.svgDiagram && elOn('svg_' + ex.uid)) b += '<div style="text-align:center;margin:6px 0;">' + sanitizeSVG(ex.svgDiagram) + '</div><div class="smart-table-bar no-print"><button type="button" class="ex-tool-btn ex-tool-btn-del" data-act="delsvg" data-i="' + i + '">✕ حذف الرسم</button></div>';
+      if(ex.svgDiagram && elOn('svg_' + ex.uid)) b += '<div style="text-align:center;margin:6px 0;"><div class="svg-scale-box" dir="' + (ex.svgDir === 'ltr' ? 'ltr' : 'rtl') + '" style="display:inline-block;max-width:100%;zoom:' + ((ex.svgScale || 100) / 100) + ';">' + sanitizeSVG(ex.svgDiagram) + '</div></div><div class="smart-table-bar no-print"><button type="button" class="ex-tool-btn" data-act="svgsmaller" data-i="' + i + '" title="تصغير الرسم">🔍− تصغير</button><button type="button" class="ex-tool-btn" data-act="svgbigger" data-i="' + i + '" title="تكبير الرسم">🔍+ تكبير</button><button type="button" class="ex-tool-btn" data-act="svgdir" data-i="' + i + '" title="تبديل اتجاه الرسم RTL/LTR">⇄ ' + (ex.svgDir === 'ltr' ? 'LTR' : 'RTL') + '</button><button type="button" class="ex-tool-btn ex-tool-btn-del" data-act="delsvg" data-i="' + i + '">✕ حذف الرسم</button></div>';
       if(ex.tableData && Array.isArray(ex.tableData) && ex.tableData.length && elOn('tbl_' + ex.uid)) b += exTableHTML(ex, i);
       if((ex.questions||[]).length) b += '<ol style="list-style:decimal;padding-inline-start:22px;margin-top:4px;">' +
         ex.questions.map((q,qi)=>'<li contenteditable="true" data-ex="' + i + '" data-q="' + qi + '" data-skey="ex' + i + '.q' + qi + '">' + richHtml(q) + '</li>').join('') + '</ol>';
@@ -2528,6 +2611,37 @@ function renderPaper(){
   ldb.addEventListener('mousedown', e=> e.preventDefault());
   ldb.addEventListener('click', ()=>{ if(lineDirTarget && page.contains(lineDirTarget)) toggleLineDir(lineDirTarget); });
   if(elOn('rtlbtn')) page.appendChild(ldb);
+  /* وضع الحذف الدقيق: علامات ✕ حمراء بجانب كل عنصر داخل التمرين المفعَّل لحذفه تحديداً */
+  if(delModeIdx >= 0 && p.view !== 'answer'){
+    const blk = page.querySelector('[data-exblock="' + delModeIdx + '"]');
+    const dex = state.exam.data.exercises[delModeIdx];
+    if(blk && dex){
+      blk.classList.add('ex-del-mode');
+      const mkBtn = (kind, extra)=>{
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'del-x no-print'; b.textContent = '✕';
+        b.setAttribute('contenteditable', 'false');
+        b.dataset.delx = kind; b.dataset.i = delModeIdx;
+        if(extra) Object.assign(b.dataset, extra);
+        b.title = 'حذف هذا العنصر تحديداً (يسبقه تأكيد ويمكن التراجع عنه)';
+        return b;
+      };
+      const introEl = blk.querySelector('[data-field="intro"]'); if(introEl) introEl.appendChild(mkBtn('intro'));
+      blk.querySelectorAll('li[data-q]').forEach(li=> li.appendChild(mkBtn('q', { q: li.dataset.q })));
+      const extraEl = blk.querySelector('[data-extra]'); if(extraEl) extraEl.appendChild(mkBtn('extra'));
+      const scoreEl = blk.querySelector('.tg-ex-score, .ex-score-pill'); if(scoreEl) scoreEl.appendChild(mkBtn('points'));
+      const dlines = blk.querySelectorAll('.dotted-answer-line');
+      if(dlines.length){
+        const bar = document.createElement('div');
+        bar.className = 'no-print'; bar.style.cssText = 'text-align:left;margin-top:2px;';
+        const lb = mkBtn('lines');
+        lb.style.cssText = 'width:auto;height:auto;border-radius:6px;padding:2px 10px;font-size:11px;';
+        lb.textContent = '✕ حذف سطور الإجابة كلها';
+        bar.appendChild(lb);
+        dlines[dlines.length - 1].after(bar);
+      }
+    } else delModeIdx = -1;
+  }
   bindPaperEvents(page);
   updateTotalBadge();
   renderTplCards();
@@ -2544,9 +2658,12 @@ function updateTotalBadge(){
   badge.style.borderColor = t===10 ? 'var(--c-line)' : 'var(--c-danger)';
 }
 function plainTextOf(html){ const d = document.createElement('div'); d.innerHTML = String(html||''); return d.textContent || ''; }
+/* نسخة نظيفة من HTML العنصر القابل للتحرير: تُزال أزرار واجهة التحكم (علامات الحذف ✕ وغيرها) قبل الحفظ في البيانات */
+function cleanEditableHTML(el){ const c = el.cloneNode(true); c.querySelectorAll('.del-x, button').forEach(n=> n.remove()); return c.innerHTML; }
 function moveExercise(i, j){
   if(j < 0 || j >= state.exam.data.exercises.length || i === j) return;
   pushUndo();
+  delModeIdx = -1;
   const exs = state.exam.data.exercises, aks = state.exam.data.answerKey;
   const [ex] = exs.splice(i,1); exs.splice(j,0,ex);
   if(aks && aks[i]){ const [ak] = aks.splice(i,1); aks.splice(j,0,ak); }
@@ -2571,15 +2688,15 @@ function bindPaperEvents(page){
     if(el.dataset.bind === 'title'){ state.exam.data.title = el.innerHTML; }
     else if(el.dataset.bind === 'foot'){ state.exam.paper.foot = el.innerText; }
     else if(el.dataset.extra !== undefined && el.dataset.extra !== ''){
-      const ex = state.exam.data.exercises[+el.dataset.extra]; if(ex) ex.extra = el.innerHTML;
+      const ex = state.exam.data.exercises[+el.dataset.extra]; if(ex) ex.extra = cleanEditableHTML(el);
     }
     else if(el.dataset.ak !== undefined && el.dataset.ak !== ''){
       const ak = state.exam.data.answerKey[+el.dataset.ak]; if(ak) ak[el.dataset.field] = el.innerHTML;
     } else if(el.dataset.ex !== undefined){
       const ex = state.exam.data.exercises[+el.dataset.ex]; if(!ex) return;
       if(el.dataset.cell !== undefined && el.dataset.cell !== ''){ if(ex.tableData && ex.tableData[+el.dataset.row]) ex.tableData[+el.dataset.row][+el.dataset.cell] = el.innerText; }
-      else if(el.dataset.q !== undefined) ex.questions[+el.dataset.q] = el.innerHTML;
-      else ex[el.dataset.field] = el.innerHTML;
+      else if(el.dataset.q !== undefined) ex.questions[+el.dataset.q] = cleanEditableHTML(el);
+      else ex[el.dataset.field] = cleanEditableHTML(el);
     }
     markDirty();
   };
@@ -2621,6 +2738,23 @@ function bindPaperEvents(page){
   page.ondragend = ()=>{ dragSrc = null; $$('[data-exblock]', page).forEach(b=>{ b.draggable = false; b.classList.remove('dragging'); }); };
   page.onmouseup = ()=>{ if(dragSrc === null) $$('[data-exblock]', page).forEach(b=>{ b.draggable = false; }); };
   page.onclick = async e=>{
+    const dx = e.target.closest('button[data-delx]');
+    if(dx && state.exam){
+      const i = +dx.dataset.i, ex = state.exam.data.exercises[i]; if(!ex) return;
+      const kind = dx.dataset.delx;
+      const names = { q:'هذا السؤال تحديداً', intro:'سند / مقدمة التمرين', extra:'النص الإضافي داخل التمرين', points:'علامة التمرين (تُصفَّر نقاطه)', lines:'سطور الإجابة كلها' };
+      if(await confirmAction('حذف عنصر محدد', (names[kind] || 'هذا العنصر') + ' من «' + plainTextOf(ex.label) + '»', 'حذف العنصر')){
+        pushUndo();
+        if(kind === 'q') ex.questions.splice(+dx.dataset.q, 1);
+        if(kind === 'intro') ex.intro = '';
+        if(kind === 'extra') ex.extra = '';
+        if(kind === 'points'){ ex.points = 0; const ak = state.exam.data.answerKey[i]; if(ak) ak.points = 0; }
+        if(kind === 'lines') ex.answerLines = 0;
+        markDirty(); renderPaper();
+        toast('حُذف العنصر المحدد من «' + plainTextOf(ex.label) + '» — وضع الحذف الدقيق ما زال مفعّلاً في هذا التمرين.', { undo: ()=>{ const b = $('#rb-undo'); if(b) b.click(); }, ms: 8000 });
+      }
+      return;
+    }
     const dbtn = e.target.closest('button[data-dact]');
     if(dbtn && state.exam){
       const i = +dbtn.dataset.i, di = +dbtn.dataset.di, ex = state.exam.data.exercises[i];
@@ -2628,6 +2762,7 @@ function bindPaperEvents(page){
         const act = dbtn.dataset.dact, d = ex.diagrams[di];
         if(act==='del'){ pushUndo(); ex.diagrams.splice(di,1); markDirty(); renderPaper(); }
         if(act==='dir'){ pushUndo(); d.dir = d.dir === 'ltr' ? 'rtl' : 'ltr'; markDirty(); renderPaper(); }
+        if(act==='bigger' || act==='smaller'){ pushUndo(); d.scale = Math.max(40, Math.min(200, (d.scale || 100) + (act === 'bigger' ? 25 : -25))); markDirty(); renderPaper(); }
         if(act==='dup'){ pushUndo(); const dc = JSON.parse(JSON.stringify(d)); dc.uid = uid(); ex.diagrams.splice(di+1, 0, dc); markDirty(); renderPaper(); }
         if(act==='up' || act==='down'){ const j = di + (act==='up' ? -1 : 1); if(j >= 0 && j < ex.diagrams.length){ pushUndo(); const [mv] = ex.diagrams.splice(di,1); ex.diagrams.splice(j,0,mv); markDirty(); renderPaper(); } }
         if(act==='edit') openDiagramEditor(i, di);
@@ -2677,6 +2812,13 @@ function bindPaperEvents(page){
       toast('أُضيف جدول إلى «' + plainTextOf(ex.label) + '» — حرّر خلاياه مباشرة.');
     }
     if(act==='delsvg'){ pushUndo(); ex.svgDiagram = ''; markDirty(); renderPaper(); }
+    if(act==='svgsmaller' || act==='svgbigger'){ pushUndo(); ex.svgScale = Math.max(40, Math.min(160, (ex.svgScale || 100) + (act === 'svgbigger' ? 20 : -20))); markDirty(); renderPaper(); }
+    if(act==='svgdir'){ pushUndo(); ex.svgDir = ex.svgDir === 'ltr' ? 'rtl' : 'ltr'; markDirty(); renderPaper(); }
+    if(act==='delmode'){
+      delModeIdx = (delModeIdx === i ? -1 : i);
+      renderPaper();
+      if(delModeIdx === i) toast('وضع الحذف الدقيق مفعّل في «' + plainTextOf(ex.label) + '»: انقر علامة ✕ الحمراء بجانب أي سطر أو سؤال أو سند أو علامة لحذفه تحديداً — كل حذف يسبقه تأكيد ويمكن التراجع عنه. الجداول والرسوم والمخططات تُحذف من أشرطتها الخاصة داخل التمرين.', {ms:10000});
+    }
     if(act==='dup'){
       pushUndo();
       const copyEx = JSON.parse(JSON.stringify(ex));
@@ -2692,6 +2834,7 @@ function bindPaperEvents(page){
     if(act==='del'){
       if(await confirmAction('حذف تمرين', plainTextOf(ex.label) + ' (' + fmt(ex.points,1) + ' ن)')){
         pushUndo();
+        delModeIdx = -1;
         const removed = state.exam.data.exercises.splice(i,1)[0];
         const removedAk = state.exam.data.answerKey.splice(i,1)[0];
         markDirty(); renderPaper();
@@ -2747,7 +2890,7 @@ function applyAISuggestion(ex, obj){
     const clean = sanitizeSVG(String(obj.content));
     if(!clean) return false;
     if(!ex.svgDiagram) ex.svgDiagram = clean;
-    else ex.extra = (ex.extra || '') + '<div style="text-align:center;margin:6px 0;">' + clean + '</div>';
+    else { ex.diagrams = ex.diagrams || []; const nd = { kind:'rawsvg', sub:'ai', svg: clean, title:'', color:'#146356', dir:'rtl', labels:[], values:[], scale:100 }; nd.uid = uid(); ex.diagrams.push(nd); }
   } else if(kind === 'question'){
     ex.questions = ex.questions || [];
     ex.questions.push(escapeHtml(String(obj.content)));
@@ -2765,9 +2908,11 @@ function applyLocalSuggestion(ex, kind, note){
   const hint = note ? ' حول «' + escapeHtml(note) + '»' : '';
   pushUndo();
   if(kind === 'shape'){
-    ex.extra = (ex.extra || '') + '<div style="text-align:center;margin:6px 0;">' + SHAPES.triangle + '</div><div style="margin:4px 0;">لاحظ الشكل أعلاه' + hint + ' ثم أجب: ما اسم هذا الشكل؟ وما خصائصه؟ (حرّر السؤال والشكل كما يناسب درسك).</div>';
+    ex.diagrams = ex.diagrams || []; const sd = { kind:'rawsvg', sub:'triangle', svg: SHAPES.triangle, title:'', color:'#146356', dir:'rtl', labels:[], values:[], scale:100 }; sd.uid = uid(); ex.diagrams.push(sd);
+    ex.extra = (ex.extra || '') + '<div style="margin:4px 0;">لاحظ الشكل أعلاه' + hint + ' ثم أجب: ما اسم هذا الشكل؟ وما خصائصه؟ (حرّر السؤال، والشكل عنصر مستقل قابل للنقل وتغيير الحجم والحذف من شريطه).</div>';
   } else if(kind === 'chart'){
-    ex.extra = (ex.extra || '') + '<div style="text-align:center;margin:6px 0;">' + barChartSVG(['السبت','الأحد','الاثنين','الثلاثاء'], [12,19,8,15]) + '</div><div style="margin:4px 0;">يمثّل المخطط أعلاه معطيات' + hint + '. اقرأه ثم أجب عن الأسئلة الموالية (عدّل القيم من تبويب «إدراج ← مخطط أعمدة»).</div>';
+    ex.diagrams = ex.diagrams || []; const cd = { kind:'chart', sub:'bar', labels:['السبت','الأحد','الاثنين','الثلاثاء'], values:[12,19,8,15], title:'', color:'#146356', dir:'rtl', scale:100 }; cd.uid = uid(); ex.diagrams.push(cd);
+    ex.extra = (ex.extra || '') + '<div style="margin:4px 0;">يمثّل المخطط أعلاه معطيات' + hint + '. اقرأه ثم أجب عن الأسئلة الموالية (عدّل قيم المخطط وحجمه واتجاهه من شريطه داخل التمرين).</div>';
   } else if(kind === 'table'){
     if(ex.tableData && ex.tableData.length){
       ex.extra = (ex.extra || '') + '<div style="margin:4px 0;">بيان: اقرأ جدول المعطيات أعلاه' + hint + ' بتمعّن، ثم استخرج منه المعلومات المطلوبة في الأسئلة الموالية.</div>';
@@ -2778,7 +2923,7 @@ function applyLocalSuggestion(ex, kind, note){
   } else if(kind === 'drawing'){
     const nl = SHAPES.numberline;
     if(!ex.svgDiagram) ex.svgDiagram = nl;
-    else ex.extra = (ex.extra || '') + '<div style="text-align:center;margin:6px 0;">' + nl + '</div>';
+    else { ex.diagrams = ex.diagrams || []; const dd = { kind:'rawsvg', sub:'numberline', svg: nl, title:'', color:'#146356', dir:'rtl', labels:[], values:[], scale:100 }; dd.uid = uid(); ex.diagrams.push(dd); }
     ex.extra = (ex.extra || '') + '<div style="margin:4px 0;">استعن بمحور الأعداد أعلاه' + hint + ' لإنجاز المطلوب في الأسئلة الموالية.</div>';
   } else if(kind === 'question'){
     ex.questions = ex.questions || [];
@@ -2841,14 +2986,15 @@ function targetExercise(){
 function insertWidget(kind){
   const ex = targetExercise();
   if(!ex) return toast('ولّد امتحاناً أولاً.', {error:true});
-  pushUndo();
   if(kind==='vertical' || kind==='situation'){
+    pushUndo();
     ex.extra = (ex.extra || '') + '<div style="margin:6px 0;">' + WIDGETS[kind] + '</div>';
+    markDirty(); renderPaper();
+    toast('أُدرجت الودجة في «' + plainTextOf(ex.label) + '» — عدّلها من الورقة.');
   } else {
-    ex.svgDiagram = WIDGETS[kind];
+    /* الودجات الرسومية (شبكة/خط زمني/بوصلة/دارة) تُحقن كعناصر مستقلة كاملة التحكم بدل إحلالها محل رسم التمرين */
+    addDiagramToExercise({ kind:'rawsvg', sub: kind, svg: WIDGETS[kind], title:'', color:'#146356', dir:'rtl', labels:[], values:[], scale:100 });
   }
-  markDirty(); renderPaper();
-  toast('أُدرجت الودجة في «' + plainTextOf(ex.label) + '» — عدّلها من الورقة.');
 }
 /* ===== أدوات الإدراج والتنسيق (تبويبا إدراج وتنسيق) ===== */
 const SHAPES = {
@@ -2866,10 +3012,8 @@ function insertShape(kind){
   const ex = targetExercise();
   if(!ex) return toast('ولّد امتحاناً أولاً.', {error:true});
   if(!SHAPES[kind]) return;
-  pushUndo();
-  ex.extra = (ex.extra || '') + '<div style="text-align:center;margin:6px 0;">' + SHAPES[kind] + '</div>';
-  markDirty(); renderPaper();
-  toast('أُدرج الشكل في «' + plainTextOf(ex.label) + '».');
+  /* يُحقن الشكل كعنصر رسومي مستقل كامل التحكم: تعديل، نقل، تغيير حجم، RTL/LTR، نسخ، حذف — من شريطه داخل التمرين */
+  addDiagramToExercise({ kind:'rawsvg', sub: kind, svg: SHAPES[kind], title:'', color:'#146356', dir:'rtl', labels:[], values:[], scale:100 });
 }
 function insertChartPrompt(){
   const ex = targetExercise();
@@ -2885,18 +3029,9 @@ function insertChartPrompt(){
     const labels = $('#chart-labels', bg).value.split(/[,،]/).map(s=>s.trim()).filter(Boolean);
     const values = $('#chart-values', bg).value.split(/[,،]/).map(s=>parseFloat(normalizeDigits(s))).filter(v=>!isNaN(v));
     if(!labels.length || labels.length !== values.length) return toast('عدد العناوين يجب أن يساوي عدد القيم.', {error:true});
-    const max = Math.max(...values, 1), W = 320, H = 170, base = 140, bw = Math.min(44, (W-30)/values.length - 10);
-    let bars = '<line x1="28" y1="' + base + '" x2="' + (W-6) + '" y2="' + base + '" stroke="#333" stroke-width="1.5"/><line x1="28" y1="12" x2="28" y2="' + base + '" stroke="#333" stroke-width="1.5"/>';
-    values.forEach((v,idx)=>{
-      const h = Math.round((v/max) * (base-30)), x = 38 + idx * ((W-44)/values.length), w = Math.min(bw, (W-44)/values.length - 8);
-      bars += '<rect x="' + x + '" y="' + (base-h) + '" width="' + w + '" height="' + h + '" fill="#146356" stroke="#0f4c42" stroke-width="1"/>' +
-        '<text x="' + (x + w/2) + '" y="' + (base-h-4) + '" text-anchor="middle" font-size="11" font-weight="bold">' + v + '</text>' +
-        '<text x="' + (x + w/2) + '" y="' + (base+15) + '" text-anchor="middle" font-size="10">' + escapeHtml(labels[idx]) + '</text>';
-    });
-    pushUndo();
-    ex.extra = (ex.extra || '') + '<div style="text-align:center;margin:6px 0;"><svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" xmlns="http://www.w3.org/2000/svg">' + bars + '</svg></div>';
-    markDirty(); renderPaper(); closeModal();
-    toast('أُدرج المخطط في «' + plainTextOf(ex.label) + '».');
+    closeModal();
+    /* يُحقن المخطط كعنصر بياني مستقل: بياناته وقيمه وحجمه واتجاهه قابلة للتحرير الكامل من شريطه داخل التمرين */
+    addDiagramToExercise({ kind:'chart', sub:'bar', labels, values, title:'', color:'#146356', dir:'rtl', scale:100 });
   };
 }
 function insertImageToExercise(file){
@@ -2911,10 +3046,8 @@ function insertImageToExercise(file){
       c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
       c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
       const url = c.toDataURL('image/jpeg', 0.85);
-      pushUndo();
-      ex.extra = (ex.extra || '') + '<div style="text-align:center;margin:6px 0;"><img src="' + url + '" alt="صورة مدرجة في التمرين" style="max-width:100%;"></div>';
-      markDirty(); renderPaper();
-      toast('أُدرجت الصورة في «' + plainTextOf(ex.label) + '».');
+      /* تُحقن الصورة كعنصر مستقل كامل التحكم: نقل، تغيير حجم، عنوان، حذف — من شريطها داخل التمرين */
+      addDiagramToExercise({ kind:'image', img: url, title:'', color:'#146356', dir:'rtl', labels:[], values:[], scale:80 });
     };
     img.src = String(reader.result);
   };
@@ -6654,6 +6787,8 @@ document.addEventListener('DOMContentLoaded', init);
 .dg-bar{ display:flex; gap:4px; flex-wrap:wrap; justify-content:center; margin-bottom:4px; }
 .dg-svgbox{ display:inline-block; max-width:100%; }
 .dg-svgbox svg{ max-width:100%; height:auto; }
+.dg-svgbox img{ max-width:100%; }
+.svg-scale-box svg{ max-width:100%; height:auto; }
 .subj-row{ display:flex; gap:.5rem; flex-wrap:wrap; align-items:end; }
 .pel-row{ display:flex; gap:.45rem; flex-wrap:wrap; align-items:center; border:1px solid var(--c-line); border-radius:.75rem; padding:.45rem .6rem; margin-bottom:.45rem; background:var(--c-surface2); }
 .pel-row.sub{ margin-inline-start:1.6rem; }
@@ -6995,7 +7130,7 @@ function buildPaperElements(){
     els.push({ id:'ex_' + ex.uid, label:'التمرين: ' + nm + ' (' + fmt(ex.points, 1) + ' ن)', group:'ex', exIdx:i });
     if(ex.tableData && ex.tableData.length) els.push({ id:'tbl_' + ex.uid, label:'جدول التمرين — ' + nm, group:'sub', exIdx:i, kind:'table' });
     if(ex.svgDiagram) els.push({ id:'svg_' + ex.uid, label:'رسم SVG — ' + nm, group:'sub', exIdx:i, kind:'svg' });
-    (ex.diagrams || []).forEach((d, di)=> els.push({ id:'dg_' + d.uid, label:'عنصر محقون: ' + ({chart:'مخطط بياني', smartart:'SmartArt', shape:'شكل Word', line:'خط / سهم'}[d.kind] || 'عنصر') + (d.title ? ' — ' + d.title : '') + ' — في «' + nm + '»', group:'sub', exIdx:i, kind:'diagram', di }));
+    (ex.diagrams || []).forEach((d, di)=> els.push({ id:'dg_' + d.uid, label:'عنصر محقون: ' + ({chart:'مخطط بياني', smartart:'SmartArt', shape:'شكل Word', line:'خط / سهم', rawsvg:'رسم / شكل SVG', image:'صورة'}[d.kind] || 'عنصر') + (d.title ? ' — ' + d.title : '') + ' — في «' + nm + '»', group:'sub', exIdx:i, kind:'diagram', di }));
     (ex.copies || []).forEach((c, ci)=> els.push({ id:'cp_' + c.cid, label:'نسخة محفوظة خارج الورقة: ' + c.label, group:'sub', exIdx:i, kind:'copy', ci, forced:'out', noEdit:true, noDup:true }));
   });
   (p.extraBlocks || []).forEach(x=> els.push({ id:'xb_' + x.id, label:'سطر إضافي (نسخة قابلة للتحرير): ' + String(x.text || '').slice(0, 42), group:'xb', xbId:x.id }));
@@ -7259,6 +7394,8 @@ function shapePoints(kind, w, h){
   return '';
 }
 function diagramSVG(d){
+  if(d.kind === 'rawsvg') return d.svg || '';
+  if(d.kind === 'image') return d.img ? '<img src="' + d.img + '" alt="صورة مدرجة في التمرين" style="width:100%;height:auto;display:block;border-radius:6px;">' : '';
   const c = d.color || '#146356';
   const labels = (d.labels || []).filter(x=> String(x).trim() !== '');
   const values = (d.values || []).map(v=> parseFloat(v) || 0);
@@ -7328,17 +7465,21 @@ function exDiagramsHTML(ex, i){
     '<div class="dg-bar no-print">' +
     '<button type="button" class="ex-tool-btn" data-dact="edit" data-i="' + i + '" data-di="' + di + '">✏️ تحرير البيانات</button>' +
     '<button type="button" class="ex-tool-btn" data-dact="dir" data-i="' + i + '" data-di="' + di + '">⇄ ' + (d.dir === 'ltr' ? 'LTR' : 'RTL') + '</button>' +
+    '<button type="button" class="ex-tool-btn" data-dact="smaller" data-i="' + i + '" data-di="' + di + '" title="تصغير حجم العنصر">🔍− تصغير</button>' +
+    '<button type="button" class="ex-tool-btn" data-dact="bigger" data-i="' + i + '" data-di="' + di + '" title="تكبير حجم العنصر">🔍+ تكبير</button>' +
     '<button type="button" class="ex-tool-btn" data-dact="up" data-i="' + i + '" data-di="' + di + '">↑ نقل</button>' +
     '<button type="button" class="ex-tool-btn" data-dact="down" data-i="' + i + '" data-di="' + di + '">↓ نقل</button>' +
     '<button type="button" class="ex-tool-btn" data-dact="dup" data-i="' + i + '" data-di="' + di + '">⧉ حقن نسخة</button>' +
     '<button type="button" class="ex-tool-btn ex-tool-btn-del" data-dact="del" data-i="' + i + '" data-di="' + di + '">✕ فك الحقن (حذف)</button></div>' +
     (d.title ? '<div style="font-weight:800;font-size:.92em;">' + dgEsc(d.title) + '</div>' : '') +
-    '<div class="dg-svgbox">' + diagramSVG(d) + '</div></div>'; }).join('');
+    '<div class="dg-svgbox" style="zoom:' + ((d.scale || 100) / 100) + ';">' + diagramSVG(d) + '</div></div>'; }).join('');
 }
 function addDiagramToExercise(d){
   const ex = targetExercise();
   if(!ex) return toast('ولّد امتحاناً وحدّد تمريناً أولاً.', {error:true});
   pushUndo();
+  d.uid = d.uid || uid();
+  if(!d.scale) d.scale = 100;
   ex.diagrams = ex.diagrams || [];
   ex.diagrams.push(d);
   markDirty(); renderPaper();
@@ -7375,13 +7516,15 @@ function openDiagramEditor(i, di){
     '<label class="lbl" for="de-title">العنوان</label><input class="inp" id="de-title" value="' + dgEsc(d.title || '') + '">' +
     (needsData ? '<label class="lbl mt-3" for="de-labels">' + (d.kind === 'chart' ? 'العناوين (افصل بفاصلة)' : 'العناصر (عنصر في كل سطر)') + '</label><textarea class="inp" id="de-labels" rows="4">' + dgEsc((d.labels || []).join(d.kind === 'chart' ? ',' : '\n')) + '</textarea>' : '') +
     (d.kind === 'chart' ? '<label class="lbl mt-3" for="de-values">القيم (افصل بفاصلة)</label><input class="inp" id="de-values" value="' + dgEsc((d.values || []).join(',')) + '">' : '') +
-    '<div class="grid grid-cols-2 gap-2 mt-3"><div><label class="lbl" for="de-color">اللون</label><input type="color" class="inp" id="de-color" value="' + (d.color || '#146356') + '" style="padding:.2rem;"></div>' +
-    '<div><label class="lbl" for="de-dir">الاتجاه</label><select class="inp" id="de-dir"><option value="rtl"' + (d.dir !== 'ltr' ? ' selected' : '') + '>RTL</option><option value="ltr"' + (d.dir === 'ltr' ? ' selected' : '') + '>LTR</option></select></div></div>' +
+    '<div class="grid grid-cols-3 gap-2 mt-3"><div><label class="lbl" for="de-color">اللون</label><input type="color" class="inp" id="de-color" value="' + (d.color || '#146356') + '" style="padding:.2rem;"></div>' +
+    '<div><label class="lbl" for="de-dir">الاتجاه</label><select class="inp" id="de-dir"><option value="rtl"' + (d.dir !== 'ltr' ? ' selected' : '') + '>RTL</option><option value="ltr"' + (d.dir === 'ltr' ? ' selected' : '') + '>LTR</option></select></div>' +
+    '<div><label class="lbl" for="de-scale">حجم العنصر (%)</label><input class="inp" type="number" id="de-scale" min="40" max="200" step="5" value="' + (d.scale || 100) + '"></div></div>' +
     '<div class="flex gap-2 mt-4"><button class="btn btn-brand" id="de-save">حفظ التعديل</button><button class="btn btn-ghost" id="de-close">إلغاء</button></div>');
   $('#de-close', bg).onclick = closeModal;
   $('#de-save', bg).onclick = ()=>{
     pushUndo();
     d.title = $('#de-title', bg).value.trim(); d.color = $('#de-color', bg).value; d.dir = $('#de-dir', bg).value;
+    const scEl = $('#de-scale', bg); if(scEl) d.scale = Math.max(40, Math.min(200, +scEl.value || 100));
     const lb = $('#de-labels', bg); if(lb) d.labels = lb.value.split(d.kind === 'chart' ? /[,،]/ : '\n').map(s=> s.trim()).filter(Boolean);
     const vl = $('#de-values', bg); if(vl) d.values = vl.value.split(/[,،]/).map(s=> parseFloat(normalizeDigits(s))).filter(v=> !isNaN(v));
     markDirty(); renderPaper(); closeModal(); toast('حُفظ تعديل العنصر.');
@@ -7777,6 +7920,7 @@ document.addEventListener('DOMContentLoaded', ()=>{
     renderStructEditor();
     const subjSel = $('#cfg-subject'); if(subjSel) subjSel.addEventListener('change', renderStructEditor);
     const bind = (id, fn)=>{ const el = $(id); if(el) el.onclick = fn; };
+    const tfSel = $('#cfg-transfer'); if(tfSel) tfSel.addEventListener('change', ()=> renderSrcLanding());
     bind('#ins-lines2', ()=> openDiagramInsert('line'));
     bind('#ins-shapes2', ()=> openDiagramInsert('shape'));
     bind('#ins-smartart2', ()=> openDiagramInsert('smartart'));
