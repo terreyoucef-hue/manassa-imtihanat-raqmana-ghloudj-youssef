@@ -432,7 +432,14 @@ html.dark .voice-pending{ background:#4a3d12 !important; }
             <select class="inp" id="cfg-subject">
               <option>الرياضيات</option><option>اللغة العربية</option><option>اللغة الفرنسية</option><option>اللغة الإنجليزية</option>
               <option>التربية العلمية والتكنولوجية</option><option>التربية الإسلامية</option><option>التربية المدنية</option><option>النشاط العلمي</option>
-            </select></div>
+            </select>
+            <div class="flex gap-2 flex-wrap mt-2">
+              <button type="button" class="btn btn-soft" id="subj-pick-add" style="min-height:40px;">➕ إضافة مادة</button>
+              <button type="button" class="btn btn-ghost" id="subj-pick-edit" style="min-height:40px;">✏️ تعديل المختارة وبنيتها</button>
+              <button type="button" class="btn btn-danger" id="subj-pick-del" style="min-height:40px;">🗑️ حذف المختارة</button>
+            </div>
+            <p class="muted mt-1" style="font-size:.75rem;">هذه القائمة تُسحب من مكتبة المواد الموحدة في الإعدادات — أي مادة تُضاف أو تُعدَّل أو تُحذف هناك أو من هنا تظهر فوراً في التوليد المفرد والجماعي والرقمنة.</p>
+            <div id="subj-suggest" class="mt-2"></div></div>
           <div class="grid grid-cols-2 gap-2">
             <div><label class="lbl" for="cfg-cycle">الطور</label>
               <select class="inp" id="cfg-cycle"><option value="primary">ابتدائي</option><option value="middle">متوسط</option><option value="secondary">ثانوي</option></select></div>
@@ -708,6 +715,14 @@ html.dark .voice-pending{ background:#4a3d12 !important; }
         <button class="fmt-btn" data-symbol="³">³</button>
       </div>
       <div id="quality-box" class="hidden-i mt-3 text-sm surface2 rounded-xl p-3"></div>
+    </div>
+    <div class="card mb-3 no-print" id="paper-elements-card">
+      <div class="flex items-center gap-2 flex-wrap mb-2">
+        <div class="font-extrabold">🧩 عناصر الورقة — تحكّم شامل في كل عنصر</div>
+        <button type="button" class="btn btn-ghost mr-auto" id="pel-show-all" style="min-height:40px;">إظهار وحقن كل العناصر</button>
+      </div>
+      <p class="muted text-sm mb-2">كل عنصر في ورقة A4 مدرج هنا: أسطر الترويسة، شريط العنوان ونجمتاه، زر RTL، سطر الفصل والمادة، حقول التقييم والتاريخ والفوج، كل تمرين وجداوله وأشكاله ومخططاته المحقونة، والعلامة المائية. لكل عنصر: تعديل، إضافة نسخة، إزالة (إخفاء مؤقت)، حقن في الورقة، فكّ الحقن (يبقى في اللوحة لاسترجاعه)، وحذف — مع السحب أو الأسهم لإعادة الترتيب. كل ذلك يُحفظ تلقائياً مع الامتحان وفي بنك الاختبارات والنسخة الاحتياطية.</p>
+      <div id="paper-elements-list"><p class="muted text-sm">ولّد امتحاناً أو افتحه من بنك الاختبارات لتظهر عناصر ورقته هنا.</p></div>
     </div>
     <div class="a4-wrap surface rounded-2xl" id="print-area">
       <div class="a4-page" id="a4-page"></div>
@@ -1944,7 +1959,11 @@ function localGenerateExam(cfg){
         'التربية العلمية والتكنولوجية': ['اذكر أجزاء النبتة ووظيفة كل جزء.','صنّف الكائنات التالية إلى حية وغير حية مع التعليل.','فسّر الظاهرة الملاحظة في التجربة الموصوفة.'],
         'التربية الإسلامية': ['اذكر أركان الإسلام الخمسة.','ما حكم من أخلّ بواجباته تجاه والديه؟ علّل إجابتك.','استخرج القيمة الأخلاقية من النص.'],
         'التربية المدنية': ['عرّف بالبلدية واذكر مهامها.','ما واجبات المواطن نحو وطنه؟','فرّق بين الحق والواجب مع مثال لكل منهما.'],
-        'النشاط العلمي': ['لاحظ الشكل ثم سمِّ عناصره.','رتّب مراحل الظاهرة ترتيباً صحيحاً.','استنتج القاعدة العلمية من الملاحظة.']
+        'النشاط العلمي': ['لاحظ الشكل ثم سمِّ عناصره.','رتّب مراحل الظاهرة ترتيباً صحيحاً.','استنتج القاعدة العلمية من الملاحظة.'],
+        'التاريخ والجغرافيا': ['رتّب الأحداث التاريخية التالية من الأقدم إلى الأحدث.','اذكر أسباب الحدث التاريخي المدروس ونتائجه.','لاحظ الخريطة ثم حدّد موقع العناصر المطلوبة واتجاهاتها.','قارن بين منطقتين من حيث المناخ والتضاريس.'],
+        'التاريخ': ['رتّب الأحداث التاريخية التالية من الأقدم إلى الأحدث.','اذكر أسباب الحدث التاريخي المدروس ونتائجه.','استخرج من النص المعلومات التاريخية المطلوبة.'],
+        'التربية التشكيلية': ['سمِّ الألوان الأساسية والألوان الفرعية.','لاحظ العمل الفني ثم اذكر عناصره والألوان المستعملة فيه.','ارسم شكلاً بسيطاً ولوّنه بالألوان المناسبة.'],
+        'التربية الموسيقية': ['سمِّ الآلات الموسيقية الظاهرة في الصورة.','اذكر كلمات النشيد المدروس وبيّن معناه.','ميّز بين الصوت القوي والصوت الضعيف في الأمثلة التالية.']
       };
       const qs = bank[cfg.subject] || bank['اللغة العربية'];
       topic = isSituation ? 'وضعية إدماجية' : 'أسئلة حول النص والدروس';
@@ -2228,9 +2247,10 @@ function paperTitleHTML(titleText){
   const title = richHtml(titleText || '');
   const logo = p.logo ? '<img src="' + p.logo + '" alt="شعار المدرسة" style="max-height:52px;max-width:90px;object-fit:contain;">' : '';
   if(tpl.banner === 'tg'){
-    return '<div style="display:flex;align-items:center;gap:8px;margin:8px 0;">' + (logo || '<div class="tg-icon-box-teal">✦</div>') +
+    const starsOn = (typeof elOn === 'function') ? elOn('stars') : true;
+    return '<div style="display:flex;align-items:center;gap:8px;margin:8px 0;">' + (logo || (starsOn ? '<div class="tg-icon-box-teal">✦</div>' : '')) +
       '<div class="tg-banner-pill" style="flex:1;font-size:16px;" ' + editable + '>' + title + '</div>' +
-      '<div class="tg-icon-box-gold">★</div></div>';
+      (starsOn ? '<div class="tg-icon-box-gold">★</div>' : '') + '</div>';
   }
   const bannerCls = { royal:'royal-banner', andalusi:'andalusi-banner', kids:'kids-banner', violet:'violet-banner', desert:'desert-banner', mono:'mono-banner' }[tpl.banner];
   if(bannerCls){
@@ -2278,20 +2298,29 @@ function paperHeaderHTML(view){
   }
   const H = p.header || defaultPaperHeader(cfg, p);
   const termTxt = cfg.term + ' في مادة ' + cfg.subject + ' — المستوى: ' + cfg.level;
-  return '<div class="paper-head" style="border-color:' + cols.primary + ';">' +
-    hdrLineHTML(H.l1, 15, true) +
-    hdrLineHTML(H.l2, 13.5, true) +
-    hdrPairHTML(H.l3r, H.l3l, 12.5) +
-    hdrPairHTML(H.l4r, H.l4l, 12.5) +
-    paperTitleHTML(state.exam.data.title || '') +
-    '<div style="text-align:' + (H.termLine.align || 'center') + ';font-size:13.5px;font-weight:800;margin-top:2px;">' + escapeHtml(termTxt) + '</div>' +
-    '<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:12.5px;margin-top:6px;">' +
-    '<span>نوع التقييم: <b>' + escapeHtml(cfg.evalType) + '</b></span>' +
-    '<span>التاريخ: <b>' + escapeHtml(p.date||'') + '</b></span>' +
-    '<span>الفوج: <b>' + escapeHtml(p.section||'……') + '</b></span></div>' +
-    (cfg.answerMode==='onpaper' ? '' : '<div style="font-size:12px;margin-top:4px;">ملاحظة: تُقدَّم الإجابة على ورقة منفصلة.</div>') +
-    '</div>' +
-    '<div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:8px;"><span>الاسم واللقب: …………………………</span><span>القسم: ………</span><span>العلامة: …… / 10</span></div>';
+  /* لوحة عناصر الورقة: كل مقطع يُعرض فقط إن كان محقوناً، وبترتيب p.hdrOrder، وتتبعه نسخه الإضافية */
+  const on = id => (typeof elOn === 'function' ? elOn(id) : true);
+  const xtra = id => (typeof extrasHTML === 'function' ? extrasHTML(id) : '');
+  const segs = {
+    l1: hdrLineHTML(H.l1, 15, true),
+    l2: hdrLineHTML(H.l2, 13.5, true),
+    l3: hdrPairHTML(H.l3r, H.l3l, 12.5),
+    l4: hdrPairHTML(H.l4r, H.l4l, 12.5),
+    title: paperTitleHTML(state.exam.data.title || ''),
+    term: '<div style="text-align:' + (H.termLine.align || 'center') + ';font-size:13.5px;font-weight:800;margin-top:2px;">' + escapeHtml(termTxt) + '</div>',
+    fields: '<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:12.5px;margin-top:6px;">' +
+      '<span>نوع التقييم: <b>' + escapeHtml(cfg.evalType) + '</b></span>' +
+      '<span>التاريخ: <b>' + escapeHtml(p.date||'') + '</b></span>' +
+      '<span>الفوج: <b>' + escapeHtml(p.section||'……') + '</b></span></div>' +
+      (cfg.answerMode==='onpaper' ? '' : '<div style="font-size:12px;margin-top:4px;">ملاحظة: تُقدَّم الإجابة على ورقة منفصلة.</div>')
+  };
+  const order = (Array.isArray(p.hdrOrder) && p.hdrOrder.length) ? p.hdrOrder : ['l1','l2','l3','l4','title','term','fields'];
+  let inner = '';
+  order.forEach(id=>{ if(segs[id] !== undefined && on(id)) inner += '<div data-pel="' + id + '">' + segs[id] + '</div>' + xtra(id); });
+  Object.keys(segs).forEach(id=>{ if(!order.includes(id) && on(id)) inner += '<div data-pel="' + id + '">' + segs[id] + '</div>' + xtra(id); });
+  let out = '<div class="paper-head" style="border-color:' + cols.primary + ';">' + inner + '</div>';
+  if(on('namerow')) out += '<div data-pel="namerow" style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:8px;"><span>الاسم واللقب: …………………………</span><span>القسم: ………</span><span>العلامة: …… / 10</span></div>' + xtra('namerow');
+  return out;
 }
 let activeExIdx = -1;
 let lineDirTarget = null;
@@ -2314,6 +2343,17 @@ function ensurePaperDefaults(){
   if(!p.lineDirs || typeof p.lineDirs !== 'object') p.lineDirs = {};
   if(!p.header || typeof p.header !== 'object') p.header = defaultPaperHeader(state.exam.config, p);
   if(!p.watermark || typeof p.watermark !== 'object') p.watermark = { mode:'text', text:'', img:'', opacity:0.14, size:64, rotate:-24 };
+  /* لوحة «عناصر الورقة»: حالة كل عنصر (محقون/مخفي/مفكوك/محذوف)، ترتيب أسطر الترويسة، والأسطر الإضافية (النسخ) */
+  if(!p.elCtl || typeof p.elCtl !== 'object') p.elCtl = {};
+  if(!Array.isArray(p.hdrOrder) || !p.hdrOrder.length) p.hdrOrder = ['l1','l2','l3','l4','title','term','fields'];
+  if(!Array.isArray(p.extraBlocks)) p.extraBlocks = [];
+  let uidAdded = false;
+  (state.exam.data.exercises || []).forEach(ex=>{
+    if(!ex.uid){ ex.uid = uid(); uidAdded = true; }
+    if(!Array.isArray(ex.copies)) ex.copies = [];
+    (ex.diagrams || []).forEach(d=>{ if(!d.uid){ d.uid = uid(); uidAdded = true; } });
+  });
+  if(uidAdded) markDirty();
   return p;
 }
 /* شريط أدوات كل تمرين على حدة (كما في النسخة الأصلية): نقاط، أسئلة، سطور، جدول، رسم، مساعد AI، تكرار، ترتيب، حذف */
@@ -2398,7 +2438,7 @@ function renderCheckpointOptions(){
 }
 function renderPaper(){
   const page = $('#a4-page');
-  if(!state.exam){ page.innerHTML = '<div style="text-align:center;padding:60px 20px;color:#666;">لا يوجد امتحان بعد — عُد إلى مرحلة الإعداد وولّد موضوعاً، وستجده محفوظاً هنا عند عودتك.</div>'; updateTotalBadge(); return; }
+  if(!state.exam){ page.innerHTML = '<div style="text-align:center;padding:60px 20px;color:#666;">لا يوجد امتحان بعد — عُد إلى مرحلة الإعداد وولّد موضوعاً، وستجده محفوظاً هنا عند عودتك.</div>'; updateTotalBadge(); if(typeof renderPaperElements === 'function') renderPaperElements(); return; }
   const p = ensurePaperDefaults(), cfg = state.exam.config;
   const tpl = currentTemplate(), cols = templateColors();
   $('#paper-date').value = p.date||todayISO();
@@ -2430,6 +2470,8 @@ function renderPaper(){
   let body = paperHeaderHTML(p.view);
   if(p.view === 'answer'){
     (state.exam.data.answerKey||[]).forEach((ak, i)=>{
+      const exRef = state.exam.data.exercises[i];
+      if(exRef && exRef.uid && !elOn('ex_' + exRef.uid)) return;
       body += '<div class="ex-block" style="margin-bottom:12px;border-bottom:1px solid #ddd;padding-bottom:8px;"><div style="display:flex;justify-content:space-between;font-weight:800;color:var(--tpl-primary);"><span>' + richHtml(ak.label) + '</span><span>(' + fmt(ak.points,1) + ' ن)</span></div>' +
         '<div contenteditable="true" data-ak="' + i + '" data-field="solution" data-skey="ak' + i + '.solution" style="white-space:pre-wrap;">' + richHtml(ak.solution||'') + '</div>' +
         (ak.criteria ? '<div style="font-size:12px;margin-top:4px;"><b>معايير التصحيح:</b> <span contenteditable="true" data-ak="' + i + '" data-field="criteria" data-skey="ak' + i + '.criteria">' + richHtml(ak.criteria) + '</span></div>' : '') +
@@ -2437,13 +2479,14 @@ function renderPaper(){
     });
   } else {
     state.exam.data.exercises.forEach((ex, i)=>{
+      if(!elOn('ex_' + ex.uid)) return;
       let b = '<div class="ex-block' + (p.exStyle ? ' ' + p.exStyle : '') + (i===activeExIdx ? ' ex-active' : '') + '" data-exblock="' + i + '">';
       b += exToolbarHTML(i);
       b += exBarHTML(ex, i);
       b += '<div class="ex-body-content">';
       if(ex.intro) b += '<div contenteditable="true" data-ex="' + i + '" data-field="intro" data-skey="ex' + i + '.intro" style="margin-top:4px;font-weight:600;">' + richHtml(ex.intro) + '</div>';
-      if(ex.svgDiagram) b += '<div style="text-align:center;margin:6px 0;">' + sanitizeSVG(ex.svgDiagram) + '</div><div class="smart-table-bar no-print"><button type="button" class="ex-tool-btn ex-tool-btn-del" data-act="delsvg" data-i="' + i + '">✕ حذف الرسم</button></div>';
-      if(ex.tableData && Array.isArray(ex.tableData) && ex.tableData.length) b += exTableHTML(ex, i);
+      if(ex.svgDiagram && elOn('svg_' + ex.uid)) b += '<div style="text-align:center;margin:6px 0;">' + sanitizeSVG(ex.svgDiagram) + '</div><div class="smart-table-bar no-print"><button type="button" class="ex-tool-btn ex-tool-btn-del" data-act="delsvg" data-i="' + i + '">✕ حذف الرسم</button></div>';
+      if(ex.tableData && Array.isArray(ex.tableData) && ex.tableData.length && elOn('tbl_' + ex.uid)) b += exTableHTML(ex, i);
       if((ex.questions||[]).length) b += '<ol style="list-style:decimal;padding-inline-start:22px;margin-top:4px;">' +
         ex.questions.map((q,qi)=>'<li contenteditable="true" data-ex="' + i + '" data-q="' + qi + '" data-skey="ex' + i + '.q' + qi + '">' + richHtml(q) + '</li>').join('') + '</ol>';
       if(ex.extra) b += '<div contenteditable="true" data-extra="' + i + '" data-skey="ex' + i + '.extra" style="margin-top:6px;">' + sanitizeRich(ex.extra) + '</div>';
@@ -2452,12 +2495,12 @@ function renderPaper(){
       for(let li=0; li<lines; li++) b += '<div class="dotted-answer-line"></div>';
       if(String(ex.label||'').includes('الإدماجية')) b += '<div style="min-height:90px;border-top:1px dashed #bbb;margin-top:8px;"></div>';
       b += '</div></div>';
-      body += b;
+      body += b + extrasHTML('ex_' + ex.uid);
     });
   }
-  const foot = '<div class="paper-foot"><span class="dashed-author-pill" contenteditable="true" data-bind="foot" data-skey="foot">' + escapeHtml(p.foot || 'الأستاذ: ……………………') + '</span><span>صفحة 1 من 1</span></div>';
+  const foot = elOn('foot') ? '<div class="paper-foot"><span class="dashed-author-pill" contenteditable="true" data-bind="foot" data-skey="foot">' + escapeHtml(p.foot || 'الأستاذ: ……………………') + '</span><span>صفحة 1 من 1</span></div>' + extrasHTML('foot') : '';
   let html = '';
-  if(p.wm){
+  if(p.wm && elOn('wm')){
     const wmk = p.watermark || {};
     if(wmk.mode === 'image' && wmk.img) html += '<div class="wm-layer" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:0;overflow:hidden;"><img src="' + wmk.img + '" alt="" style="max-width:70%;opacity:' + (wmk.opacity != null ? wmk.opacity : 0.14) + ';transform:rotate(' + (wmk.rotate || 0) + 'deg);"></div>';
     else html += '<div class="wm-layer" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:0;overflow:hidden;"><span style="font-weight:900;color:#94a3b8;opacity:' + (wmk.opacity != null ? wmk.opacity : 0.14) + ';font-size:' + (wmk.size || 64) + 'px;transform:rotate(' + (wmk.rotate != null ? wmk.rotate : -24) + 'deg);white-space:nowrap;">' + escapeHtml(wmk.text || state.org.school.split(' ').slice(0,3).join(' ')) + '</span></div>';
@@ -2479,11 +2522,12 @@ function renderPaper(){
   ldb.title = 'تبديل اتجاه هذا السطر بين RTL وLTR — يُحفظ مع الامتحان';
   ldb.addEventListener('mousedown', e=> e.preventDefault());
   ldb.addEventListener('click', ()=>{ if(lineDirTarget && page.contains(lineDirTarget)) toggleLineDir(lineDirTarget); });
-  page.appendChild(ldb);
+  if(elOn('rtlbtn')) page.appendChild(ldb);
   bindPaperEvents(page);
   updateTotalBadge();
   renderTplCards();
   renderCheckpointOptions();
+  if(typeof renderPaperElements === 'function') renderPaperElements();
 }
 function updateTotalBadge(){
   const badge = $('#total-badge');
@@ -2509,6 +2553,11 @@ function bindPaperEvents(page){
     const el = e.target.closest('[contenteditable]');
     if(!el || !state.exam) return;
     pushUndoDeb();
+    if(el.dataset.xb){
+      const xb = (state.exam.paper.extraBlocks || []).find(x=> x.id === el.dataset.xb);
+      if(xb){ xb.text = el.innerText; markDirty(); }
+      return;
+    }
     if(el.dataset.skey){
       const store = state.exam.paper.elStyles = state.exam.paper.elStyles || {};
       const st = el.getAttribute('style');
@@ -2574,7 +2623,7 @@ function bindPaperEvents(page){
         const act = dbtn.dataset.dact, d = ex.diagrams[di];
         if(act==='del'){ pushUndo(); ex.diagrams.splice(di,1); markDirty(); renderPaper(); }
         if(act==='dir'){ pushUndo(); d.dir = d.dir === 'ltr' ? 'rtl' : 'ltr'; markDirty(); renderPaper(); }
-        if(act==='dup'){ pushUndo(); ex.diagrams.splice(di+1, 0, JSON.parse(JSON.stringify(d))); markDirty(); renderPaper(); }
+        if(act==='dup'){ pushUndo(); const dc = JSON.parse(JSON.stringify(d)); dc.uid = uid(); ex.diagrams.splice(di+1, 0, dc); markDirty(); renderPaper(); }
         if(act==='up' || act==='down'){ const j = di + (act==='up' ? -1 : 1); if(j >= 0 && j < ex.diagrams.length){ pushUndo(); const [mv] = ex.diagrams.splice(di,1); ex.diagrams.splice(j,0,mv); markDirty(); renderPaper(); } }
         if(act==='edit') openDiagramEditor(i, di);
       }
@@ -2626,6 +2675,8 @@ function bindPaperEvents(page){
     if(act==='dup'){
       pushUndo();
       const copyEx = JSON.parse(JSON.stringify(ex));
+      copyEx.uid = uid();
+      (copyEx.diagrams || []).forEach(d=> d.uid = uid());
       state.exam.data.exercises.splice(i+1, 0, copyEx);
       const ak = state.exam.data.answerKey[i];
       if(ak) state.exam.data.answerKey.splice(i+1, 0, JSON.parse(JSON.stringify(ak)));
@@ -4110,6 +4161,7 @@ function digCanonSubjectName(raw){
   if(!n) return '';
   const exact = DIG_SUBJECTS.find(s=> digNormLabel(s) === n);
   if(exact) return exact;
+  if(typeof state !== 'undefined' && Array.isArray(state.subjectsLib)){ const le = state.subjectsLib.find(s=> digNormLabel(s.name) === n); if(le) return le.name; }
   const kw = [
     ['علمية','التربية العلمية والتكنولوجية'], ['تكنولوجية','التربية العلمية والتكنولوجية'], ['تكنولوجيا','التربية العلمية والتكنولوجية'],
     ['اسلامية','التربية الإسلامية'],
@@ -4596,7 +4648,7 @@ function openDigScanFail(err, attempts, keyErr){
 function digManualSubjectBlock(){
   return '<div class="surface2 rounded-lg p-2 mb-2" data-ms-block>' +
     '<div class="flex gap-2 flex-wrap items-end mb-2"><div style="flex:1;min-width:160px;"><label class="lbl">المادة</label><select class="inp" data-ms-subj>' +
-    DIG_SUBJECTS.map(s=> '<option>' + escapeHtml(s) + '</option>').join('') + '</select></div>' +
+    digSubjectOptions().map(s=> '<option>' + escapeHtml(s) + '</option>').join('') + '</select></div>' +
     '<div style="width:130px;"><label class="lbl">علامة واحدة (إن وُجدت)</label><input class="inp" data-ms-single inputmode="decimal" placeholder="0–10"></div>' +
     '<button type="button" class="btn btn-ghost" data-ms-addcomp style="min-height:44px;">+ مكوّن</button>' +
     '<button type="button" class="btn btn-danger" data-ms-delsubj style="min-height:44px;">حذف المادة</button></div>' +
@@ -5635,7 +5687,7 @@ function init(){
   $('#rb-html').onclick = ()=> exportPaperHTML('html');
   $('#rb-png').onclick = exportPaperPNG;
   $('#rb-jpg').onclick = exportPaperJPG;
-  const paperField = (id, key)=>{ const el = $(id); if(el) el.onchange = ()=>{ if(!state.exam) return; state.exam.paper[key] = el.type==='checkbox' ? el.checked : el.value; markDirty(); renderPaper(); }; };
+  const paperField = (id, key)=>{ const el = $(id); if(el) el.onchange = ()=>{ if(!state.exam) return; state.exam.paper[key] = el.type==='checkbox' ? el.checked : el.value; if(key === 'wm' && el.checked && state.exam.paper.elCtl) delete state.exam.paper.elCtl.wm; markDirty(); renderPaper(); }; };
   paperField('#paper-date','date'); paperField('#paper-section','section'); paperField('#paper-duration','duration');
   paperField('#paper-orient','orient'); paperField('#paper-view','view'); paperField('#paper-grid','grid'); paperField('#paper-wm','wm'); paperField('#paper-fit','fitOne');
   /* الرقمنة */
@@ -6598,6 +6650,19 @@ document.addEventListener('DOMContentLoaded', init);
 .dg-svgbox{ display:inline-block; max-width:100%; }
 .dg-svgbox svg{ max-width:100%; height:auto; }
 .subj-row{ display:flex; gap:.5rem; flex-wrap:wrap; align-items:end; }
+.pel-row{ display:flex; gap:.45rem; flex-wrap:wrap; align-items:center; border:1px solid var(--c-line); border-radius:.75rem; padding:.45rem .6rem; margin-bottom:.45rem; background:var(--c-surface2); }
+.pel-row.sub{ margin-inline-start:1.6rem; }
+.pel-row.off{ opacity:.75; border-style:dashed; }
+.pel-row.dragging{ opacity:.45; }
+.pel-row.dragover{ outline:2px dashed var(--c-brand); outline-offset:1px; }
+.pel-label{ font-weight:700; font-size:.9rem; flex:1; min-width:150px; }
+.pel-state{ font-size:.72rem; border:1px solid var(--c-line); border-radius:999px; padding:.1rem .55rem; white-space:nowrap; }
+.pel-state.in{ color:var(--c-ok); border-color:var(--c-ok); }
+.pel-state.hidden-st{ color:#b45309; border-color:#b45309; }
+.pel-state.out{ color:#1d4ed8; border-color:#1d4ed8; }
+.pel-state.gone{ color:var(--c-danger); border-color:var(--c-danger); }
+.pel-btn{ min-height:38px; padding:.2rem .6rem; font-size:.8rem; }
+.pel-grip{ cursor:grab; font-size:1rem; padding:.15rem .3rem; color:var(--c-muted,#64748b); touch-action:none; }
 .prop-row{ display:flex; gap:.6rem; align-items:flex-start; border:1px solid var(--c-line); border-radius:.75rem; padding:.6rem .75rem; margin-bottom:.5rem; background:var(--c-surface2); }
 .prop-from{ color:var(--c-danger); text-decoration:line-through; }
 .prop-to{ color:var(--c-ok); font-weight:700; }
@@ -6614,38 +6679,71 @@ select.inp-sm, input.inp-sm{ min-height:40px; }
    ============================================================ */
 
 /* ---------- (1) مكتبة المواد وبنى التمارين ---------- */
-const BUILTIN_SUBJECTS = ['الرياضيات','اللغة العربية','اللغة الفرنسية','اللغة الإنجليزية','التربية العلمية والتكنولوجية','التربية الإسلامية','التربية المدنية','النشاط العلمي'];
+const BUILTIN_SUBJECTS = ['الرياضيات','اللغة العربية','اللغة الفرنسية','اللغة الإنجليزية','التربية العلمية والتكنولوجية','التربية الإسلامية','التربية المدنية','النشاط العلمي','التاريخ والجغرافيا','التاريخ','التربية التشكيلية','التربية الموسيقية'];
 function defaultSubjectsLib(){
   const S = (label, points, nq)=>({ label, points, nq });
+  const ALL = [1,2,3,4,5];
   return [
-    { name:'اللغة العربية', custom:false, notes:'نص للفهم، أسئلة فهم، أسئلة لغة (نحو وصرف وإملاء)، ثم وضعية إدماجية.', structure:[ S('أسئلة الفهم', 3, 4), S('أسئلة اللغة', 3, 4), S('الوضعية الإدماجية', 4, 1) ] },
-    { name:'الرياضيات', custom:false, notes:'أعداد وحساب، فضاء وهندسة، مقادير وقياس وتنظيم معطيات، ثم وضعية إدماجية قابلة للحل دائماً.', structure:[ S('التمرين الأول: الأعداد والحساب', 2, 2), S('التمرين الثاني: الفضاء والهندسة', 2, 2), S('التمرين الثالث: المقادير والقياس وتنظيم المعطيات', 2, 2), S('الوضعية الإدماجية', 4, 2) ] },
-    { name:'اللغة الفرنسية', custom:false, notes:'Texte, compréhension, langue, production écrite.', structure:[ S('Compréhension de l’écrit', 3, 4), S('Questions de langue', 3, 4), S('Production écrite', 4, 1) ] },
-    { name:'اللغة الإنجليزية', custom:false, notes:'Reading text, comprehension, language use, written production.', structure:[ S('Reading comprehension', 3, 4), S('Language use', 3, 4), S('Written production', 4, 1) ] },
-    { name:'التربية العلمية والتكنولوجية', custom:false, notes:'تمرينان حول دروس الفصل ثم وضعية إدماجية.', structure:[ S('التمرين الأول', 3, 3), S('التمرين الثاني', 3, 3), S('الوضعية الإدماجية', 4, 1) ] },
-    { name:'التربية الإسلامية', custom:false, notes:'أسئلة معرفية ثم وضعية إدماجية قيمية.', structure:[ S('التمرين الأول', 3, 3), S('التمرين الثاني', 3, 3), S('الوضعية الإدماجية', 4, 1) ] },
-    { name:'التربية المدنية', custom:false, notes:'أسئلة معرفية ثم وضعية إدماجية.', structure:[ S('التمرين الأول', 3, 3), S('التمرين الثاني', 3, 3), S('الوضعية الإدماجية', 4, 1) ] },
-    { name:'النشاط العلمي', custom:false, notes:'ملاحظة وتجريب واستنتاج.', structure:[ S('التمرين الأول', 3, 3), S('التمرين الثاني', 3, 3), S('الوضعية الإدماجية', 4, 1) ] }
+    { name:'اللغة العربية', custom:false, years:ALL.slice(), notes:'نص للفهم، أسئلة فهم، أسئلة لغة (نحو وصرف وإملاء)، ثم وضعية إدماجية.', structure:[ S('أسئلة الفهم', 3, 4), S('أسئلة اللغة', 3, 4), S('الوضعية الإدماجية', 4, 1) ] },
+    { name:'الرياضيات', custom:false, years:ALL.slice(), notes:'أعداد وحساب، فضاء وهندسة، مقادير وقياس وتنظيم معطيات، ثم وضعية إدماجية قابلة للحل دائماً.', structure:[ S('التمرين الأول: الأعداد والحساب', 2, 2), S('التمرين الثاني: الفضاء والهندسة', 2, 2), S('التمرين الثالث: المقادير والقياس وتنظيم المعطيات', 2, 2), S('الوضعية الإدماجية', 4, 2) ] },
+    { name:'اللغة الفرنسية', custom:false, years:ALL.slice(), notes:'Texte, compréhension, langue, production écrite.', structure:[ S('Compréhension de l’écrit', 3, 4), S('Questions de langue', 3, 4), S('Production écrite', 4, 1) ] },
+    { name:'اللغة الإنجليزية', custom:false, years:ALL.slice(), notes:'Reading text, comprehension, language use, written production.', structure:[ S('Reading comprehension', 3, 4), S('Language use', 3, 4), S('Written production', 4, 1) ] },
+    { name:'التربية العلمية والتكنولوجية', custom:false, years:[3,4,5], notes:'تمرينان حول دروس الفصل ثم وضعية إدماجية.', structure:[ S('التمرين الأول', 3, 3), S('التمرين الثاني', 3, 3), S('الوضعية الإدماجية', 4, 1) ] },
+    { name:'التربية الإسلامية', custom:false, years:ALL.slice(), notes:'أسئلة معرفية ثم وضعية إدماجية قيمية.', structure:[ S('التمرين الأول', 3, 3), S('التمرين الثاني', 3, 3), S('الوضعية الإدماجية', 4, 1) ] },
+    { name:'التربية المدنية', custom:false, years:[4,5], notes:'أسئلة معرفية ثم وضعية إدماجية.', structure:[ S('التمرين الأول', 3, 3), S('التمرين الثاني', 3, 3), S('الوضعية الإدماجية', 4, 1) ] },
+    { name:'النشاط العلمي', custom:false, years:[1,2], notes:'ملاحظة وتجريب واستنتاج.', structure:[ S('التمرين الأول', 3, 3), S('التمرين الثاني', 3, 3), S('الوضعية الإدماجية', 4, 1) ] },
+    { name:'التاريخ والجغرافيا', custom:false, years:[4,5], notes:'مادة رسمية للسنتين الرابعة والخامسة: تمرين في التاريخ وتمرين في الجغرافيا ثم وضعية إدماجية.', structure:[ S('التمرين الأول: التاريخ', 3, 3), S('التمرين الثاني: الجغرافيا', 3, 3), S('الوضعية الإدماجية', 4, 1) ] },
+    { name:'التاريخ', custom:false, years:[3], notes:'مادة رسمية للسنة الثالثة: تمرينان حول دروس الفصل ثم وضعية إدماجية.', structure:[ S('التمرين الأول', 3, 3), S('التمرين الثاني', 3, 3), S('الوضعية الإدماجية', 4, 1) ] },
+    { name:'التربية التشكيلية', custom:false, years:ALL.slice(), notes:'مادة اختبار فقط لكل السنوات: أسئلة حول الألوان والأشكال والعمل الفني، مع نشاط تطبيقي مرسوم.', structure:[ S('الاختبار', 10, 5) ] },
+    { name:'التربية الموسيقية', custom:false, years:ALL.slice(), notes:'مادة اختبار فقط لكل السنوات: أسئلة حول الأناشيد والإيقاع والآلات الموسيقية والاستماع.', structure:[ S('الاختبار', 10, 5) ] }
   ];
 }
 function ensureSubjectsLib(){
-  if(!Array.isArray(state.subjectsLib) || !state.subjectsLib.length){ state.subjectsLib = defaultSubjectsLib(); markDirty(); }
+  if(!Array.isArray(state.subjectsLib) || !state.subjectsLib.length){ state.subjectsLib = defaultSubjectsLib(); markDirty(); return state.subjectsLib; }
+  /* دمج المواد الرسمية الناقصة في المكتبات المحفوظة من قبل (تاريخ وجغرافيا، تشكيلية، موسيقية…) دون مساس بمواد المستخدم وتعديلاته،
+     ودون إحياء مادة حذفها المستخدم عمداً (قائمة المحذوفات subjectsLibGone — تبقى قابلة للاقتراح حسب السنة وإعادة الإضافة بضغطة) */
+  let changed = false;
+  const defaults = defaultSubjectsLib();
+  const gone = Array.isArray(state.subjectsLibGone) ? state.subjectsLibGone : [];
+  defaults.forEach(d=>{
+    if(gone.includes(d.name)) return;
+    const ex = state.subjectsLib.find(s=> s.name === d.name);
+    if(!ex){ state.subjectsLib.push(JSON.parse(JSON.stringify(d))); changed = true; }
+    else if(!Array.isArray(ex.years) || !ex.years.length){ ex.years = d.years.slice(); changed = true; }
+  });
+  state.subjectsLib.forEach(s=>{ if(!Array.isArray(s.years) || !s.years.length){ s.years = [1,2,3,4,5]; changed = true; } });
+  if(changed) markDirty();
   return state.subjectsLib;
 }
+function allSubjectNames(){ return ensureSubjectsLib().map(s=> s.name); }
+function subjectTombstone(name, on){
+  if(!Array.isArray(state.subjectsLibGone)) state.subjectsLibGone = [];
+  const i = state.subjectsLibGone.indexOf(name);
+  if(on && i < 0) state.subjectsLibGone.push(name);
+  if(!on && i >= 0) state.subjectsLibGone.splice(i, 1);
+}
+function isDefaultSubject(name){ return defaultSubjectsLib().some(d=> d.name === name); }
 function subjectLibEntry(name){ return ensureSubjectsLib().find(s=> s.name === name) || null; }
 function subjectStructureOf(name){ const e = subjectLibEntry(name); return e && Array.isArray(e.structure) && e.structure.length ? e.structure : null; }
 function syncSubjectSelects(){
-  const lib = ensureSubjectsLib();
-  const names = [];
-  lib.forEach(s=>{ if(!names.includes(s.name)) names.push(s.name); });
-  BUILTIN_SUBJECTS.forEach(n=>{ if(!names.includes(n)) names.push(n); });
-  const sel = $('#cfg-subject');
-  if(sel){
+  /* مصدر واحد للحقيقة: مكتبة المواد في الإعدادات — تُبنى منه كل القوائم (الإعداد، التوليد الجماعي، المسابقات، العروض، مرفقات المصدر) */
+  const names = allSubjectNames();
+  const fill = (sel, keepExtras)=>{
+    if(!sel) return;
     const cur = sel.value;
-    sel.innerHTML = names.map(n=> '<option>' + escapeHtml(n) + '</option>').join('');
-    if(names.includes(cur)) sel.value = cur;
+    const extras = keepExtras ? Array.from(sel.options).map(o=> o.value).filter(v=> v && !names.includes(v)) : [];
+    const all = names.concat(extras);
+    sel.innerHTML = all.map(n=> '<option>' + escapeHtml(n) + '</option>').join('');
+    if(all.includes(cur)) sel.value = cur;
+  };
+  fill($('#cfg-subject'), false);
+  fill($('#ce-subject'), true);
+  fill($('#pr-subject'), true);
+  if(typeof BULK_SUBJECTS !== 'undefined'){
+    BULK_SUBJECTS.length = 0;
+    names.forEach(n=> BULK_SUBJECTS.push(n));
+    if(typeof renderBulkRows === 'function' && document.getElementById('bulk-rows')) renderBulkRows();
   }
-  if(typeof BULK_SUBJECTS !== 'undefined') names.forEach(n=>{ if(!BULK_SUBJECTS.includes(n)) BULK_SUBJECTS.push(n); });
 }
 function localGenerateFromStructure(cfg, struct){
   const rnd = (a,b)=> a + Math.floor(Math.random()*(b-a+1));
@@ -6657,7 +6755,11 @@ function localGenerateFromStructure(cfg, struct){
     'التربية العلمية والتكنولوجية': ['اذكر عناصر الظاهرة المدروسة ووظيفة كل عنصر.','صنّف العناصر التالية مع التعليل.','فسّر الظاهرة الملاحظة في التجربة.'],
     'التربية الإسلامية': ['اذكر ما تعلّمته حول الموضوع المدروس.','استخرج القيمة الأخلاقية من النص وعلّل.','بيّن الحكم أو السلوك الصحيح في الموقف التالي.'],
     'التربية المدنية': ['عرّف بالمفهوم التالي.','اذكر واجبات المواطن في الموقف التالي.','فرّق بين المفهومين مع مثال.'],
-    'النشاط العلمي': ['لاحظ الشكل ثم سمِّ عناصره.','رتّب مراحل الظاهرة ترتيباً صحيحاً.','استنتج القاعدة العلمية من الملاحظة.']
+    'النشاط العلمي': ['لاحظ الشكل ثم سمِّ عناصره.','رتّب مراحل الظاهرة ترتيباً صحيحاً.','استنتج القاعدة العلمية من الملاحظة.'],
+    'التاريخ والجغرافيا': ['رتّب الأحداث التاريخية التالية من الأقدم إلى الأحدث.','اذكر أسباب الحدث التاريخي المدروس ونتائجه.','لاحظ الخريطة ثم حدّد موقع العناصر المطلوبة واتجاهاتها.','عرّف بالمصطلح الجغرافي التالي مع مثال من محيطك.','قارن بين منطقتين من حيث المناخ والتضاريس.'],
+    'التاريخ': ['رتّب الأحداث التاريخية التالية من الأقدم إلى الأحدث.','اذكر أسباب الحدث التاريخي المدروس ونتائجه.','استخرج من النص المعلومات التاريخية المطلوبة.'],
+    'التربية التشكيلية': ['سمِّ الألوان الأساسية والألوان الفرعية.','لاحظ العمل الفني ثم اذكر عناصره والألوان المستعملة فيه.','ارسم شكلاً بسيطاً ولوّنه بالألوان المناسبة.','فرّق بين الخط المستقيم والخط المنحني مع الرسم.'],
+    'التربية الموسيقية': ['سمِّ الآلات الموسيقية الظاهرة في الصورة.','اذكر كلمات النشيد المدروس وبيّن معناه.','ميّز بين الصوت القوي والصوت الضعيف في الأمثلة التالية.','رتّب الأصوات من الأضعف إلى الأقوى.']
   };
   const qs = banks[cfg.subject] || banks['اللغة العربية'];
   const exercises = [], answerKey = [];
@@ -6714,18 +6816,21 @@ function renderSubjectsSettings(){
   const lib = ensureSubjectsLib();
   $('#subjects-lib-list', card).innerHTML = lib.map((s,i)=>{
     const total = s.structure.reduce((a,x)=> a + (+x.points || 0), 0);
+    const yrs = Array.isArray(s.years) && s.years.length ? s.years : [1,2,3,4,5];
     return '<div class="surface2 rounded-xl p-3 mb-2"><div class="flex items-center gap-2 flex-wrap"><b>' + escapeHtml(s.name) + '</b>' +
       (s.custom ? '<span class="chip">مادة مضافة</span>' : '<span class="chip">أساسية</span>') +
       '<span class="chip">المجموع ' + total + '/10</span>' +
+      '<span class="chip">السنوات: ' + (yrs.length === 5 ? 'كل السنوات (١–٥)' : yrs.join('، ')) + '</span>' +
       '<span class="mr-auto flex gap-2"><button type="button" class="btn btn-soft" data-subj-edit="' + i + '" style="min-height:40px;">تحكم شامل (البنية والشروط)</button>' +
-      (s.custom ? '<button type="button" class="btn btn-danger" data-subj-del="' + i + '" style="min-height:40px;">حذف المادة</button>' : '') + '</span></div>' +
+      '<button type="button" class="btn btn-danger" data-subj-del="' + i + '" style="min-height:40px;">حذف المادة</button></span></div>' +
       '<div class="muted text-sm mt-1">' + s.structure.map(x=> escapeHtml(x.label) + ' (' + x.points + 'ن)').join(' + ') + '</div>' +
       (s.notes ? '<div class="muted text-sm">' + escapeHtml(s.notes) + '</div>' : '') + '</div>';
   }).join('') || '<p class="muted text-sm">لا مواد بعد.</p>';
   card.querySelectorAll('[data-subj-edit]').forEach(b=> b.onclick = ()=> openSubjectEditor(+b.dataset.subjEdit));
   card.querySelectorAll('[data-subj-del]').forEach(b=> b.onclick = async ()=>{
     const s = lib[+b.dataset.subjDel];
-    if(await confirmAction('حذف مادة', 'المادة «' + s.name + '» وبنية تمارينها', 'حذف المادة')){ lib.splice(+b.dataset.subjDel, 1); markDirty(); syncSubjectSelects(); renderSubjectsSettings(); renderStructEditor(); toast('حُذفت المادة «' + s.name + '».'); }
+    if(lib.length <= 1) return toast('لا يمكن حذف المادة الأخيرة — أضف مادة أخرى أولاً.', {error:true});
+    if(await confirmAction('حذف مادة', 'المادة «' + s.name + '» وبنية تمارينها — ستختفي فوراً من قائمة الاختيار والتوليد الجماعي والرقمنة', 'حذف المادة')){ lib.splice(+b.dataset.subjDel, 1); if(isDefaultSubject(s.name)) subjectTombstone(s.name, true); markDirty(); syncSubjectSelects(); renderSubjectsSettings(); renderStructEditor(); if(typeof renderSubjectSuggestions === 'function') renderSubjectSuggestions(); toast('حُذفت المادة «' + s.name + '» من كل القوائم.'); }
   });
 }
 function openSubjectEditor(idx){
@@ -6742,6 +6847,8 @@ function openSubjectEditor(idx){
   const bg = openModal('<div class="font-extrabold text-lg mb-2">' + (isNew ? '➕ إضافة مادة جديدة' : 'تحكم شامل — ' + escapeHtml(entry.name)) + '</div>' +
     '<label class="lbl" for="se-name">اسم المادة</label><input class="inp" id="se-name" value="' + escapeHtml(entry.name) + '" placeholder="مثال: التربية الفنية والجمالية">' +
     '<label class="lbl mt-3" for="se-notes">شروط المادة وملاحظاتها (توجّه التوليد والمراجعة)</label><textarea class="inp" id="se-notes" rows="2">' + escapeHtml(entry.notes || '') + '</textarea>' +
+    '<div class="lbl mt-3">السنوات التي تُدرَّس فيها المادة (توجّه الاقتراحات الذكية حسب السنة)</div><div class="flex gap-2 flex-wrap">' +
+    [1,2,3,4,5].map(y=> '<label class="chip" style="cursor:pointer;min-height:40px;display:inline-flex;align-items:center;gap:.35rem;"><input type="checkbox" data-se-year="' + y + '"' + ((Array.isArray(entry.years) ? entry.years : [1,2,3,4,5]).includes(y) ? ' checked' : '') + ' style="width:18px;height:18px;"> السنة ' + ['الأولى','الثانية','الثالثة','الرابعة','الخامسة'][y-1] + '</label>').join('') + '</div>' +
     '<div class="font-extrabold mt-3 mb-1">بنية التمارين وأنواع الأسئلة</div><div id="se-rows">' + rowsHTML() + '</div>' +
     '<button type="button" class="btn btn-soft" id="se-add-row" style="min-height:44px;">+ إضافة نوع تمرين / مقترح آخر</button>' +
     '<div class="flex gap-2 mt-4 flex-wrap"><button class="btn btn-brand" id="se-save">حفظ المادة وبنيتها</button><button class="btn btn-ghost" id="se-close">إلغاء</button></div>', { wide:true });
@@ -6760,14 +6867,344 @@ function openSubjectEditor(idx){
   $('#se-save', bg).onclick = ()=>{
     entry.name = $('#se-name', bg).value.trim();
     entry.notes = $('#se-notes', bg).value.trim();
+    entry.years = Array.from(bg.querySelectorAll('[data-se-year]:checked')).map(c=> +c.dataset.seYear);
+    if(!entry.years.length) entry.years = [1,2,3,4,5];
     if(!entry.name) return toast('اكتب اسم المادة.', {error:true});
     if(!entry.structure.length) return toast('أضف نوع تمرين واحداً على الأقل.', {error:true});
-    if(isNew){ if(lib.some(s=> s.name === entry.name)) return toast('هذه المادة موجودة من قبل — عدّلها من قائمتها.', {error:true}); lib.push(entry); }
+    if(isNew){ if(lib.some(s=> s.name === entry.name)) return toast('هذه المادة موجودة من قبل — عدّلها من قائمتها.', {error:true}); subjectTombstone(entry.name, false); lib.push(entry); }
     else lib[idx] = entry;
-    markDirty(); syncSubjectSelects(); renderSubjectsSettings(); renderStructEditor(); closeModal();
+    markDirty(); syncSubjectSelects(); renderSubjectsSettings(); renderStructEditor(); if(typeof renderSubjectSuggestions === 'function') renderSubjectSuggestions(); closeModal();
     toast('حُفظت المادة «' + entry.name + '» وبنيتها — تُحفظ أيضاً في النسخة الاحتياطية.');
   };
 }
+
+/* ---------- (1ب) اقتراحات ذكية للمواد حسب السنة + إدارة المواد من نافذة الاختيار ---------- */
+function digSubjectOptions(){
+  const names = DIG_SUBJECTS.slice();
+  try{ allSubjectNames().forEach(n=>{ if(!names.includes(n)) names.push(n); }); }catch(e){}
+  return names;
+}
+function renderSubjectSuggestions(){
+  const box = $('#subj-suggest'); if(!box) return;
+  const cycle = $('#cfg-cycle') ? $('#cfg-cycle').value : 'primary';
+  const lvl = $('#cfg-level') ? $('#cfg-level').value : '';
+  const yr = (cycle === 'primary' && typeof digLevelYear === 'function') ? digLevelYear(lvl) : 0;
+  if(!yr){ box.innerHTML = ''; return; }
+  const lib = ensureSubjectsLib();
+  const official = (typeof digSubjectsForYear === 'function') ? digSubjectsForYear(yr) : [];
+  const missing = official.filter(n=> !lib.some(s=> s.name === n));
+  const yrName = ['الأولى','الثانية','الثالثة','الرابعة','الخامسة'][yr - 1] || '';
+  if(!missing.length){
+    box.innerHTML = '<div class="surface2 rounded-xl p-2 text-sm">✓ كل المواد الرسمية للسنة ' + yrName + ' مدرجة في مكتبة المواد الموحدة.</div>';
+    return;
+  }
+  const defaults = defaultSubjectsLib();
+  box.innerHTML = '<div class="surface2 rounded-xl p-3"><div class="flex items-center gap-2 flex-wrap mb-2"><b>💡 اقتراحات ذكية — مواد رسمية للسنة ' + yrName + ' غير مدرجة بعد</b>' +
+    '<button type="button" class="btn btn-brand mr-auto" id="sug-add-all" style="min-height:40px;">إضافة الكل بضغطة واحدة</button></div>' +
+    missing.map(n=>{
+      const d = defaults.find(s=> s.name === n);
+      const struct = d ? d.structure.map(s=> escapeHtml(s.label) + ' (' + s.points + 'ن)').join(' + ') : 'تمرينان + وضعية إدماجية (10ن)';
+      return '<div class="flex gap-2 flex-wrap items-center mb-2" style="border-top:1px dashed var(--c-line);padding-top:.5rem;"><div style="flex:1;min-width:200px;"><b>' + escapeHtml(n) + '</b><div class="muted text-sm">بنية مقترحة: ' + struct + '</div></div>' +
+        '<button type="button" class="btn btn-soft" data-sug-add="' + escapeHtml(n) + '" style="min-height:40px;">➕ إضافة ببنيتها المقترحة</button></div>';
+    }).join('') +
+    '<p class="muted text-sm">الإضافة تتم بعد موافقتك فقط، وتظهر المادة فوراً في قائمة الاختيار والتوليد الجماعي والرقمنة، ويمكنك تعديل بنيتها أو حذفها في أي وقت.</p></div>';
+  box.querySelectorAll('[data-sug-add]').forEach(b=> b.onclick = ()=> addSuggestedSubject(b.dataset.sugAdd));
+  const all = $('#sug-add-all', box);
+  if(all) all.onclick = ()=>{ missing.slice().forEach(n=> addSuggestedSubject(n, true)); renderSubjectSuggestions(); toast('أُضيفت كل المواد المقترحة لهذه السنة ببناها الجاهزة.'); };
+}
+function addSuggestedSubject(name, silent){
+  const lib = ensureSubjectsLib();
+  if(lib.some(s=> s.name === name)) return;
+  const d = defaultSubjectsLib().find(s=> s.name === name);
+  const entry = d ? JSON.parse(JSON.stringify(d)) : { name, custom:true, years:[1,2,3,4,5], notes:'', structure:[{label:'التمرين الأول', points:3, nq:3},{label:'التمرين الثاني', points:3, nq:3},{label:'الوضعية الإدماجية', points:4, nq:1}] };
+  entry.custom = true;
+  subjectTombstone(name, false);
+  lib.push(entry);
+  markDirty(); syncSubjectSelects(); renderSubjectsSettings(); renderStructEditor();
+  if(!silent){ renderSubjectSuggestions(); toast('أُضيفت المادة «' + name + '» ببنيتها المقترحة — ظهرت فوراً في كل القوائم.'); }
+}
+
+/* ---------- (8) لوحة «عناصر الورقة»: تحكم شامل في كل عنصر ---------- */
+function elStateOf(id){
+  if(!state.exam || !state.exam.paper) return 'in';
+  const v = (state.exam.paper.elCtl || {})[id];
+  return (v === 'hidden' || v === 'out' || v === 'gone') ? v : 'in';
+}
+function elOn(id){ return elStateOf(id) === 'in'; }
+function setElState(id, st){
+  if(!state.exam) return;
+  const p = state.exam.paper; p.elCtl = p.elCtl || {};
+  if(st === 'in') delete p.elCtl[id]; else p.elCtl[id] = st;
+  markDirty();
+}
+function extrasHTML(anchor){
+  if(!state.exam || !state.exam.paper) return '';
+  return (state.exam.paper.extraBlocks || []).filter(x=> x.anchor === anchor && elOn('xb_' + x.id)).map(x=>
+    '<div contenteditable="true" data-xb="' + x.id + '" style="text-align:' + (x.align || 'center') + ';font-size:' + (x.size || 13) + 'px;' + (x.bold === false ? '' : 'font-weight:800;') + 'margin:2px 0;">' + escapeHtml(x.text || '') + '</div>').join('');
+}
+let pelList = [];
+function buildPaperElements(){
+  const els = [];
+  if(!state.exam) return els;
+  if(typeof ensurePaperDefaults === 'function') ensurePaperDefaults();
+  const p = state.exam.paper;
+  const headNames = { l1:'سطر الترويسة ١ — الجمهورية الجزائرية الديمقراطية الشعبية', l2:'سطر الترويسة ٢ — وزارة التربية الوطنية', l3:'سطر الترويسة ٣ — مديرية التربية + السنة الدراسية', l4:'سطر الترويسة ٤ — المدرسة + المدة', title:'شريط العنوان', term:'سطر الفصل والمادة والمستوى', fields:'حقول نوع التقييم والتاريخ والفوج' };
+  (p.hdrOrder || []).forEach(id=>{ if(headNames[id]) els.push({ id, label: headNames[id], group:'head' }); });
+  els.push({ id:'stars', label:'النجمتان بجانب شريط العنوان (في القالب الزمردي والذهبي)', group:'fixed', noDup:true });
+  els.push({ id:'rtlbtn', label:'زر اتجاه السطر العائم RTL/LTR', group:'fixed', noDup:true, noEdit:true });
+  els.push({ id:'namerow', label:'سطر الاسم واللقب والقسم والعلامة', group:'fixed', noEdit:true });
+  state.exam.data.exercises.forEach((ex, i)=>{
+    const nm = plainTextOf(ex.label) || ('تمرين ' + (i + 1));
+    els.push({ id:'ex_' + ex.uid, label:'التمرين: ' + nm + ' (' + fmt(ex.points, 1) + ' ن)', group:'ex', exIdx:i });
+    if(ex.tableData && ex.tableData.length) els.push({ id:'tbl_' + ex.uid, label:'جدول التمرين — ' + nm, group:'sub', exIdx:i, kind:'table' });
+    if(ex.svgDiagram) els.push({ id:'svg_' + ex.uid, label:'رسم SVG — ' + nm, group:'sub', exIdx:i, kind:'svg' });
+    (ex.diagrams || []).forEach((d, di)=> els.push({ id:'dg_' + d.uid, label:'عنصر محقون: ' + ({chart:'مخطط بياني', smartart:'SmartArt', shape:'شكل Word', line:'خط / سهم'}[d.kind] || 'عنصر') + (d.title ? ' — ' + d.title : '') + ' — في «' + nm + '»', group:'sub', exIdx:i, kind:'diagram', di }));
+    (ex.copies || []).forEach((c, ci)=> els.push({ id:'cp_' + c.cid, label:'نسخة محفوظة خارج الورقة: ' + c.label, group:'sub', exIdx:i, kind:'copy', ci, forced:'out', noEdit:true, noDup:true }));
+  });
+  (p.extraBlocks || []).forEach(x=> els.push({ id:'xb_' + x.id, label:'سطر إضافي (نسخة قابلة للتحرير): ' + String(x.text || '').slice(0, 42), group:'xb', xbId:x.id }));
+  els.push({ id:'foot', label:'تذييل الورقة — الأستاذ', group:'fixed' });
+  els.push({ id:'wm', label:'العلامة المائية', group:'fixed' });
+  return els;
+}
+function renderPaperElements(){
+  const box = $('#paper-elements-list'); if(!box) return;
+  if(!state.exam){ pelList = []; box.innerHTML = '<p class="muted text-sm">ولّد امتحاناً أو افتحه من بنك الاختبارات لتظهر عناصر ورقته هنا.</p>'; return; }
+  pelList = buildPaperElements();
+  const stTxt = { 'in':['محقون في الورقة ✓','in'], 'hidden':['مزال مؤقتاً (مخفي)','hidden-st'], 'out':['مفكوك الحقن — خارج الورقة','out'], 'gone':['محذوف','gone'] };
+  box.innerHTML = pelList.map((e, ix)=>{
+    const st = e.forced || elStateOf(e.id);
+    const meta = stTxt[st] || stTxt['in'];
+    let btns = '';
+    if(!e.noEdit && st !== 'gone') btns += '<button type="button" class="btn btn-ghost pel-btn" data-pel-act="edit" data-pel-ix="' + ix + '">✏️ تعديل</button>';
+    if(!e.noDup && st !== 'gone') btns += '<button type="button" class="btn btn-ghost pel-btn" data-pel-act="dup" data-pel-ix="' + ix + '">⧉ نسخة</button>';
+    if(st === 'in') btns += '<button type="button" class="btn btn-ghost pel-btn" data-pel-act="hide" data-pel-ix="' + ix + '">🚫 إزالة</button><button type="button" class="btn btn-ghost pel-btn" data-pel-act="detach" data-pel-ix="' + ix + '">🔌 فك الحقن</button>';
+    if(st === 'hidden') btns += '<button type="button" class="btn btn-soft pel-btn" data-pel-act="inject" data-pel-ix="' + ix + '">💉 حقن (إظهار)</button>';
+    if(st === 'out') btns += '<button type="button" class="btn btn-soft pel-btn" data-pel-act="inject" data-pel-ix="' + ix + '">💉 حقن في الورقة</button>';
+    if(st === 'gone') btns += '<button type="button" class="btn btn-soft pel-btn" data-pel-act="inject" data-pel-ix="' + ix + '">↩ استعادة بالحقن</button>';
+    if(st !== 'gone') btns += '<button type="button" class="btn btn-danger pel-btn" data-pel-act="del" data-pel-ix="' + ix + '">🗑️ حذف</button>';
+    const reorderable = e.group === 'head' || e.group === 'ex' || e.group === 'xb';
+    const grip = reorderable ? '<span class="pel-grip" draggable="true" data-pel-grip="' + ix + '" title="اسحب لإعادة الترتيب">⠿</span><button type="button" class="btn btn-ghost pel-btn" data-pel-act="up" data-pel-ix="' + ix + '" title="تقديم">↑</button><button type="button" class="btn btn-ghost pel-btn" data-pel-act="down" data-pel-ix="' + ix + '" title="تأخير">↓</button>' : '';
+    return '<div class="pel-row' + (e.group === 'sub' ? ' sub' : '') + (st !== 'in' ? ' off' : '') + '" data-pel-row="' + ix + '">' + grip + '<span class="pel-label">' + escapeHtml(e.label) + '</span><span class="pel-state ' + meta[1] + '">' + meta[0] + '</span>' + btns + '</div>';
+  }).join('');
+}
+function movePelTo(from, to){
+  const p = state.exam.paper;
+  if(from.group === 'head'){
+    const arr = p.hdrOrder, i = arr.indexOf(from.id), j = arr.indexOf(to.id);
+    if(i < 0 || j < 0 || i === j) return;
+    const [x] = arr.splice(i, 1); arr.splice(j, 0, x); markDirty(); renderPaper();
+  } else if(from.group === 'ex'){ moveExercise(from.exIdx, to.exIdx); }
+  else if(from.group === 'xb'){
+    const arr = p.extraBlocks, i = arr.findIndex(x=> x.id === from.xbId), j = arr.findIndex(x=> x.id === to.xbId);
+    if(i < 0 || j < 0 || i === j) return;
+    const [x] = arr.splice(i, 1); arr.splice(j, 0, x); markDirty(); renderPaper();
+  }
+}
+function paperElementAction(e, act){
+  if(!state.exam || !e) return;
+  const p = state.exam.paper;
+  if(act === 'up' || act === 'down'){
+    const dir = act === 'up' ? -1 : 1;
+    if(e.group === 'head'){
+      const arr = p.hdrOrder, i = arr.indexOf(e.id), j = i + dir;
+      if(i >= 0 && j >= 0 && j < arr.length){ const [x] = arr.splice(i, 1); arr.splice(j, 0, x); markDirty(); renderPaper(); }
+    } else if(e.group === 'ex'){ moveExercise(e.exIdx, e.exIdx + dir); }
+    else if(e.group === 'xb'){
+      const arr = p.extraBlocks, i = arr.findIndex(x=> x.id === e.xbId), j = i + dir;
+      if(i >= 0 && j >= 0 && j < arr.length){ const [x] = arr.splice(i, 1); arr.splice(j, 0, x); markDirty(); renderPaper(); }
+    }
+    return;
+  }
+  if(act === 'hide'){ setElState(e.id, 'hidden'); renderPaper(); return; }
+  if(act === 'detach'){ setElState(e.id, 'out'); renderPaper(); toast('فُكّ حقن «' + e.label + '» — خرج من الورقة ويبقى في اللوحة لاسترجاعه في أي وقت.'); return; }
+  if(act === 'inject'){
+    if(e.kind === 'copy'){ injectPaperCopy(e); return; }
+    if(e.id === 'wm') p.wm = true;
+    if(['l1','l2','l3','l4'].includes(e.id) && elStateOf(e.id) === 'gone'){
+      const def = defaultPaperHeader(state.exam.config, p);
+      if(e.id === 'l1') p.header.l1.text = def.l1.text;
+      if(e.id === 'l2') p.header.l2.text = def.l2.text;
+      if(e.id === 'l3'){ p.header.l3r.text = def.l3r.text; p.header.l3l.text = def.l3l.text; }
+      if(e.id === 'l4'){ p.header.l4r.text = def.l4r.text; p.header.l4l.text = def.l4l.text; }
+    }
+    setElState(e.id, 'in'); renderPaper(); return;
+  }
+  if(act === 'dup'){ duplicatePaperElement(e); return; }
+  if(act === 'del'){ deletePaperElement(e); return; }
+  if(act === 'edit'){ editPaperElement(e); return; }
+}
+function injectPaperCopy(e){
+  const p = state.exam.paper, ex = state.exam.data.exercises[e.exIdx]; if(!ex) return;
+  const c = (ex.copies || [])[e.ci]; if(!c) return;
+  pushUndo();
+  if(c.kind === 'table'){
+    const cur = (ex.tableData && ex.tableData.length) ? { cid: uid(), kind:'table', label:'جدول — ' + plainTextOf(ex.label), tableData: ex.tableData, tableStyle: ex.tableStyle || {}, tableMerges: ex.tableMerges || {}, tableHidden: ex.tableHidden || [] } : null;
+    ex.tableData = c.tableData; ex.tableStyle = c.tableStyle || {}; ex.tableMerges = c.tableMerges || {}; ex.tableHidden = c.tableHidden || [];
+    ex.copies.splice(e.ci, 1); if(cur) ex.copies.push(cur);
+    if(p.elCtl) delete p.elCtl['tbl_' + ex.uid];
+    markDirty(); renderPaper(); toast('حُقن الجدول المنسوخ في الورقة' + (cur ? ' وانتقل الجدول السابق إلى النسخ المحفوظة في اللوحة.' : '.'));
+  } else {
+    const cur = ex.svgDiagram ? { cid: uid(), kind:'svg', label:'رسم SVG — ' + plainTextOf(ex.label), svgDiagram: ex.svgDiagram } : null;
+    ex.svgDiagram = c.svgDiagram;
+    ex.copies.splice(e.ci, 1); if(cur) ex.copies.push(cur);
+    if(p.elCtl) delete p.elCtl['svg_' + ex.uid];
+    markDirty(); renderPaper(); toast('حُقن الرسم المنسوخ في الورقة' + (cur ? ' وانتقل الرسم السابق إلى النسخ المحفوظة في اللوحة.' : '.'));
+  }
+}
+function duplicatePaperElement(e){
+  const p = state.exam.paper, data = state.exam.data;
+  if(e.group === 'ex'){
+    const i = e.exIdx, ex = data.exercises[i]; if(!ex) return;
+    pushUndo();
+    const copyEx = JSON.parse(JSON.stringify(ex));
+    copyEx.uid = uid(); (copyEx.diagrams || []).forEach(d=> d.uid = uid());
+    data.exercises.splice(i + 1, 0, copyEx);
+    const ak = data.answerKey[i]; if(ak) data.answerKey.splice(i + 1, 0, JSON.parse(JSON.stringify(ak)));
+    activeExIdx = i + 1; markDirty(); renderPaper();
+    toast('أُضيفت نسخة من «' + plainTextOf(ex.label) + '».');
+    return;
+  }
+  if(e.kind === 'diagram'){
+    const ex = data.exercises[e.exIdx]; const d = ex && ex.diagrams[e.di]; if(!d) return;
+    pushUndo();
+    const dc = JSON.parse(JSON.stringify(d)); dc.uid = uid();
+    ex.diagrams.splice(e.di + 1, 0, dc); markDirty(); renderPaper();
+    toast('أُضيفت نسخة من العنصر المحقون.');
+    return;
+  }
+  if(e.kind === 'table' || e.kind === 'svg'){
+    const ex = data.exercises[e.exIdx]; if(!ex) return;
+    pushUndo();
+    ex.copies = ex.copies || [];
+    if(e.kind === 'table') ex.copies.push({ cid: uid(), kind:'table', label:'جدول — ' + plainTextOf(ex.label), tableData: JSON.parse(JSON.stringify(ex.tableData)), tableStyle: JSON.parse(JSON.stringify(ex.tableStyle || {})), tableMerges: JSON.parse(JSON.stringify(ex.tableMerges || {})), tableHidden: JSON.parse(JSON.stringify(ex.tableHidden || [])) });
+    else ex.copies.push({ cid: uid(), kind:'svg', label:'رسم SVG — ' + plainTextOf(ex.label), svgDiagram: ex.svgDiagram });
+    markDirty(); renderPaper();
+    toast('حُفظت نسخة من العنصر في اللوحة خارج الورقة — احقنها متى شئت وستتبادل مكانها مع الحالية.');
+    return;
+  }
+  if(e.group === 'xb'){
+    const x = (p.extraBlocks || []).find(v=> v.id === e.xbId); if(!x) return;
+    p.extraBlocks.splice(p.extraBlocks.indexOf(x) + 1, 0, Object.assign({}, x, { id: uid() }));
+    markDirty(); renderPaper(); return;
+  }
+  const cfg = state.exam.config;
+  const texts = {
+    l1: ()=> p.header.l1.text, l2: ()=> p.header.l2.text,
+    l3: ()=> (p.header.l3r.text + ' — ' + p.header.l3l.text), l4: ()=> (p.header.l4r.text + ' — ' + p.header.l4l.text),
+    title: ()=> plainTextOf(data.title || ''),
+    term: ()=> cfg.term + ' في مادة ' + cfg.subject + ' — المستوى: ' + cfg.level,
+    fields: ()=> 'نوع التقييم: ' + cfg.evalType + ' — التاريخ: ' + (p.date || '') + ' — الفوج: ' + (p.section || '……'),
+    namerow: ()=> 'الاسم واللقب: ………………………… القسم: ……… العلامة: …… / 10',
+    foot: ()=> p.foot || 'الأستاذ: ……………………',
+    wm: ()=> (p.watermark && p.watermark.text) || (state.org ? state.org.school : '')
+  };
+  const t = texts[e.id] ? texts[e.id]() : '';
+  p.extraBlocks = p.extraBlocks || [];
+  p.extraBlocks.push({ id: uid(), anchor: e.id, text: t, align:'center', bold:true, size:13 });
+  markDirty(); renderPaper();
+  toast('أُضيفت نسخة قابلة للتحرير بعد العنصر الأصلي — عدّل نصها بالنقر عليها داخل الورقة.');
+}
+async function deletePaperElement(e){
+  const p = state.exam.paper, data = state.exam.data;
+  const structural = ['l1','l2','l3','l4','title','term','fields','namerow','foot','wm','stars','rtlbtn'];
+  if(structural.includes(e.id)){
+    if(!await confirmAction('حذف عنصر من الورقة', e.label, 'حذف العنصر')) return;
+    if(e.id === 'l1') p.header.l1.text = '';
+    if(e.id === 'l2') p.header.l2.text = '';
+    if(e.id === 'l3'){ p.header.l3r.text = ''; p.header.l3l.text = ''; }
+    if(e.id === 'l4'){ p.header.l4r.text = ''; p.header.l4l.text = ''; }
+    if(e.id === 'wm') p.wm = false;
+    setElState(e.id, 'gone'); renderPaper();
+    toast('حُذف العنصر من الورقة — يبقى مدرجاً في اللوحة ويمكن استعادته بزر «استعادة بالحقن».');
+    return;
+  }
+  if(e.group === 'ex'){
+    const i = e.exIdx, ex = data.exercises[i]; if(!ex) return;
+    if(!await confirmAction('حذف تمرين', plainTextOf(ex.label) + ' (' + fmt(ex.points, 1) + ' ن)', 'حذف نهائي')) return;
+    pushUndo();
+    const removed = data.exercises.splice(i, 1)[0];
+    const removedAk = data.answerKey.splice(i, 1)[0];
+    if(removed.uid && p.elCtl) delete p.elCtl['ex_' + removed.uid];
+    markDirty(); renderPaper();
+    toast('حُذف ' + plainTextOf(removed.label) + '.', { undo: ()=>{ data.exercises.splice(i, 0, removed); if(removedAk) data.answerKey.splice(i, 0, removedAk); markDirty(); renderPaper(); }, ms: 8000 });
+    return;
+  }
+  if(e.kind === 'table'){ const ex = data.exercises[e.exIdx]; if(ex){ pushUndo(); ex.tableData = null; if(p.elCtl) delete p.elCtl[e.id]; markDirty(); renderPaper(); } return; }
+  if(e.kind === 'svg'){ const ex = data.exercises[e.exIdx]; if(ex){ pushUndo(); ex.svgDiagram = ''; if(p.elCtl) delete p.elCtl[e.id]; markDirty(); renderPaper(); } return; }
+  if(e.kind === 'diagram'){ const ex = data.exercises[e.exIdx]; if(ex && ex.diagrams[e.di]){ pushUndo(); ex.diagrams.splice(e.di, 1); if(p.elCtl) delete p.elCtl[e.id]; markDirty(); renderPaper(); } return; }
+  if(e.kind === 'copy'){ const ex = data.exercises[e.exIdx]; if(ex && ex.copies[e.ci]){ ex.copies.splice(e.ci, 1); markDirty(); renderPaper(); } return; }
+  if(e.group === 'xb'){ p.extraBlocks = (p.extraBlocks || []).filter(x=> x.id !== e.xbId); if(p.elCtl) delete p.elCtl[e.id]; markDirty(); renderPaper(); return; }
+}
+function editPaperElement(e){
+  const page = $('#a4-page');
+  const focusSel = sel=>{ const el = page ? page.querySelector(sel) : null; if(el){ el.scrollIntoView({ block:'center', behavior:'smooth' }); if(el.focus) try{ el.focus({ preventScroll:true }); }catch(err){ el.focus(); } } else toast('العنصر خارج الورقة حالياً — احقنه أولاً لتعديله داخلها، أو عدّله من أدواته الخاصة.', {error:true}); };
+  if(['l1','l2','l3','l4','term'].includes(e.id)) return openHeaderEditor();
+  if(e.id === 'title' || e.id === 'stars') return focusSel('[data-bind="title"]');
+  if(e.id === 'fields'){ const d = $('#paper-date'); if(d){ d.scrollIntoView({ block:'center', behavior:'smooth' }); d.focus(); } return; }
+  if(e.id === 'namerow') return focusSel('[data-pel="namerow"]');
+  if(e.id === 'foot') return focusSel('[data-bind="foot"]');
+  if(e.id === 'wm') return openWatermarkModal();
+  if(e.group === 'ex'){ activeExIdx = e.exIdx; renderPaper(); return focusSel('[data-exblock="' + e.exIdx + '"]'); }
+  if(e.kind === 'table') return openTableBordersModal(e.exIdx);
+  if(e.kind === 'svg') return focusSel('[data-exblock="' + e.exIdx + '"]');
+  if(e.kind === 'diagram') return openDiagramEditor(e.exIdx, e.di);
+  if(e.group === 'xb') return focusSel('[data-xb="' + e.xbId + '"]');
+}
+document.addEventListener('DOMContentLoaded', ()=>{
+  /* إدارة المواد من نافذة الاختيار نفسها */
+  const pAdd = $('#subj-pick-add'); if(pAdd) pAdd.onclick = ()=> openSubjectEditor(null);
+  const pEdit = $('#subj-pick-edit'); if(pEdit) pEdit.onclick = ()=>{
+    const n = $('#cfg-subject') ? $('#cfg-subject').value : '';
+    const i = ensureSubjectsLib().findIndex(s=> s.name === n);
+    if(i >= 0) openSubjectEditor(i); else toast('اختر مادة من القائمة أولاً.', {error:true});
+  };
+  const pDel = $('#subj-pick-del'); if(pDel) pDel.onclick = async ()=>{
+    const lib = ensureSubjectsLib();
+    const n = $('#cfg-subject') ? $('#cfg-subject').value : '';
+    const i = lib.findIndex(s=> s.name === n);
+    if(i < 0) return toast('اختر مادة من القائمة أولاً.', {error:true});
+    if(lib.length <= 1) return toast('لا يمكن حذف المادة الأخيرة — أضف مادة أخرى أولاً.', {error:true});
+    if(await confirmAction('حذف مادة', 'المادة «' + n + '» وبنية تمارينها — ستختفي فوراً من قائمة الاختيار والتوليد الجماعي والرقمنة', 'حذف المادة')){
+      lib.splice(i, 1); if(isDefaultSubject(n)) subjectTombstone(n, true); markDirty(); syncSubjectSelects(); renderSubjectsSettings(); renderStructEditor(); renderSubjectSuggestions();
+      toast('حُذفت المادة «' + n + '» من كل القوائم.');
+    }
+  };
+  const lvlSel = $('#cfg-level'); if(lvlSel) lvlSel.addEventListener('change', renderSubjectSuggestions);
+  const cycSel = $('#cfg-cycle'); if(cycSel) cycSel.addEventListener('change', ()=> setTimeout(renderSubjectSuggestions, 0));
+  renderSubjectSuggestions();
+  /* لوحة عناصر الورقة: تفويض النقرات والسحب لإعادة الترتيب */
+  const pelBox = $('#paper-elements-list');
+  if(pelBox){
+    pelBox.addEventListener('click', e=>{
+      const b = e.target.closest('[data-pel-act]'); if(!b) return;
+      const d = pelList[+b.dataset.pelIx]; if(d) paperElementAction(d, b.dataset.pelAct);
+    });
+    let dragIx = null;
+    pelBox.addEventListener('dragstart', e=>{
+      const g = e.target.closest('[data-pel-grip]'); if(!g) return;
+      dragIx = +g.dataset.pelGrip;
+      const row = pelBox.querySelector('[data-pel-row="' + dragIx + '"]'); if(row) row.classList.add('dragging');
+      try{ e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', String(dragIx)); }catch(err){}
+    });
+    pelBox.addEventListener('dragover', e=>{
+      const row = e.target.closest('[data-pel-row]'); if(!row || dragIx === null) return;
+      e.preventDefault();
+      pelBox.querySelectorAll('.pel-row').forEach(r=> r.classList.toggle('dragover', r === row));
+    });
+    pelBox.addEventListener('drop', e=>{
+      const row = e.target.closest('[data-pel-row]'); if(!row || dragIx === null) return;
+      e.preventDefault();
+      const from = pelList[dragIx], to = pelList[+row.dataset.pelRow];
+      pelBox.querySelectorAll('.pel-row').forEach(r=> r.classList.remove('dragover', 'dragging'));
+      if(from && to && from !== to && from.group === to.group) movePelTo(from, to);
+      dragIx = null;
+    });
+    pelBox.addEventListener('dragend', ()=>{ dragIx = null; pelBox.querySelectorAll('.pel-row').forEach(r=> r.classList.remove('dragover', 'dragging')); });
+  }
+  const showAll = $('#pel-show-all');
+  if(showAll) showAll.onclick = ()=>{ if(!state.exam) return toast('لا يوجد امتحان مفتوح في الاستوديو.', {error:true}); state.exam.paper.elCtl = {}; markDirty(); renderPaper(); toast('أُظهرت وحُقنت كل عناصر الورقة.'); };
+  if(state.exam && typeof renderPaperElements === 'function') renderPaperElements();
+});
 
 /* ---------- (2) المخططات والأشكال والخطوط داخل الورقة ---------- */
 function dgEsc(s){ return escapeHtml(String(s == null ? '' : s)); }
@@ -6845,7 +7282,7 @@ function diagramSVG(d){
   return '';
 }
 function exDiagramsHTML(ex, i){
-  return ex.diagrams.map((d, di)=> '<div class="dg-wrap" dir="' + (d.dir === 'ltr' ? 'ltr' : 'rtl') + '">' +
+  return ex.diagrams.map((d, di)=>{ if(d.uid && typeof elOn === 'function' && !elOn('dg_' + d.uid)) return ''; return '<div class="dg-wrap" dir="' + (d.dir === 'ltr' ? 'ltr' : 'rtl') + '">' +
     '<div class="dg-bar no-print">' +
     '<button type="button" class="ex-tool-btn" data-dact="edit" data-i="' + i + '" data-di="' + di + '">✏️ تحرير البيانات</button>' +
     '<button type="button" class="ex-tool-btn" data-dact="dir" data-i="' + i + '" data-di="' + di + '">⇄ ' + (d.dir === 'ltr' ? 'LTR' : 'RTL') + '</button>' +
@@ -6854,7 +7291,7 @@ function exDiagramsHTML(ex, i){
     '<button type="button" class="ex-tool-btn" data-dact="dup" data-i="' + i + '" data-di="' + di + '">⧉ حقن نسخة</button>' +
     '<button type="button" class="ex-tool-btn ex-tool-btn-del" data-dact="del" data-i="' + i + '" data-di="' + di + '">✕ فك الحقن (حذف)</button></div>' +
     (d.title ? '<div style="font-weight:800;font-size:.92em;">' + dgEsc(d.title) + '</div>' : '') +
-    '<div class="dg-svgbox">' + diagramSVG(d) + '</div></div>').join('');
+    '<div class="dg-svgbox">' + diagramSVG(d) + '</div></div>'; }).join('');
 }
 function addDiagramToExercise(d){
   const ex = targetExercise();
@@ -7138,7 +7575,7 @@ async function splitPdfItem(item){
   if(!state.apiKey){ toast('التقسيم التلقائي يحتاج مفتاح الذكاء الاصطناعي. البديل اليدوي متاح الآن: انسخ المرفق بزر «نسخ المرفق لمادة أخرى» ثم عيّن مادة مختلفة لكل نسخة — وسيستخرج كلٌّ منها مادته فقط حرفياً.', {error:true, ms:10000}); return; }
   toast('جارٍ اكتشاف كل المواد داخل ملف PDF…');
   try{
-    const { text } = await geminiCall([{ text: 'هذا ملف PDF قد يجمع امتحانات عدة مواد مدرسية جزائرية. اذكر فقط المواد التي يوجد لها امتحان فعلي داخل الملف، بأسمائها الرسمية من هذه القائمة: ' + BUILTIN_SUBJECTS.join('، ') + '. أعد JSON فقط: {"subjects":["...","..."]}' }, { inlineData: { mimeType: 'application/pdf', data: item.b64 } }], { json: true });
+    const { text } = await geminiCall([{ text: 'هذا ملف PDF قد يجمع امتحانات عدة مواد مدرسية جزائرية. اذكر فقط المواد التي يوجد لها امتحان فعلي داخل الملف، بأسمائها الرسمية من هذه القائمة: ' + allSubjectNames().join('، ') + '. أعد JSON فقط: {"subjects":["...","..."]}' }, { inlineData: { mimeType: 'application/pdf', data: item.b64 } }], { json: true });
     const subs = ((parseGeminiJSON(text) || {}).subjects || []).map(s=> String(s).trim()).filter(Boolean);
     if(!subs.length) return toast('لم تُكتشف أي مادة داخل PDF.', {error:true});
     if(subs.length === 1){ item.subject = subs[0]; item.focus = subs[0]; renderSrcLanding(); toast('الملف خاص بمادة واحدة: «' + subs[0] + '» — عُيّنت وستُستخرج حرفياً.'); return; }
