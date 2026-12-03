@@ -567,6 +567,7 @@ html.dark .voice-pending{ background:#4a3d12 !important; }
       </div>
       <!-- تبويب: إدراج -->
       <div class="ribbon-row hidden-i" id="rrow-insert" role="toolbar" aria-label="إدراج عناصر">
+        <button type="button" class="ribbon-btn" id="ins-paper-elements" style="background:var(--c-brand);color:#fff;border-color:var(--c-brand);">⚙️ إعدادات عناصر الورقة</button>
         <button type="button" class="ribbon-btn" id="ins-table">📋 جدول</button>
         <button type="button" class="ribbon-btn" id="ins-image">🖼️ صورة</button>
         <input type="file" id="ins-image-file" class="hidden-i" accept="image/*">
@@ -716,13 +717,15 @@ html.dark .voice-pending{ background:#4a3d12 !important; }
       </div>
       <div id="quality-box" class="hidden-i mt-3 text-sm surface2 rounded-xl p-3"></div>
     </div>
-    <div class="card mb-3 no-print" id="paper-elements-card">
+    <div class="card mb-3 no-print hidden-i" id="paper-elements-card" role="dialog" aria-label="إعدادات عناصر الورقة">
       <div class="flex items-center gap-2 flex-wrap mb-2">
-        <div class="font-extrabold">🧩 عناصر الورقة — تحكّم شامل في كل عنصر</div>
+        <div class="font-extrabold">⚙️ إعدادات عناصر الورقة — تحكّم شامل في كل عنصر</div>
         <button type="button" class="btn btn-ghost mr-auto" id="pel-show-all" style="min-height:40px;">إظهار وحقن كل العناصر</button>
+        <button type="button" class="btn btn-ghost" id="pel-close" style="min-height:40px;" aria-label="إغلاق إعدادات عناصر الورقة">✕ إغلاق</button>
       </div>
       <p class="muted text-sm mb-2">كل عنصر في ورقة A4 مدرج هنا: أسطر الترويسة، شريط العنوان ونجمتاه، زر RTL، سطر الفصل والمادة، حقول التقييم والتاريخ والفوج، كل تمرين وجداوله وأشكاله ومخططاته المحقونة، والعلامة المائية. لكل عنصر: تعديل، إضافة نسخة، إزالة (إخفاء مؤقت)، حقن في الورقة، فكّ الحقن (يبقى في اللوحة لاسترجاعه)، وحذف — مع السحب أو الأسهم لإعادة الترتيب. كل ذلك يُحفظ تلقائياً مع الامتحان وفي بنك الاختبارات والنسخة الاحتياطية.</p>
       <div id="paper-elements-list"><p class="muted text-sm">ولّد امتحاناً أو افتحه من بنك الاختبارات لتظهر عناصر ورقته هنا.</p></div>
+      <button type="button" class="btn btn-brand mt-3" id="pel-close2" style="width:100%;min-height:46px;">✔ تم — إغلاق والرجوع إلى الاستوديو</button>
     </div>
     <div class="a4-wrap surface rounded-2xl" id="print-area">
       <div class="a4-page" id="a4-page"></div>
@@ -1754,6 +1757,7 @@ function requestCode(){
 /* ================= التنقل ================= */
 let currentTab = 'dashboard';
 function switchTab(tab){
+  if(tab !== 'exams' && typeof closePaperElements === 'function') closePaperElements();
   if((tab==='registrations' || tab==='settings') && !isOwner()){
     toast('هذا القسم مقفل — متاح لصاحب الحساب الأول فقط.', {error:true});
     return;
@@ -2159,6 +2163,7 @@ function showPhase(n){
   $('#exam-phase2').classList.toggle('hidden-i', n!==2);
   $('#phase1-btn').className = 'btn ' + (n===1 ? 'btn-soft' : 'btn-ghost');
   $('#phase2-btn').className = 'btn ' + (n===2 ? 'btn-soft' : 'btn-ghost');
+  if(n===1 && typeof closePaperElements === 'function') closePaperElements();
   if(n===2) renderPaper();
 }
 function pushUndo(){
@@ -6663,6 +6668,11 @@ document.addEventListener('DOMContentLoaded', init);
 .pel-state.gone{ color:var(--c-danger); border-color:var(--c-danger); }
 .pel-btn{ min-height:38px; padding:.2rem .6rem; font-size:.8rem; }
 .pel-grip{ cursor:grab; font-size:1rem; padding:.15rem .3rem; color:var(--c-muted,#64748b); touch-action:none; }
+/* إعدادات عناصر الورقة: نافذة منبثقة تُفتح من أيقونة شريط «إدراج» ولا تبقى ظاهرة في الاستوديو */
+#pel-backdrop{ position:fixed; inset:0; background:rgba(10,18,14,.55); backdrop-filter:blur(2px); z-index:78; }
+#paper-elements-card.pel-open{ position:fixed; z-index:79; top:50%; left:50%; transform:translate(-50%,-50%); width:min(880px,95vw); max-height:90vh; overflow-y:auto; margin:0 !important; box-shadow:0 24px 60px rgba(0,0,0,.35); }
+@media(max-width:640px){ #paper-elements-card.pel-open{ top:auto; bottom:0; left:0; right:0; transform:none; width:100%; max-height:88vh; border-radius:1.25rem 1.25rem 0 0; } }
+@media print{ #pel-backdrop{ display:none !important; } }
 .prop-row{ display:flex; gap:.6rem; align-items:flex-start; border:1px solid var(--c-line); border-radius:.75rem; padding:.6rem .75rem; margin-bottom:.5rem; background:var(--c-surface2); }
 .prop-from{ color:var(--c-danger); text-decoration:line-through; }
 .prop-to{ color:var(--c-ok); font-weight:700; }
@@ -6925,6 +6935,33 @@ function addSuggestedSubject(name, silent){
 }
 
 /* ---------- (8) لوحة «عناصر الورقة»: تحكم شامل في كل عنصر ---------- */
+/* اللوحة نافذة منبثقة: تُفتح من أيقونة «إعدادات عناصر الورقة» في شريط «إدراج»، وتُغلق بزر الإغلاق أو الخلفية أو Escape أو عند الرجوع لمرحلة «الإعداد والتوليد» — فلا تبقى ظاهرة دائماً في الاستوديو */
+function openPaperElements(){
+  const card = $('#paper-elements-card'); if(!card) return;
+  closePaperElements();
+  if(typeof renderPaperElements === 'function') renderPaperElements();
+  const bd = document.createElement('div');
+  bd.id = 'pel-backdrop';
+  bd.setAttribute('aria-hidden', 'true');
+  bd.addEventListener('click', ()=> closePaperElements());
+  card.parentNode.insertBefore(bd, card);
+  card.classList.remove('hidden-i');
+  card.classList.add('pel-open');
+  document.body.style.overflow = 'hidden';
+  card.scrollTop = 0;
+  card._pelEsc = e=>{ if(e.key === 'Escape') closePaperElements(); };
+  document.addEventListener('keydown', card._pelEsc);
+}
+function closePaperElements(){
+  const card = $('#paper-elements-card'); if(!card) return;
+  const bd = $('#pel-backdrop'); if(bd) bd.remove();
+  if(card.classList.contains('pel-open')){
+    card.classList.remove('pel-open');
+    card.classList.add('hidden-i');
+    document.body.style.overflow = '';
+    if(card._pelEsc){ document.removeEventListener('keydown', card._pelEsc); card._pelEsc = null; }
+  }
+}
 function elStateOf(id){
   if(!state.exam || !state.exam.paper) return 'in';
   const v = (state.exam.paper.elCtl || {})[id];
@@ -7203,6 +7240,11 @@ document.addEventListener('DOMContentLoaded', ()=>{
   }
   const showAll = $('#pel-show-all');
   if(showAll) showAll.onclick = ()=>{ if(!state.exam) return toast('لا يوجد امتحان مفتوح في الاستوديو.', {error:true}); state.exam.paper.elCtl = {}; markDirty(); renderPaper(); toast('أُظهرت وحُقنت كل عناصر الورقة.'); };
+  /* إعدادات عناصر الورقة: فتح اللوحة المنبثقة من شريط «إدراج» وإغلاقها */
+  const pelOpenBtn = $('#ins-paper-elements');
+  if(pelOpenBtn) pelOpenBtn.onclick = openPaperElements;
+  const pelCloseBtn = $('#pel-close'); if(pelCloseBtn) pelCloseBtn.onclick = ()=> closePaperElements();
+  const pelCloseBtn2 = $('#pel-close2'); if(pelCloseBtn2) pelCloseBtn2.onclick = ()=> closePaperElements();
   if(state.exam && typeof renderPaperElements === 'function') renderPaperElements();
 });
 
