@@ -388,6 +388,61 @@ html.dark .voice-pending{ background:#4a3d12 !important; }
 .cp-toggle.on{ background:var(--c-brand); color:#fff; border-color:var(--c-brand); }
 .cp-range{ flex:1; min-width:130px; accent-color:var(--c-brand); height:44px; }
 .rb-badge.stale{ background:rgba(185,28,28,.13); color:var(--c-danger); }
+/* ===== v9: لوحة تشخيص الصوت ===== */
+.voice-diag-panel{ border:1.5px solid var(--c-line); border-radius:.9rem; padding:.7rem .8rem; background:var(--c-surface2); }
+.voice-diag-panel .vd-error{ color:var(--c-danger); }
+/* ===== v9: عروض باوهاوس التفاعلية (ورق دافئ، حدود سوداء سميكة، ظلال منزاحة) ===== */
+.bh-stage{ background:#f5f0e8 !important; color:#1a1a1a !important; border:3px solid #1a1a1a !important; border-radius:4px !important; box-shadow:7px 7px 0 #1a1a1a; min-height:380px; }
+.bh-stage::before{ display:none !important; }
+.bh-kicker{ display:inline-block; font-weight:900; font-size:.82rem; background:#ffcc00; color:#1a1a1a; border:2.5px solid #1a1a1a; padding:.18rem .85rem; box-shadow:3px 3px 0 #1a1a1a; }
+.bh-kicker.red{ background:#e63b2e; color:#fff; }
+.bh-kicker.blue{ background:#0055ff; color:#fff; }
+.bh-kicker.black{ background:#1a1a1a; color:#fff; }
+.bh-stage h2{ font-size:clamp(1.6rem,5vw,2.6rem); font-weight:900; line-height:1.45; margin:.9rem 0 .4rem; color:#1a1a1a; }
+.bh-body{ font-size:clamp(1.02rem,3vw,1.3rem); line-height:2; white-space:pre-wrap; max-width:46rem; margin:0 auto; color:#1a1a1a; }
+.bh-reveal{ animation:bhIn .45s cubic-bezier(.16,1,.3,1) both; }
+@keyframes bhIn{ from{ opacity:0; transform:translateY(16px); } to{ opacity:1; transform:none; } }
+.bh-notes{ margin:1rem auto 0; max-width:42rem; text-align:right; background:#fff; color:#1a1a1a; border:2px dashed #1a1a1a; padding:.55rem .8rem; font-size:.9rem; line-height:1.9; }
+.bh-diagram{ margin-top:.8rem; }
+.bh-diagram svg{ max-width:min(680px,100%); height:auto; }
+.bh-diagram table{ border-collapse:collapse; margin:0 auto; background:#fff; }
+.bh-diagram td{ border:2px solid #1a1a1a; padding:4px 14px; }
+.bh-dots{ display:flex; gap:.45rem; justify-content:center; flex-wrap:wrap; margin-top:.7rem; }
+.bh-dot{ width:16px; height:16px; border:2.5px solid #1a1a1a; background:#fff; cursor:pointer; padding:0; }
+.bh-dot.on{ background:#ffcc00; box-shadow:2px 2px 0 #1a1a1a; }
+.bh-index{ display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:.6rem; margin-top:.8rem; }
+.bh-idx{ text-align:right; background:#f5f0e8; color:#1a1a1a; border:2.5px solid #1a1a1a; padding:.55rem .7rem; font-weight:800; cursor:pointer; box-shadow:3px 3px 0 #1a1a1a; font-family:inherit; font-size:.9rem; }
+.bh-idx.on{ background:#ffcc00; }
+.bh-idx small{ display:block; font-weight:700; color:#4a4a4a; margin-top:.15rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.bh-lab{ margin:1.1rem auto 0; max-width:44rem; background:#fff; color:#1a1a1a; border:3px solid #1a1a1a; box-shadow:5px 5px 0 #1a1a1a; padding:1rem; text-align:right; }
+.bh-lab-title{ font-weight:900; margin-bottom:.6rem; display:flex; align-items:center; gap:.5rem; flex-wrap:wrap; }
+.bh-lab-title .tag{ background:#1a1a1a; color:#ffcc00; padding:.05rem .6rem; font-size:.78rem; }
+.bh-counter{ display:flex; align-items:center; gap:.7rem; border:2px solid #1a1a1a; padding:.5rem .7rem; margin-bottom:.5rem; background:#f5f0e8; }
+.bh-counter .nm{ flex:1; font-weight:800; }
+.bh-counter .val{ font-size:1.6rem; font-weight:900; min-width:3rem; text-align:center; }
+.bh-cbtn{ min-width:46px; height:46px; padding:0 .8rem; font-size:1.25rem; font-weight:900; border:2.5px solid #1a1a1a; background:#ffcc00; color:#1a1a1a; cursor:pointer; box-shadow:2px 2px 0 #1a1a1a; font-family:inherit; }
+.bh-cbtn:active{ transform:translate(2px,2px); box-shadow:none; }
+.bh-check{ display:flex; gap:.6rem; align-items:flex-start; width:100%; text-align:right; border:2px solid #1a1a1a; background:#fff; padding:.55rem .7rem; margin-bottom:.45rem; font-weight:700; cursor:pointer; font-family:inherit; font-size:1rem; color:#1a1a1a; }
+.bh-check .box{ width:24px; height:24px; flex:none; border:2.5px solid #1a1a1a; display:inline-flex; align-items:center; justify-content:center; font-weight:900; background:#fff; }
+.bh-check.done{ background:#dff2e6; }
+.bh-check.done .box{ background:#136f3a; color:#fff; border-color:#136f3a; }
+.bh-prog{ height:14px; border:2.5px solid #1a1a1a; background:#fff; margin:.4rem 0 .7rem; }
+.bh-prog>div{ height:100%; background:#0055ff; transition:width .3s; }
+.bh-quiz-q{ font-weight:900; font-size:1.1rem; margin-bottom:.6rem; }
+.bh-choice{ display:block; width:100%; text-align:right; border:2.5px solid #1a1a1a; background:#f5f0e8; padding:.6rem .8rem; margin-bottom:.45rem; font-weight:800; cursor:pointer; font-family:inherit; font-size:1rem; color:#1a1a1a; }
+.bh-choice.correct{ background:#dff2e6; border-color:#136f3a; }
+.bh-choice.wrong{ background:#fde3e0; border-color:#e63b2e; }
+.bh-panel{ border:2.5px solid #1a1a1a; margin-bottom:.5rem; background:#f5f0e8; }
+.bh-panel>button{ width:100%; text-align:right; background:none; border:0; font-weight:900; padding:.6rem .8rem; cursor:pointer; font-family:inherit; font-size:1rem; color:#1a1a1a; display:flex; justify-content:space-between; gap:.5rem; }
+.bh-panel .bd{ display:none; padding:0 .8rem .7rem; line-height:1.9; }
+.bh-panel.open .bd{ display:block; }
+.bh-grid{ display:grid; gap:4px; margin:0 auto; max-width:300px; }
+.bh-cell{ aspect-ratio:1; border:2px solid #1a1a1a; background:#fff; position:relative; }
+.bh-cell .tok{ position:absolute; inset:18%; background:#e63b2e; border:2.5px solid #1a1a1a; border-radius:50%; box-shadow:2px 2px 0 #1a1a1a; }
+.bh-pad{ display:flex; gap:.45rem; justify-content:center; margin-top:.7rem; flex-wrap:wrap; }
+.bh-pad button{ width:52px; height:52px; font-size:1.25rem; font-weight:900; border:2.5px solid #1a1a1a; background:#ffcc00; color:#1a1a1a; cursor:pointer; box-shadow:2px 2px 0 #1a1a1a; font-family:inherit; }
+.bh-score{ font-weight:900; min-height:1.6em; }
+@media print{ .bh-stage{ box-shadow:none; } }
 </style>
 </head>
 <body>
@@ -938,6 +993,7 @@ html.dark .voice-pending{ background:#4a3d12 !important; }
       <button class="btn btn-danger hidden-i" id="dig-clear" style="min-height:44px;">تفريغ الجدول</button>
     </div>
     <p class="text-sm mb-2" id="dig-voice-note" style="font-weight:700;">الإدخال الصوتي يعمل في متصفح Chrome ويحتاج اتصالاً بالإنترنت — يُرسل الصوت إلى خدمة التعرف في Google عبر المتصفح، ولا يُحفظ أي تسجيل في المنصة. إن انقطع الاتصال أو لم يدعم المتصفح الصوت، يبقى الإدخال اليدوي متاحاً.</p>
+    <div class="voice-diag-slot mb-3"></div>
     <p class="text-sm mb-3" style="font-weight:800;border:1px dashed var(--c-warn);border-radius:.75rem;padding:.5rem .7rem;">العلامة من 0 إلى 10 بخطوة 0.25 فقط — مثل 8.25 و9.5؛ تُرفض 8.3 وأي قيمة فوق 10.</p>
     <div class="flex items-center gap-2 flex-wrap mb-3 text-sm">
       <span class="chip"><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:rgba(22,163,74,.35);border:1px solid var(--c-ok);vertical-align:-2px;"></span> صالح ومطابق</span>
@@ -1235,6 +1291,7 @@ html.dark .voice-pending{ background:#4a3d12 !important; }
     </div>
     <div class="cp-panel-slot mb-3"></div>
     <p class="muted text-sm mb-3" id="rb-voice-note"></p>
+    <div class="voice-diag-slot mb-3"></div>
     <div id="rb-status" class="muted text-sm mb-2"></div>
     <div id="rb-list" class="grid gap-2"></div>
   </div>
@@ -1299,6 +1356,7 @@ html.dark .voice-pending{ background:#4a3d12 !important; }
     </div>
     <p class="muted text-sm mb-3">الملء الصوتي اختياري ويعمل من ميكروفون الهاتف أو الحاسوب: انطق حرف التقدير (أ / ب / ج / د أو «أقصى / مقبول / جزئي / أدنى») فيُعتمد للمؤشر المعروض وينتقل آلياً للمؤشر التالي عبر كل المواد. قل «عدّل المؤشر …» للقفز إلى أي مؤشر، و«حفظ» للإنهاء والحفظ — وإن بقيت مؤشرات بلا تقدير نُبّهت إليها قبل الحفظ. يحتاج متصفح كروم واتصالاً بالإنترنت؛ والملء اليدوي أعلاه يعمل دائماً.</p>
     <div id="y1-voice-panel" class="hidden-i mb-3"></div>
+    <div class="voice-diag-slot mb-3"></div>
     <div id="y1-indicators"><p class="muted text-sm">اختر تلميذاً لبدء ملء مؤشراته.</p></div>
   </div>
 
@@ -1589,12 +1647,16 @@ html.dark .voice-pending{ background:#4a3d12 !important; }
       <h2 class="text-lg font-extrabold" id="pp-title">عرض</h2>
       <span class="chip" id="pp-counter">شريحة 0 من 0</span>
       <div class="flex gap-2 mr-auto flex-wrap">
+        <button class="btn btn-ghost" id="pp-index-btn" style="min-height:44px;">☰ فهرس الشرائح</button>
+        <button class="btn btn-ghost" id="pp-print" style="min-height:44px;">🖨️ طباعة الشرائح</button>
         <button class="btn btn-ghost" id="pp-fs" style="min-height:44px;">⛶ ملء الشاشة</button>
         <button class="btn btn-ghost" id="pp-export" style="min-height:44px;">🌐 تصدير HTML</button>
       </div>
     </div>
     <div class="slide-stage" id="pp-stage"></div>
     <div class="slide-progress mt-3"><div id="pp-bar" style="width:0%;"></div></div>
+    <div id="pp-dots" class="bh-dots"></div>
+    <div id="pp-index" class="bh-index hidden-i"></div>
     <div class="flex gap-2 justify-center mt-3">
       <button class="btn btn-ghost" id="pp-prev" style="min-height:48px;min-width:130px;">السابق</button>
       <button class="btn btn-brand" id="pp-next" style="min-height:48px;min-width:130px;">التالي</button>
@@ -4853,7 +4915,7 @@ function digFocusNextEmpty(fromRowId, fromCompKey){
 }
 /* نمط إملاء خلية تلو خلية */
 function digVoiceCell(rowId, compKey, btn){
-  if(!DIG_VOICE_SUPPORTED) return digVoiceErrToast('unsupported');
+  if(!voiceAnySupported()) return digVoiceErrToast('unsupported');
   const doc = digDoc(); const ctx = doc.ctx;
   const row = state.dig.rows.find(r=> String(r.id) === String(rowId)); if(!row) return;
   const compLabel = ((doc.comps||[]).find(c=> c.key === compKey)||{}).label || compKey;
@@ -4896,7 +4958,7 @@ function digVoiceConfirmValue(row, ctx, compKey, compLabel, heard, val, btn){
 /* نمط إملاء صفاً بصف: قيم معلّقة صفراء، أوامر «تخطَّ/ارجع/إنهاء»، وملخص تأكيد للصف */
 let digRowVoice = null;
 function digVoiceRowStart(){
-  if(!DIG_VOICE_SUPPORTED) return digVoiceErrToast('unsupported');
+  if(!voiceAnySupported()) return digVoiceErrToast('unsupported');
   if(digRowVoice){ digRowVoiceStop(false); digRowVoice = null; }
   const doc = digDoc(); const ctx = doc.ctx;
   if(!(doc.comps||[]).length) return toast('الشيت النشط بلا مكوّنات — اربط الأعمدة أولاً.', {error:true});
@@ -4919,7 +4981,7 @@ function digRowVoiceListen(){
       digVoiceErrToast(err);
       if(err === 'not-allowed' || err === 'network' || err === 'audio-capture'){ const s2 = digRowVoice; if(s2) s2.stopped = true; }
     },
-    onEnd: ()=>{ if(digRowVoice && !digRowVoice.stopped) setTimeout(()=> digRowVoiceListen(), 300); }
+    onEnd: ()=>{ if(digRowVoice && !digRowVoice.stopped){ try{ voiceDiag.restarts++; voiceDiagRender(); }catch(e){} setTimeout(()=> digRowVoiceListen(), 300); } }
   });
 }
 function digRowVoiceStop(showSummary){
@@ -4994,7 +5056,7 @@ function digRowVoiceSummary(){
 }
 /* الأوامر الصوتية للتعديل: [صحّح/غيّر/عدّل/بدّل] [علامة] [التلميذ رقم N | اسم التلميذ] [في المكوّن] إلى <عدد> */
 function digVoiceEditStart(){
-  if(!DIG_VOICE_SUPPORTED) return digVoiceErrToast('unsupported');
+  if(!voiceAnySupported()) return digVoiceErrToast('unsupported');
   toast('قل أمر التعديل كاملاً، مثال: «صحّح علامة التلميذ رقم 3 في الاختبار إلى ثمانية وربع».');
   digVoiceListen({ continuous: false,
     onFinal: txt=> digVoiceEditCommand(txt),
@@ -6770,7 +6832,7 @@ function init(){
     digScanSession = { file, b64, isPdf: false, mime: file.type || 'image/jpeg', name: file.name };
     openDigManualEntry();
   };
-  if(!DIG_VOICE_SUPPORTED){
+  if(!voiceAnySupported()){
     $$('.dig-mic-main').forEach(b=> b.classList.add('hidden-i'));
     const _vn = $('#dig-voice-note'); if(_vn) _vn.textContent = 'الإدخال الصوتي غير متاح في هذا المتصفح — استعمل Chrome على Android، والإدخال اليدوي يعمل كالمعتاد.';
   }
@@ -7712,7 +7774,8 @@ function localSlides(cfg){
     { kind:'content', title:'نلخّص القاعدة', body:'نكتب الخلاصة بلغة بسيطة من صياغة التلاميذ أنفسهم.\nنربطها بما تعلّمناه في الدروس السابقة.', notes:'دوّن صياغة التلاميذ كما هي ثم قارنها بالقاعدة الرسمية.', diagram:{ type:'cycle', items:['مثال','قاعدة','تطبيق','تقويم'], values:[] } }
   ];
   const tail = [
-    { kind:'activity', title:'نشاط تفاعلي', body:'في فرق صغيرة: أنجزوا التحدي المعروض في خمس دقائق.\nالفريق الأسرع مع إجابة صحيحة ومبرَّرة يربح نقطة التشجيع ⭐', notes:'وزّع الأدوار داخل كل فريق: قارئ، كاتب، متحدث، مراقب وقت.', diagram:{ type:'timeline', items:['تشكيل الفرق','قراءة التحدي','الإنجاز','العرض والمناقشة'], values:[] } },
+    { kind:'activity', title:'نشاط تفاعلي', body:'في فرق صغيرة: أنجزوا التحدي المعروض في خمس دقائق.\nالفريق الأسرع مع إجابة صحيحة ومبرَّرة يربح نقطة التشجيع ⭐', notes:'وزّع الأدوار داخل كل فريق: قارئ، كاتب، متحدث، مراقب وقت.', diagram:{ type:'timeline', items:['تشكيل الفرق','قراءة التحدي','الإنجاز','العرض والمناقشة'], values:[] }, lab:{ type:'checklist', data:'' } },
+    { kind:'activity', title:'مختبر العدّ', body:'نعدّ معاً ونقارن: استعملوا العدّادات اللمسية في المختبر أدناه لعدّ عناصر النشاط أو نقاط الفرق أثناء الإنجاز.', notes:'دع تلميذاً يدير العدّادات أمام القسم، وقارنوا النتائج في النهاية.', lab:{ type:'counter', data:'الفريق الأول|5\nالفريق الثاني|5\nالفريق الثالث|5' } },
     { kind:'question', title:'أسئلة سريعة للتقويم', body:'1) لخّص بكلماتك ما تعلّمته اليوم.\n2) أعطِ مثالاً جديداً من حياتك اليومية.\n3) ما أصعب نقطة واجهتك؟ ولماذا؟', notes:'اختر مجيبين عشوائياً بأسمائهم لضمان مشاركة الجميع.' },
     { kind:'end', title:'خلاصة وواجب منزلي', body:'أحسنتم جميعاً 👏\nالواجب: تمرين قصير في الكراس حول درس اليوم، يُصحَّح في الحصة القادمة.', notes:'اختم بتشجيع جماعي وذكّر بالواجب وموعد تصحيحه.' }
   ];
@@ -7733,14 +7796,15 @@ async function createPresentation(){
   let slides = null;
   if(state.apiKey && navigator.onLine){
     try{
-      const p = 'أنت خبير عروض تعليمية تفاعلية للمدرسة الابتدائية الجزائرية. أنشئ عرضاً من ' + cfg.count + ' شرائح لنشاط «' + cfg.activity + '» بعنوان «' + cfg.title + '» في مادة ' + cfg.subject + ' لمستوى ' + cfg.level + (cfg.prompt ? ('. طلب الأستاذ: ' + cfg.prompt) : '') + '. البنية: شريحة عنوان، أهداف، شرائح محتوى وشرح، نشاط تفاعلي، أسئلة تقويم، خلاصة. لكل شريحة أضف "notes": ملاحظات متحدث قصيرة للأستاذ، وعند المناسبة "diagram": مخطط مرسوم واحد بمخطط {"type":"flow|timeline|cycle|pyramid|table|barchart|shapes","items":["عنصر 1","عنصر 2","عنصر 3"],"values":[أرقام اختيارية لا تُستعمل إلا مع barchart]} — اختر نوع المخطط الأنسب لمحتوى الشريحة (تدفق للخطوات، خط زمني للمراحل، دورة للعلاقات الدائرية، هرم للمستويات، أعمدة للمقارنات العددية، أشكال للأمثلة الهندسية). أعد JSON فقط بالمخطط: {"slides":[{"kind":"title","title":"...","body":"...","notes":"...","diagram":null}]} حيث kind واحدة من: title, content, activity, question, end — ونص body بسطور مفصولة بـ \\n.';
+      const p = 'أنت خبير عروض تعليمية تفاعلية للمدرسة الابتدائية الجزائرية. أنشئ عرضاً من ' + cfg.count + ' شرائح لنشاط «' + cfg.activity + '» بعنوان «' + cfg.title + '» في مادة ' + cfg.subject + ' لمستوى ' + cfg.level + (cfg.prompt ? ('. طلب الأستاذ: ' + cfg.prompt) : '') + '. البنية: شريحة عنوان، أهداف، شرائح محتوى وشرح، نشاط تفاعلي، أسئلة تقويم، خلاصة. لكل شريحة أضف "notes": ملاحظات متحدث قصيرة للأستاذ، وعند المناسبة "diagram": مخطط مرسوم واحد بمخطط {"type":"flow|timeline|cycle|pyramid|table|barchart|shapes","items":["عنصر 1","عنصر 2","عنصر 3"],"values":[أرقام اختيارية لا تُستعمل إلا مع barchart]} — اختر نوع المخطط الأنسب لمحتوى الشريحة (تدفق للخطوات، خط زمني للمراحل، دورة للعلاقات الدائرية، هرم للمستويات، أعمدة للمقارنات العددية، أشكال للأمثلة الهندسية). وعند المناسبة أضف لشريحة أو شريحتين "lab": مختبر تفاعلي واحد {"type":"counter|checklist|quiz|panels|keys","data":"..."} بصيغ البيانات: counter = سطر «اسم|هدف» لكل عدّاد؛ quiz = السؤال ثم كل اختيار في سطر والصحيح يبدأ بـ «✓ »؛ panels = سطر «عنوان|تفصيل» لكل لوحة؛ checklist = اترك data فارغاً (يُبنى من سطور الشريحة)؛ keys = رقم حجم الشبكة فقط. أعد JSON فقط بالمخطط: {"slides":[{"kind":"title","title":"...","body":"...","notes":"...","diagram":null,"lab":null}]} حيث kind واحدة من: title, content, activity, question, end — ونص body بسطور مفصولة بـ \\n.';
       const { text } = await geminiCall([{ text: p }], { json:true });
       const parsed = parseGeminiJSON(text);
       const arr = Array.isArray(parsed) ? parsed : (parsed.slides||[]);
       slides = arr.map(s=>{
         const dg = (s.diagram && typeof s.diagram === 'object' && ['flow','timeline','cycle','pyramid','table','barchart','shapes'].includes(s.diagram.type))
           ? { type: s.diagram.type, items: Array.isArray(s.diagram.items) ? s.diagram.items.map(x=>String(x)).slice(0,8) : [], values: Array.isArray(s.diagram.values) ? s.diagram.values.map(x=>+x||0).slice(0,8) : [] } : null;
-        return { kind: SLIDE_KINDS[s.kind] ? s.kind : 'content', title: String(s.title||''), body: String(s.body||''), notes: String(s.notes||''), diagram: dg };
+        const lb = (s.lab && typeof s.lab === 'object' && PRES_LABS[s.lab.type]) ? { type: s.lab.type, data: String(s.lab.data || '').slice(0, 800) } : null;
+        return { kind: SLIDE_KINDS[s.kind] ? s.kind : 'content', title: String(s.title||''), body: String(s.body||''), notes: String(s.notes||''), diagram: dg, lab: lb };
       }).filter(s=>s.title||s.body);
       if(!slides.length) slides = null;
     }catch(e){ toast('تعذّر التوليد الذكي (' + e.message + ') — بُني العرض محلياً ببنية بيداغوجية كاملة.', {error:true, ms:7000}); }
@@ -7775,6 +7839,11 @@ function renderPresSlides(p){
         [['','بدون مخطط'],['flow','مخطط تدفق (خطوات)'],['timeline','خط زمني'],['cycle','مخطط دائري (دورة)'],['pyramid','هرم مستويات'],['table','جدول'],['barchart','رسم بياني بالأعمدة'],['shapes','أشكال هندسية']].map(o=>'<option value="' + o[0] + '"' + ((s.diagram && s.diagram.type || '')===o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('') + '</select></div>' +
       '<div style="flex:1;min-width:180px;"><label class="lbl">عناصر المخطط (افصل بينها بفاصلة)</label><input class="inp" data-dg="items" data-si="' + i + '" value="' + escapeHtml(((s.diagram && s.diagram.items) || []).join('، ')) + '" placeholder="مثال: نلاحظ، نستنتج، نطبّق"></div>' +
       '<div style="width:160px;"><label class="lbl">قيم الأعمدة (أرقام بفاصلة)</label><input class="inp" data-dg="values" data-si="' + i + '" value="' + escapeHtml(((s.diagram && s.diagram.values) || []).join(',')) + '" placeholder="3,5,2"></div>' +
+    '</div>' +
+    '<div class="flex gap-2 flex-wrap items-end mt-2">' +
+      '<div><label class="lbl">🧪 مختبر تفاعلي (يظهر داخل العرض)</label><select class="inp" data-lab="type" data-si="' + i + '" style="width:220px;">' +
+        Object.keys(PRES_LABS).map(k=>'<option value="' + k + '"' + (((s.lab && s.lab.type) || '')===k ? ' selected' : '') + '>' + PRES_LABS[k] + '</option>').join('') + '</select></div>' +
+      '<div style="flex:1;min-width:220px;"><label class="lbl">بيانات المختبر (سطر لكل عنصر)</label><textarea class="inp" rows="2" data-lab="data" data-si="' + i + '" placeholder="عدادات: اسم|هدف لكل سطر — سؤال تفاعلي: السؤال ثم الاختيارات، والصحيح يبدأ بـ ✓ — لوحات: عنوان|تفصيل — قائمة التحقق تُبنى من سطور نص الشريحة — مفاتيح الاتجاه: رقم حجم الشبكة فقط">' + escapeHtml((s.lab && s.lab.data) || '') + '</textarea></div>' +
     '</div></div>').join('');
 }
 function openPresPlay(id){
@@ -7788,26 +7857,36 @@ function renderSlideStage(){
   const p = findPres(presPlayId); if(!p) return;
   const s = (p.slides||[])[presIdx];
   const stage = $('#pp-stage');
-  if(!s){ stage.innerHTML = '<p class="muted">لا شرائح في هذا العرض بعد — أضف شرائح من المحرر.</p>'; return; }
-  stage.className = 'slide-stage k-' + (s.kind||'content');
+  if(!s){ stage.innerHTML = '<p class="muted">لا شرائح في هذا العرض بعد — أضف شرائح من المحرر.</p>'; renderPresDots(p); return; }
+  /* عرض باوهاوس: ورق دافئ، حدود سوداء سميكة، ظلال منزاحة، لمسات أصفر/أحمر/أزرق */
+  stage.className = 'slide-stage bh-stage k-' + (s.kind||'content');
+  const kickCls = s.kind === 'activity' ? ' red' : s.kind === 'question' ? ' blue' : s.kind === 'title' ? ' black' : '';
+  let inner = '<div class="bh-reveal">';
   if(s.kind === 'title'){
-    /* شريحة عنوان سينمائية: ترويسة رسمية + عنوان ذهبي + زر بدء العرض */
-    stage.innerHTML = '<div class="cine-head">الجمهورية الجزائرية الديمقراطية الشعبية<br>وزارة التربية الوطنية<br>' + escapeHtml(state.org.directorate || '') + '</div>' +
-      '<h2 class="cine-title">' + escapeHtml(s.title || p.title || '') + '</h2>' +
-      '<div class="sl-body cine-sub">' + escapeHtml(s.body || '') + '</div>' +
-      '<div class="cine-by">إعداد الفريق التربوي بـ' + escapeHtml(state.org.school || '') + '</div>' +
-      '<button type="button" class="cine-start" id="cine-start">بدء العرض ←</button>' +
-      (s.notes ? '<div class="sl-notes">📝 ملاحظات المتحدث: ' + escapeHtml(s.notes) + '</div>' : '');
-    const cb = $('#cine-start'); if(cb) cb.onclick = ()=> presStep(1);
+    inner += '<span class="bh-kicker black">' + escapeHtml(state.org.directorate || 'وزارة التربية الوطنية') + (state.org.school ? ' — ' + escapeHtml(state.org.school) : '') + '</span>' +
+      '<h2>' + escapeHtml(s.title || p.title || '') + '</h2>' +
+      '<div class="bh-body">' + escapeHtml(s.body || '') + '</div>' +
+      '<div class="flex gap-2 justify-center flex-wrap" style="margin-top:1rem;">' +
+      (p.subject ? '<span class="bh-kicker">' + escapeHtml(p.subject) + '</span>' : '') +
+      (p.level ? '<span class="bh-kicker red">' + escapeHtml(p.level) + '</span>' : '') +
+      (p.activity ? '<span class="bh-kicker blue">' + escapeHtml(p.activity) + '</span>' : '') + '</div>' +
+      '<button type="button" class="bh-cbtn" id="cine-start" style="width:auto;margin-top:1.2rem;">بدء العرض ←</button>';
   } else {
-    stage.innerHTML = '<div class="sl-kind">' + (SLIDE_KINDS[s.kind]||'شريحة') + '</div><h2>' + escapeHtml(s.title||'') + '</h2><div class="sl-body">' + escapeHtml(s.body||'') + '</div>' +
-      (typeof slideDiagramHTML === 'function' ? slideDiagramHTML(s) : '') +
-      (s.notes ? '<div class="sl-notes">📝 ملاحظات المتحدث: ' + escapeHtml(s.notes) + '</div>' : '');
+    inner += '<span class="bh-kicker' + kickCls + '">' + (SLIDE_KINDS[s.kind]||'شريحة') + ' — شريحة ' + (presIdx+1) + ' من ' + p.slides.length + '</span>' +
+      '<h2>' + escapeHtml(s.title||'') + '</h2><div class="bh-body">' + escapeHtml(s.body||'') + '</div>' +
+      (typeof slideDiagramHTML === 'function' ? '<div class="bh-diagram">' + slideDiagramHTML(s) + '</div>' : '') +
+      (typeof presLabHTML === 'function' ? presLabHTML(s) : '');
   }
+  if(s.notes) inner += '<div class="bh-notes">📝 ملاحظات المتحدث: ' + escapeHtml(s.notes) + '</div>';
+  inner += '</div>';
+  stage.innerHTML = inner;
+  if(typeof presLabBind === 'function') presLabBind(stage);
+  const cb = $('#cine-start'); if(cb) cb.onclick = ()=> presStep(1);
   $('#pp-counter').textContent = 'شريحة ' + (presIdx+1) + ' من ' + p.slides.length;
   $('#pp-bar').style.width = ((presIdx+1)/p.slides.length*100) + '%';
   $('#pp-prev').disabled = presIdx===0;
   $('#pp-next').textContent = presIdx===p.slides.length-1 ? 'إنهاء العرض ✓' : 'التالي';
+  renderPresDots(p);
 }
 function presStep(d){
   const p = findPres(presPlayId); if(!p) return;
@@ -7818,19 +7897,55 @@ function presStep(d){
 function exportPresentationHTML(p){
   if(!p) return;
   const slidesJson = JSON.stringify(p.slides||[]).replace(/<\/script/gi, '<\\/script');
-  const css = '*{box-sizing:border-box}body{font-family:Cairo,Arial,sans-serif;background:#eef3f0;color:#1c2733;margin:0;direction:rtl}header{padding:14px 18px;font-weight:900}main{max-width:900px;margin:0 auto;padding:0 14px 30px}.stage{min-height:52vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:16px;padding:36px 20px;border-radius:18px;border:2px solid #d9e4dd;background:#fff;position:relative;overflow:hidden}.stage:before{content:"";position:absolute;top:0;right:0;left:0;height:9px;background:#1d7d57}.stage.k-title{background:#e3f2ea}.stage.k-activity{border-style:dashed;border-color:#b97d10}.stage.k-activity:before{background:#b97d10}.stage.k-question:before{background:#2563eb}.kind{font-size:13px;font-weight:900;color:#1d7d57}.stage h2{font-size:clamp(24px,5vw,38px);margin:0;line-height:1.5}.body{font-size:clamp(16px,3vw,21px);line-height:2;white-space:pre-wrap}.bar{height:8px;border-radius:99px;background:#dde7e0;overflow:hidden;margin:14px 0}.bar>div{height:100%;background:#1d7d57;transition:width .3s}.nav{display:flex;gap:10px;align-items:center;justify-content:center}.nav button{min-height:48px;min-width:120px;padding:8px 18px;border-radius:12px;border:1px solid #d9e4dd;background:#fff;font-weight:800;cursor:pointer;font-family:inherit;font-size:15px}.nav button.main{background:#1d7d57;color:#fff;border-color:#1d7d57}#cnt{font-weight:800;color:#5d6f66}.dg{margin-top:8px;max-width:100%}.dg svg{max-width:min(680px,100%);height:auto}.dg-table{border-collapse:collapse;margin:8px auto 0;font-size:15px}.dg-table td{border:1.4px solid #94a3b8;padding:5px 16px;background:#fff}.notes{margin-top:10px;font-size:13px;color:#7a6a2f;background:#fdf6d8;border:1px dashed #d9c25a;border-radius:10px;padding:8px 12px;max-width:680px}.stage.k-title{background:linear-gradient(160deg,#081c3a,#0d2f5e 55%,#123a6e);color:#eaf2ff;border-color:#d4af37}.stage.k-title h2{color:#ffd968;text-shadow:0 3px 0 #7a5b12}.stage.k-title .body{color:#dbeafe}';
-  const js = 'var SLIDES=' + slidesJson + ';var i=0;var stage=document.getElementById("stage");'
+  const metaJson = JSON.stringify({ title:p.title||'', subject:p.subject||'', level:p.level||'', activity:p.activity||'' }).replace(/<\/script/gi, '<\\/script');
+  /* ملف مستقل بنفس لغة باوهاوس داخل المنصة: ورق دافئ، حدود سوداء سميكة، ظلال منزاحة،
+     تنقل كامل (سابق/تالٍ/نقاط/عدّاد/فهرس)، ظهور تدريجي، ومختبرات تفاعلية عاملة دون إنترنت */
+  const css = '*{box-sizing:border-box}body{font-family:Cairo,"Segoe UI",Arial,sans-serif;background:#f5f0e8;color:#1a1a1a;margin:0;direction:rtl}header{padding:16px 18px 4px;font-weight:900;max-width:960px;margin:0 auto}header .sub{font-weight:700;color:#4a4a4a;font-size:14px}main{max-width:960px;margin:0 auto;padding:10px 14px 34px}'
+    + '.stage{min-height:54vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding:34px 20px;background:#f5f0e8;border:3px solid #1a1a1a;border-radius:4px;box-shadow:7px 7px 0 #1a1a1a;position:relative;overflow:hidden}'
+    + '.kick{display:inline-block;font-weight:900;font-size:13px;background:#ffcc00;border:2.5px solid #1a1a1a;padding:2px 14px;box-shadow:3px 3px 0 #1a1a1a}.kick.red{background:#e63b2e;color:#fff}.kick.blue{background:#0055ff;color:#fff}.kick.black{background:#1a1a1a;color:#fff}'
+    + '.stage h2{font-size:clamp(26px,5vw,42px);margin:0;line-height:1.45;font-weight:900}.body{font-size:clamp(16px,3vw,22px);line-height:2;white-space:pre-wrap;max-width:46rem}'
+    + '.reveal{animation:bhIn .45s cubic-bezier(.16,1,.3,1) both;display:flex;flex-direction:column;align-items:center;gap:14px;width:100%}@keyframes bhIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}@media (prefers-reduced-motion: reduce){.reveal{animation:none}}'
+    + '.bar{height:14px;border:2.5px solid #1a1a1a;background:#fff;margin:16px 0 10px}.bar>div{height:100%;background:#0055ff;transition:width .3s}'
+    + '.nav{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}.nav button{min-height:48px;min-width:120px;padding:8px 18px;border:2.5px solid #1a1a1a;background:#fff;font-weight:900;cursor:pointer;font-family:inherit;font-size:15px;box-shadow:3px 3px 0 #1a1a1a}.nav button.main{background:#ffcc00}#cnt{font-weight:900}'
+    + '.dots{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin-top:12px}.dot{width:16px;height:16px;border:2.5px solid #1a1a1a;background:#fff;cursor:pointer;padding:0}.dot.on{background:#ffcc00;box-shadow:2px 2px 0 #1a1a1a}'
+    + '.idx{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-top:14px}.idx button{text-align:right;background:#fff;border:2.5px solid #1a1a1a;padding:8px 10px;font-weight:800;cursor:pointer;box-shadow:3px 3px 0 #1a1a1a;font-family:inherit;font-size:14px}.idx button.on{background:#ffcc00}.idx small{display:block;font-weight:700;color:#4a4a4a;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'
+    + '.dg{margin-top:6px;max-width:100%}.dg svg{max-width:min(680px,100%);height:auto}.dg-table{border-collapse:collapse;margin:6px auto 0;font-size:15px;background:#fff}.dg-table td{border:2px solid #1a1a1a;padding:5px 16px}'
+    + '.notes{margin-top:6px;font-size:14px;text-align:right;background:#fff;border:2px dashed #1a1a1a;padding:8px 12px;max-width:680px;line-height:1.9}'
+    + '.bh-lab{margin:6px auto 0;width:100%;max-width:44rem;background:#fff;border:3px solid #1a1a1a;box-shadow:5px 5px 0 #1a1a1a;padding:16px;text-align:right}.bh-lab-title{font-weight:900;margin-bottom:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.bh-lab-title .tag{background:#1a1a1a;color:#ffcc00;padding:1px 10px;font-size:12px}'
+    + '.bh-counter{display:flex;align-items:center;gap:10px;border:2px solid #1a1a1a;padding:8px 10px;margin-bottom:8px;background:#f5f0e8}.bh-counter .nm{flex:1;font-weight:800}.bh-counter .val{font-size:26px;font-weight:900;min-width:48px;text-align:center}.bh-cbtn{min-width:46px;height:46px;padding:0 12px;font-size:20px;font-weight:900;border:2.5px solid #1a1a1a;background:#ffcc00;cursor:pointer;box-shadow:2px 2px 0 #1a1a1a;font-family:inherit}'
+    + '.bh-check{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:right;border:2px solid #1a1a1a;background:#fff;padding:9px 11px;margin-bottom:7px;font-weight:700;cursor:pointer;font-family:inherit;font-size:16px;color:#1a1a1a}.bh-check .box{width:24px;height:24px;flex:none;border:2.5px solid #1a1a1a;display:inline-flex;align-items:center;justify-content:center;font-weight:900;background:#fff}.bh-check.done{background:#dff2e6}.bh-check.done .box{background:#136f3a;color:#fff;border-color:#136f3a}'
+    + '.bh-prog{height:14px;border:2.5px solid #1a1a1a;background:#fff;margin:6px 0 10px}.bh-prog>div{height:100%;background:#0055ff;transition:width .3s}'
+    + '.bh-quiz-q{font-weight:900;font-size:18px;margin-bottom:10px}.bh-choice{display:block;width:100%;text-align:right;border:2.5px solid #1a1a1a;background:#f5f0e8;padding:10px 12px;margin-bottom:7px;font-weight:800;cursor:pointer;font-family:inherit;font-size:16px;color:#1a1a1a}.bh-choice.correct{background:#dff2e6;border-color:#136f3a}.bh-choice.wrong{background:#fde3e0;border-color:#e63b2e}'
+    + '.bh-panel{border:2.5px solid #1a1a1a;margin-bottom:8px;background:#f5f0e8}.bh-panel>button{width:100%;text-align:right;background:none;border:0;font-weight:900;padding:10px 12px;cursor:pointer;font-family:inherit;font-size:16px;color:#1a1a1a;display:flex;justify-content:space-between;gap:8px}.bh-panel .bd{display:none;padding:0 12px 10px;line-height:1.9}.bh-panel.open .bd{display:block}'
+    + '.bh-grid{display:grid;gap:4px;margin:0 auto;max-width:300px}.bh-cell{aspect-ratio:1;border:2px solid #1a1a1a;background:#fff;position:relative}.bh-cell .tok{position:absolute;inset:18%;background:#e63b2e;border:2.5px solid #1a1a1a;border-radius:50%;box-shadow:2px 2px 0 #1a1a1a}'
+    + '.bh-pad{display:flex;gap:7px;justify-content:center;margin-top:10px;flex-wrap:wrap}.bh-pad button{width:52px;height:52px;font-size:20px;font-weight:900;border:2.5px solid #1a1a1a;background:#ffcc00;cursor:pointer;box-shadow:2px 2px 0 #1a1a1a;font-family:inherit}.bh-score{font-weight:900;min-height:1.6em}'
+    + '@media print{.nav,.dots,.idx{display:none!important}.stage{box-shadow:none;min-height:auto}}';
+  const js = 'var SLIDES=' + slidesJson + ';var META=' + metaJson + ';var i=0;var stage=document.getElementById("stage");'
+    + 'var KINDS={"title":"شريحة عنوان","content":"محتوى وشرح","activity":"نشاط تفاعلي","question":"أسئلة تقويم","end":"خلاصة وخاتمة"};'
     + 'var slideDiagramHTML=' + (typeof slideDiagramHTML === 'function' ? slideDiagramHTML.toString() : 'function(){return "";}') + ';'
     + 'function esc(s){var d=document.createElement("div");d.textContent=s||"";return d.innerHTML;}'
-    + 'function show(){var s=SLIDES[i];if(!s)return;stage.className="stage k-"+(s.kind||"content");stage.innerHTML="<div class=\\"kind\\">شريحة "+(i+1)+" / "+SLIDES.length+"</div><h2>"+esc(s.title)+"</h2><div class=\\"body\\">"+esc(s.body)+"</div>"+slideDiagramHTML(s)+(s.notes?"<div class=\\"notes\\">📝 ملاحظات المتحدث: "+esc(s.notes)+"</div>":"");document.getElementById("cnt").textContent="شريحة "+(i+1)+" من "+SLIDES.length;document.getElementById("fill").style.width=((i+1)/SLIDES.length*100)+"%";}'
+    + 'var escapeHtml=esc;'
+    + 'var presLabItems=' + presLabItems.toString() + ';'
+    + 'var presLabHTML=' + presLabHTML.toString() + ';'
+    + 'var presLabBind=' + presLabBind.toString() + ';'
+    + 'function dots(){var d=document.getElementById("dots");d.innerHTML=SLIDES.map(function(s,j){return "<button type=\\"button\\" class=\\"dot"+(j===i?" on":"")+"\\" data-j=\\""+j+"\\" aria-label=\\"شريحة "+(j+1)+"\\"></button>";}).join("");d.querySelectorAll("[data-j]").forEach(function(b){b.onclick=function(){i=+b.getAttribute("data-j");show();};});'
+    + 'var ix=document.getElementById("idx");if(!ix.classList.contains("hid")){ix.innerHTML=SLIDES.map(function(s,j){return "<button type=\\"button\\" class=\\""+(j===i?"on":"")+"\\" data-j=\\""+j+"\\">"+(j+1)+". "+esc(KINDS[s.kind]||"شريحة")+"<small>"+esc(s.title||"بدون عنوان")+"</small></button>";}).join("");ix.querySelectorAll("[data-j]").forEach(function(b){b.onclick=function(){i=+b.getAttribute("data-j");show();};});}}'
+    + 'function show(){var s=SLIDES[i];if(!s)return;var kick=s.kind==="activity"?" red":s.kind==="question"?" blue":s.kind==="title"?" black":"";var h="<div class=\\"reveal\\">";'
+    + 'if(s.kind==="title"){h+="<span class=\\"kick black\\">"+esc(META.subject||"عرض تفاعلي")+(META.level?" — "+esc(META.level):"")+"</span><h2>"+esc(s.title||META.title)+"</h2><div class=\\"body\\">"+esc(s.body)+"</div><button type=\\"button\\" class=\\"bh-cbtn\\" id=\\"start\\">بدء العرض ←</button>";}'
+    + 'else{h+="<span class=\\"kick"+kick+"\\">"+esc(KINDS[s.kind]||"شريحة")+" — شريحة "+(i+1)+" من "+SLIDES.length+"</span><h2>"+esc(s.title)+"</h2><div class=\\"body\\">"+esc(s.body)+"</div><div class=\\"dg\\">"+slideDiagramHTML(s)+"</div>"+presLabHTML(s);}'
+    + 'if(s.notes)h+="<div class=\\"notes\\">📝 ملاحظات المتحدث: "+esc(s.notes)+"</div>";h+="</div>";stage.innerHTML=h;presLabBind(stage);'
+    + 'var st=document.getElementById("start");if(st)st.onclick=function(){step(1);};'
+    + 'document.getElementById("cnt").textContent="شريحة "+(i+1)+" من "+SLIDES.length;document.getElementById("fill").style.width=((i+1)/SLIDES.length*100)+"%";'
+    + 'document.getElementById("prev").disabled=i===0;document.getElementById("next").textContent=i===SLIDES.length-1?"إنهاء العرض ✓":"التالي";dots();}'
     + 'function step(d){i=Math.max(0,Math.min(SLIDES.length-1,i+d));show();}'
     + 'document.getElementById("prev").onclick=function(){step(-1);};'
     + 'document.getElementById("next").onclick=function(){step(1);};'
+    + 'document.getElementById("idxbtn").onclick=function(){var ix=document.getElementById("idx");ix.classList.toggle("hid");ix.style.display=ix.classList.contains("hid")?"none":"grid";dots();};'
     + 'document.addEventListener("keydown",function(e){if(e.key==="ArrowLeft")step(1);else if(e.key==="ArrowRight")step(-1);else if(e.key===" "){e.preventDefault();step(1);}});'
     + 'show();';
-  const doc = '<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + escapeHtml(p.title||'عرض تفاعلي') + '</title><style>' + css + '</style></head><body><header>' + escapeHtml(p.title||'عرض تفاعلي') + ' — ' + escapeHtml(p.subject||'') + ' · ' + escapeHtml(p.level||'') + '</header><main><div class="stage" id="stage"></div><div class="bar"><div id="fill"></div></div><div class="nav"><button id="prev">السابق</button><span id="cnt"></span><button id="next" class="main">التالي</button></div><p style="text-align:center;color:#5d6f66;font-size:13px;">التنقل بالأسهم أو المسافة — عرض تفاعلي مستقل يعمل دون إنترنت.</p></main><script>' + js + '<' + '/script></body></html>';
+  const doc = '<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + escapeHtml(p.title||'عرض تفاعلي') + '</title><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet"><style>' + css + '</style></head><body><header>' + escapeHtml(p.title||'عرض تفاعلي') + '<div class="sub">' + escapeHtml(p.subject||'') + ' · ' + escapeHtml(p.level||'') + (p.activity ? ' · ' + escapeHtml(p.activity) : '') + '</div></header><main><div class="stage" id="stage"></div><div class="bar"><div id="fill"></div></div><div class="nav"><button id="prev">السابق</button><span id="cnt"></span><button id="next" class="main">التالي</button><button id="idxbtn">☰ الفهرس</button></div><div class="dots" id="dots"></div><div class="idx hid" id="idx" style="display:none;"></div><p style="text-align:center;color:#4a4a4a;font-size:13px;">التنقل بالأسهم أو المسافة أو النقاط — عرض تفاعلي مستقل يعمل دون إنترنت (الخط يعود إلى خط النظام عند غياب الاتصال).</p></main><script>' + js + '<' + '/script></body></html>';
   downloadBlob(new Blob([doc], {type:'text/html;charset=utf-8'}), 'عرض-' + String(p.title||'تفاعلي').replace(/\s+/g,'_') + '.html');
-  toast('صُدّر العرض ملف HTML مستقلاً — افتحه في أي متصفح وقدّمه بالأسهم.');
+  toast('صُدّر العرض ملف HTML مستقلاً بتصميم باوهاوس — افتحه في أي متصفح وقدّمه بالأسهم، ومختبراته تعمل باللمس.');
 }
 async function presAction(act, id){
   const p = findPres(id); if(!p) return;
@@ -8003,6 +8118,14 @@ function initNewFeatures(){
   const peSlides = $('#pe-slides');
   if(peSlides){
     peSlides.addEventListener('change', e=>{
+      const lb = e.target.closest('[data-lab]');
+      if(lb){
+        const p = findPres(presEditId); if(!p) return;
+        const s = (p.slides||[])[+lb.dataset.si]; if(!s) return;
+        if(!s.lab || typeof s.lab !== 'object') s.lab = { type:'', data:'' };
+        s.lab[lb.dataset.lab] = lb.value; markDirty();
+        return;
+      }
       const el = e.target.closest('[data-sf]'); if(!el) return;
       const p = findPres(presEditId); if(!p) return;
       const s = (p.slides||[])[+el.dataset.si]; if(!s) return;
@@ -10860,11 +10983,17 @@ function schoolYears(){
   if(!Array.isArray(state.schoolYears) || !state.schoolYears.length) state.schoolYears = ['2026/2027'];
   return state.schoolYears;
 }
+/* تطبيع السنة الدراسية: «2026 - 2027» و«2026-2027» و«2026/2027» كلها سنة واحدة — ملفات الرقمنة
+   الرسمية تحمل الصيغة الأولى بينما قوائم المنصة تحمل الأخيرة، وبدون التطبيع يختفي تلاميذ المستوى */
+function rbNormYear(y){
+  return normalizeDigits(String(y == null ? '' : y)).replace(/\s+/g, '').replace(/[-–—]/g, '/');
+}
 function rbYearsList(){
-  const set = new Set(schoolYears());
-  try{ rcCohorts().forEach(c=>{ if(c.year) set.add(c.year); }); }catch(e){}
-  try{ y1().pupils.forEach(p=> set.add(p.schoolYear || '2026/2027')); set.add(y1().year || '2026/2027'); }catch(e){}
-  return [...set];
+  const set = new Set();
+  schoolYears().forEach(y=>{ const n = rbNormYear(y); if(n) set.add(n); });
+  try{ rcCohorts().forEach(c=>{ if(c.year){ const n = rbNormYear(c.year); if(n) set.add(n); } }); }catch(e){}
+  try{ y1().pupils.forEach(p=> set.add(rbNormYear(p.schoolYear || '2026/2027'))); set.add(rbNormYear(y1().year || '2026/2027')); }catch(e){}
+  return [...set].filter(Boolean);
 }
 /* مطابقة تلاميذ: الرقم التعريفي أولاً (تطابق تام بالأرقام)، ثم الاسم (احتواء بعد التطبيع) */
 function matchPupils(cands, query){
@@ -10908,13 +11037,13 @@ function y1HasAnyMark(pid, term){
 function rbEntries(){
   const { level, term, year } = rbState;
   if(level === 'السنة الأولى'){
-    return y1().pupils.filter(p=> (p.schoolYear || '2026/2027') === year).map(p=> ({
+    return y1().pupils.filter(p=> rbNormYear(p.schoolYear || '2026/2027') === rbNormYear(year)).map(p=> ({
       kind:'y1', id:p.id, name:((p.last || '') + ' ' + (p.first || '')).trim(), sid:p.sid || '',
       group:y1GroupName(p.groupId), saved:y1HasAnyMark(p.id, term), pupil:p
     }));
   }
   const out = [];
-  rcCohorts().filter(c=> c.level === level && c.year === year).forEach(c=>{
+  rcCohorts().filter(c=> c.level === level && rbNormYear(c.year) === rbNormYear(year)).forEach(c=>{
     const snap = rcBank()[rcBankKey(term, c.key)];
     const snapMap = new Map(((snap && snap.items) || []).map(it=> [String(it.rowId), it]));
     const seen = new Set();
@@ -10933,13 +11062,14 @@ function rbEntries(){
 function rbRender(){
   const lv = $('#rb-levels'), tm = $('#rb-terms'), yr = $('#rb-year');
   if(!lv || !tm || !yr) return;
+  rbState.year = rbNormYear(rbState.year) || '2026/2027';
   const years = rbYearsList();
   if(!years.includes(rbState.year)) rbState.year = years.includes('2026/2027') ? '2026/2027' : years[0];
   lv.innerHTML = RB_LEVELS.map(l=> '<button type="button" class="rb-tab' + (rbState.level === l ? ' active' : '') + '" data-rb-level="' + l + '">' + l + '</button>').join('');
   tm.innerHTML = RB_TERMS.map(t=> '<button type="button" class="rb-tab' + (rbState.term === t ? ' active' : '') + '" data-rb-term="' + t + '">' + t + '</button>').join('');
   yr.innerHTML = years.map(y=> '<option value="' + escapeHtml(y) + '"' + (y === rbState.year ? ' selected' : '') + '>' + escapeHtml(y) + '</option>').join('');
   const note = $('#rb-voice-note');
-  if(note) note.textContent = DIG_VOICE_SUPPORTED ? '' : 'البحث الصوتي غير متاح في هذه النسخة — استعمل متصفح كروم على الهاتف؛ البحث الكتابي يعمل كالمعتاد.';
+  if(note) note.textContent = voiceAnySupported() ? '' : 'البحث الصوتي غير متاح في هذه النسخة — استعمل متصفح كروم على الهاتف؛ البحث الكتابي يعمل كالمعتاد.';
   rbRenderList();
 }
 function rbRenderList(){
@@ -10950,7 +11080,7 @@ function rbRenderList(){
   const savedCount = all.filter(e=> e.saved).length;
   let when = '';
   if(rbState.level !== 'السنة الأولى'){
-    rcCohorts().filter(c=> c.level === rbState.level && c.year === rbState.year).forEach(c=>{
+    rcCohorts().filter(c=> c.level === rbState.level && rbNormYear(c.year) === rbNormYear(rbState.year)).forEach(c=>{
       const snap = rcBank()[rcBankKey(rbState.term, c.key)];
       if(snap && snap.builtAt && snap.builtAt > when) when = snap.builtAt;
     });
@@ -11051,10 +11181,10 @@ async function rbDeleteAll(){
   if(level === 'السنة الأولى'){
     if(!await confirmAction('حذف كشوف هذا المستوى والفصل', 'السنة الأولى — ' + year + ' — ' + term + ' — تقديرات كل التلاميذ في هذا الفصل', 'حذف الكشوف')) return;
     const s = y1();
-    s.pupils.filter(p=> (p.schoolYear || '2026/2027') === year).forEach(p=>{ if(s.marks[p.id]) delete s.marks[p.id][term]; delete s.abs[p.id + '|' + term]; });
+    s.pupils.filter(p=> rbNormYear(p.schoolYear || '2026/2027') === rbNormYear(year)).forEach(p=>{ if(s.marks[p.id]) delete s.marks[p.id][term]; delete s.abs[p.id + '|' + term]; });
     markDirty(); rbRender(); toast('حُذفت تقديرات هذا الفصل من البنك.'); return;
   }
-  const cohorts = rcCohorts().filter(c=> c.level === level && c.year === year);
+  const cohorts = rcCohorts().filter(c=> c.level === level && rbNormYear(c.year) === rbNormYear(year));
   const keys = cohorts.map(c=> rcBankKey(term, c.key)).filter(k=> rcBank()[k]);
   if(!keys.length) return toast('لا كشوف محفوظة لهذا المستوى والفصل في البنك.', {error:true});
   if(!await confirmAction('حذف كشوف هذا المستوى والفصل', level + ' — ' + year + ' — ' + term + ' — كل الكشوف المحفوظة (' + keys.length + ' فوج)', 'حذف الكشوف')) return;
@@ -11102,7 +11232,7 @@ function voicePickShowList(matches, onPick){
   const iv = setInterval(()=>{ if(done || !document.body.contains(bg)){ clearInterval(iv); try{ rec.stop(); }catch(e){} } }, 400);
 }
 function voiceSearchPupils(cands, onPick, btn){
-  if(!DIG_VOICE_SUPPORTED){ toast('البحث الصوتي غير متاح في هذه النسخة — استعمل متصفح كروم على الهاتف أو نسخة المتصفح من المنصة؛ البحث الكتابي يعمل كالمعتاد.', {error:true, ms:9000}); return; }
+  if(!voiceAnySupported()){ toast('البحث الصوتي غير متاح في هذه النسخة — استعمل متصفح كروم على الهاتف أو نسخة المتصفح من المنصة؛ البحث الكتابي يعمل كالمعتاد.', {error:true, ms:9000}); return; }
   if(btn) btn.classList.add('mic-on');
   toast('🎙️ انطق اسم التلميذ ولقبه أو رقمه التعريفي…');
   let gotFinal = false;
@@ -11168,7 +11298,7 @@ function y1SaveWithCheck(){
     '<p class="text-sm mb-2">قبل حفظ كشف «' + escapeHtml(((cur.last || '') + ' ' + (cur.first || '')).trim()) + '» — ' + escapeHtml(s.term) + ' — بقيت هذه المؤشرات بلا تقدير:</p>' +
     '<div class="surface2 rounded-lg p-3 mb-3 text-sm" style="max-height:240px;overflow:auto;">' + shown.map(m=> '<div>• <b>' + escapeHtml(m.sub) + '</b> — المؤشر ' + (m.idx + 1) + ': ' + escapeHtml(m.txt) + '</div>').join('') + (miss.length > shown.length ? '<div class="muted">… و' + (miss.length - shown.length) + ' مؤشرات أخرى.</div>' : '') + '</div>' +
     '<div class="flex gap-2 flex-wrap">' +
-    (DIG_VOICE_SUPPORTED ? '<button class="btn btn-brand" id="ym-voice" style="min-height:44px;">🎙️ أكملها صوتيًا</button>' : '') +
+    (voiceAnySupported() ? '<button class="btn btn-brand" id="ym-voice" style="min-height:44px;">🎙️ أكملها صوتيًا</button>' : '') +
     '<button class="btn btn-soft" id="ym-save" style="min-height:44px;">احفظ كما هو</button>' +
     '<button class="btn btn-ghost" id="ym-cancel" style="min-height:44px;">إلغاء</button></div>'
   );
@@ -11211,7 +11341,7 @@ function vfFindIndicator(phrase){
   return -1;
 }
 function vfStart(){
-  if(!DIG_VOICE_SUPPORTED) return toast('الملء الصوتي غير متاح في هذه النسخة — استعمل متصفح كروم على الهاتف أو نسخة المتصفح من المنصة؛ الملء اليدوي بالنقر يعمل كالمعتاد.', {error:true, ms:9000});
+  if(!voiceAnySupported()) return toast('الملء الصوتي غير متاح في هذه النسخة — استعمل متصفح كروم على الهاتف أو نسخة المتصفح من المنصة؛ الملء اليدوي بالنقر يعمل كالمعتاد.', {error:true, ms:9000});
   const s = y1(); const cur = s.pupils.find(p=> p.id === s.pupilId);
   if(!cur) return toast('اختر تلميذاً أولاً ثم ابدأ الملء الصوتي.', {error:true});
   vfStop(true);
@@ -11252,6 +11382,7 @@ function vfListen(){
       const delays = [350, 700, 1500];
       const d = delays[Math.min(vf.retry || 0, 2)];
       vf.retry = (vf.retry || 0) + 1;
+      try{ voiceDiag.restarts++; voiceDiagRender(); }catch(e){}
       setTimeout(()=>{ if(alive() && !vf.holdRestart) vfListen(); }, d);
     }
   });
@@ -11261,7 +11392,7 @@ function vfListen(){
     vf.watchTimer = setInterval(()=>{
       if(!vf || !vf.active || vf.session !== sess){ if(vf && vf.watchTimer){ clearInterval(vf.watchTimer); vf.watchTimer = null; } return; }
       if(vf.holdRestart) return;
-      if(Date.now() - (vf.lastHeardAt || 0) > 8000){
+      if(Date.now() - (vf.lastHeardAt || 0) > (voiceEngine() === 'gemini' ? 15000 : 8000)){
         vf.lastHeardAt = Date.now();
         const h = $('#vf-heard'); if(h) h.textContent = 'لم أسمع شيئاً — أعد النطق بصوت أوضح…';
         if(vf.rec){ vf.listening = false; try{ vf.rec.stop(); }catch(e){} }
@@ -11418,7 +11549,7 @@ document.addEventListener('DOMContentLoaded', ()=>{
 function cardPrintSettings(){
   if(!state.cardPrint || typeof state.cardPrint !== 'object') state.cardPrint = { scalePct:100, smart:true, twoUp:false, orient:'portrait' };
   const c = state.cardPrint;
-  if(!(+c.scalePct >= 70 && +c.scalePct <= 130)) c.scalePct = 100;
+  if(!(+c.scalePct >= 50 && +c.scalePct <= 250)) c.scalePct = 100;
   if(typeof c.smart !== 'boolean') c.smart = true;
   if(typeof c.twoUp !== 'boolean') c.twoUp = false;
   if(c.orient !== 'portrait' && c.orient !== 'landscape') c.orient = 'portrait';
@@ -11430,15 +11561,15 @@ function cpPanelHTML(){
     '<div class="font-extrabold mb-2">🖨️ إعدادات طباعة الكشوف — A4 (تسري على الكشوف وبنك الكشوف والسنة الأولى)</div>' +
     '<div class="flex gap-3 flex-wrap items-center mb-2">' +
     '<label class="text-sm font-bold">مقاس الطباعة (تكبير/تصغير)</label>' +
-    '<input type="range" class="cp-range" min="70" max="130" step="1" value="' + cps.scalePct + '" aria-label="مقاس الطباعة">' +
+    '<input type="range" class="cp-range" min="50" max="250" step="1" value="' + cps.scalePct + '" aria-label="مقاس الطباعة">' +
     '<span class="chip cp-scale-val">' + cps.scalePct + '٪</span>' +
     '<button type="button" class="cp-toggle cp-smart' + (cps.smart ? ' on' : '') + '">🧠 ملء ذكي للصفحة</button>' +
-    '<button type="button" class="cp-toggle cp-twoup' + (cps.twoUp ? ' on' : '') + '">🗐 صفحتان في ورقة</button>' +
+    '<button type="button" class="cp-toggle cp-twoup' + (cps.twoUp ? ' on' : '') + '">🗐 كشفان A5 في ورقة A4</button>' +
     '</div>' +
     '<div class="flex gap-3 flex-wrap items-center">' +
     '<label class="text-sm font-bold">الهوامش</label><select class="inp" data-ps="margin" style="width:auto;min-height:44px;"><option value="narrow">ضيقة (10مم)</option><option value="normal">عادية (15مم)</option><option value="wide">واسعة (20مم)</option></select>' +
     '<label class="text-sm font-bold">الاتجاه</label><select class="inp cp-orient" style="width:auto;min-height:44px;"><option value="portrait"' + (cps.orient === 'portrait' ? ' selected' : '') + '>عمودي</option><option value="landscape"' + (cps.orient === 'landscape' ? ' selected' : '') + '>أفقي</option></select>' +
-    '<span class="muted text-sm">نطاق الطباعة من أزرار الطباعة: المعروض / المحددون / القسم / الكل — كل كشف في صفحته وبلا صفحات فارغة. «الملء الذكي» يحسب المقاس آلياً ليملأ الكشف الصفحة دون فيض، ويُخفَّض المقاس اليدوي تلقائياً عند الحاجة لمنع الفيض.</span>' +
+    '<span class="muted text-sm">نطاق الطباعة من أزرار الطباعة: المعروض / المحددون / القسم / الكل — كل كشف في صفحته وبلا صفحات فارغة. «الملء الذكي» يحسب المقاس آلياً ليملأ الكشف الصفحة دون فيض (حتى 250٪)، ويُخفَّض المقاس اليدوي تلقائياً عند الحاجة لمنع الفيض. وضع «كشفان A5» يطبع كل كشف بمقاس A5 حرفياً (148×210مم) — كشفان جنباً إلى جنب في ورقة A4 أفقية بينهما خط فاصل.</span>' +
     '</div></div>';
 }
 /* محرك الطباعة الموحّد: يُبنى من الكشوف المطلوبة فقط، يقيس كل كشف، ويضبط المقاس لملء صفحة A4 دون فيض */
@@ -11446,13 +11577,17 @@ function printCards(htmlItems, opts){
   opts = opts || {};
   if(!htmlItems || !htmlItems.length) return;
   const cps = cardPrintSettings();
-  const orient = opts.orient || cps.orient || 'portrait';
-  const margins = printMarginsMM();
+  const twoUp = !!cps.twoUp;
+  let orient = opts.orient || cps.orient || 'portrait';
+  let margins = printMarginsMM();
+  /* وضع A5: ورقة A4 أفقية بلا هوامش @page، كل كشف في صندوق A5 حرفي 148×210مم (حشوة داخلية 2مم) */
+  if(twoUp){ orient = 'landscape'; margins = { t:0, r:0, b:0, l:0 }; }
   const land = orient === 'landscape';
   const pageW = land ? 297 : 210, pageH = land ? 210 : 297;
   const PXMM = 3.7795275591;
-  const availW = Math.max(60, pageW - margins.l - margins.r) * PXMM;
-  const availH = Math.max(60, pageH - margins.t - margins.b) * PXMM;
+  const A5W = 148, A5H = 210, A5PAD = 2;
+  const availW = twoUp ? (A5W - A5PAD * 2) * PXMM : Math.max(60, pageW - margins.l - margins.r) * PXMM;
+  const availH = twoUp ? (A5H - A5PAD * 2) * PXMM : Math.max(60, pageH - margins.t - margins.b) * PXMM;
   let area = document.getElementById('cprint-area');
   if(!area){ area = document.createElement('div'); area.id = 'cprint-area'; area.className = 'hidden-i'; document.body.appendChild(area); }
   area.innerHTML = htmlItems.map(h=> '<div class="cpr-item">' + h + '</div>').join('');
@@ -11464,10 +11599,10 @@ function printCards(htmlItems, opts){
   pages.forEach(pg=>{ pg.style.maxWidth = 'none'; pg.style.width = '100%'; pg.style.margin = '0'; pg.style.zoom = '1'; });
   let maxH = 0;
   pages.forEach(pg=>{ maxH = Math.max(maxH, pg.getBoundingClientRect().height || pg.offsetHeight || 0); });
-  const targetH = cps.twoUp ? Math.max(80, (availH - 5 * PXMM) / 2) : availH;
+  const targetH = availH;
   const fitZ = maxH > 0 ? targetH / maxH : 1;
   let z;
-  if(cps.smart) z = Math.min(1.3, Math.max(0.1, fitZ));
+  if(cps.smart) z = Math.min(2.5, Math.max(0.1, fitZ));
   else z = Math.min(Math.max((+cps.scalePct || 100) / 100, 0.1), Math.max(fitZ, 0.1));
   for(let iter = 0; iter < 2; iter++){
     pages.forEach(pg=>{ pg.style.width = (100 / z) + '%'; pg.style.zoom = String(z); });
@@ -11478,13 +11613,17 @@ function printCards(htmlItems, opts){
   }
   const oldCss = document.getElementById('cprint-css'); if(oldCss) oldCss.remove();
   const st = document.createElement('style'); st.id = 'cprint-css';
-  const breakRule = cps.twoUp
-    ? '.cpr-item{ break-after:auto; page-break-after:auto; } .cpr-item:nth-child(2n){ break-after:page; page-break-after:always; } .cpr-item:last-child{ break-after:auto !important; page-break-after:auto !important; }'
+  const breakRule = twoUp
+    ? '#cprint-area{ display:flex !important; flex-wrap:wrap; align-content:flex-start; } .cpr-item{ width:148mm !important; height:210mm !important; padding:2mm !important; box-sizing:border-box !important; overflow:hidden; flex:none; } .cpr-item:nth-child(odd){ border-inline-end:0.5mm dashed #8a8a8a; } .cpr-item:nth-child(2n){ break-after:page; page-break-after:always; } .cpr-item:last-child{ break-after:auto !important; page-break-after:auto !important; }'
     : '.cpr-item{ break-after:page; page-break-after:always; } .cpr-item:last-child{ break-after:auto; page-break-after:auto; }';
+  /* الإخفاء الكامل بـ display:none لكل ما عدا منطقة الطباعة: قاعدة visibility القديمة كانت تُبقي صناديق
+     تخطيط التطبيق كلها فتتولّد صفحات فارغة بعد الكشوف — الآن لا يبقى في التدفق إلا الكشوف نفسها */
   st.textContent = '@media print{ @page{ size:A4 ' + orient + '; margin:' + margins.t + 'mm ' + margins.r + 'mm ' + margins.b + 'mm ' + margins.l + 'mm; }' +
+    ' html, body{ height:auto !important; overflow:visible !important; }' +
+    ' body > *:not(#cprint-area){ display:none !important; }' +
     ' #cprint-area, #cprint-area *{ visibility:visible !important; }' +
-    ' #cprint-area{ position:absolute !important; inset:0 !important; width:auto !important; background:#fff !important; }' +
-    ' .cpr-item{ break-inside:avoid !important; page-break-inside:avoid !important;' + (cps.twoUp ? ' margin-bottom:5mm;' : '') + ' } ' + breakRule +
+    ' #cprint-area{ position:static !important; inset:auto !important; width:auto !important; height:auto !important; background:#fff !important; }' +
+    ' .cpr-item{ break-inside:avoid !important; page-break-inside:avoid !important; } ' + breakRule +
     ' #cprint-area .off-page{ padding:1mm 0 !important; max-width:none !important; box-shadow:none !important; } }';
   document.head.appendChild(st);
   $$('.print-root').forEach(e=> e.classList.remove('print-root'));
@@ -11572,24 +11711,48 @@ function rbRcSyncOne(entry){
 }
 function rbSyncBank(){
   if(rbState.level === 'السنة الأولى') return toast('كشوف السنة الأولى مصدرها قسم السنة الأولى مباشرة — تُحدَّث آلياً عند أي تعديل هناك.', {error:true});
-  let n = 0, total = 0;
-  rcCohorts().filter(c=> c.level === rbState.level && c.year === rbState.year).forEach(c=>{
+  const yrN = rbNormYear(rbState.year);
+  const allCohorts = rcCohorts().filter(c=> c.level === rbState.level);
+  const cohorts = allCohorts.filter(c=> rbNormYear(c.year) === yrN);
+  const rowsOf = c=> (state.dig.rows || []).filter(r=> digRowInCohort(r, c.key));
+  if(!cohorts.length || !cohorts.some(c=> rowsOf(c).length)){
+    /* لا تلاميذ في السنة المختارة — إن وُجدوا في سنة أخرى نعرض التبديل صراحة بدل رسالة «لا كشوف» المبهمة */
+    const otherYears = [...new Set(allCohorts.filter(c=> rbNormYear(c.year) !== yrN && rowsOf(c).length).map(c=> rbNormYear(c.year)))].filter(Boolean);
+    if(otherYears.length){
+      const bg = openModal(
+        '<div class="font-extrabold text-lg mb-2">وجدنا تلاميذ «' + escapeHtml(rbState.level) + '» في سنة دراسية أخرى</div>' +
+        '<p class="text-sm mb-3">لا تلاميذ مرقمنين لهذا المستوى في السنة الدراسية <b>' + escapeHtml(rbState.year) + '</b>، لكنهم موجودون في السنة <b>' + escapeHtml(otherYears.join('، ')) + '</b> (قد تختلف صيغة كتابة السنة في ملف الرقمنة). بدّل السنة وستُرسل كشوفهم إلى البنك فوراً.</p>' +
+        '<div class="flex gap-2 flex-wrap"><button class="btn btn-brand" id="rb-sw-year" style="min-height:44px;">بدّل إلى ' + escapeHtml(otherYears[0]) + ' وازامن</button><button class="btn btn-ghost" id="rb-sw-cancel" style="min-height:44px;">إلغاء</button></div>'
+      );
+      $('#rb-sw-cancel', bg).onclick = ()=> closeModal();
+      $('#rb-sw-year', bg).onclick = ()=>{ rbState.year = otherYears[0]; closeModal(); rbRender(); rbSyncBank(); };
+      return;
+    }
+    return toast('لا تلاميذ مرقمنين لهذا المستوى بعد — رقّم النقاط أولاً من قسم «رقمنة النقاط» وستُرسل كشوفهم إلى البنك بالمزامنة.', {error:true, ms:9000});
+  }
+  /* المزامنة تُنشئ وترسل: لكل تلميذ مرقمن يُبنى كشفه من آخر العلامات المعتمدة ويُحفظ في البنك
+     (تُنشأ لقطة الفوج إن غابت) — لا تتخطى فوجاً بلا لقطة كما كان يحدث مع السنة الخامسة */
+  let created = 0, updated = 0, total = 0;
+  const bank = rcBank();
+  cohorts.forEach(c=>{
+    const rows = rowsOf(c);
+    if(!rows.length) return;
     const key = rcBankKey(rbState.term, c.key);
-    const snap = rcBank()[key];
-    if(!snap || !Array.isArray(snap.items)) return;
-    snap.items.forEach(sit=>{
+    let snap = bank[key];
+    if(!snap || !Array.isArray(snap.items)) snap = bank[key] = { term: rbState.term, cohortKey: c.key, cohort: c, builtAt: '', source: null, items: [] };
+    const byId = new Map(snap.items.map(it=> [String(it.rowId), it]));
+    rows.forEach(row=>{
       total++;
-      const live = (state.dig.rows || []).find(r=> String(r.id) === String(sit.rowId));
-      if(!live) return;
-      const fresh = rcPupilTermData(live, c.key, rbState.term);
-      if(rcDataFP(fresh) !== rcDataFP(sit.data)){ sit.data = fresh; sit.row = rcRowSnapshot(live); n++; }
+      const fresh = rcPupilTermData(row, c.key, rbState.term);
+      const ex = byId.get(String(row.id));
+      if(!ex){ snap.items.push({ rowId: row.id, row: rcRowSnapshot(row), data: fresh }); created++; }
+      else if(rcDataFP(fresh) !== rcDataFP(ex.data)){ ex.data = fresh; ex.row = rcRowSnapshot(row); updated++; }
     });
     snap.builtAt = new Date().toISOString();
     snap.source = { builtAt: snap.builtAt, from: 'رقمنة النقاط', fingerprint: rcDataFP(snap.items.map(x=> x.data)) };
   });
-  if(!total) return toast('لا كشوف محفوظة لهذا المستوى والفصل في البنك بعد.', {error:true});
   markDirty(); rbRender();
-  toast(n ? 'حُدّث ' + n + ' كشفاً من آخر علامات الرقمنة المعتمدة.' : 'كل الكشوف محدّثة أصلاً (' + total + ' كشفاً) — لم تتغير الرقمنة.');
+  toast('مزامنة البنك — ' + rbState.level + ' — ' + rbState.term + ': أُرسل ' + created + ' كشفاً جديداً إلى البنك وحُدّث ' + updated + ' كشفاً (المجموع ' + total + ' تلميذاً مرقمناً).', {ms:10000});
 }
 /* ---------- أدوات الصوت: نطق مع ردّ عند الانتهاء + اختبار الميكروفون ---------- */
 function speakArCb(text, cb){
@@ -11607,7 +11770,7 @@ function speakArCb(text, cb){
   }catch(e){ fin(); }
 }
 function voiceMicTest(doneCb){
-  if(!DIG_VOICE_SUPPORTED){ toast('التعرف الصوتي غير متاح في هذه النسخة — استعمل متصفح كروم على الهاتف أو نسخة المتصفح من المنصة.', {error:true, ms:9000}); if(doneCb) doneCb(); return; }
+  if(!voiceAnySupported()){ toast('التعرف الصوتي غير متاح في هذه النسخة — استعمل متصفح كروم على الهاتف أو نسخة المتصفح من المنصة.', {error:true, ms:9000}); if(doneCb) doneCb(); return; }
   toast('🎙️ اختبار الميكروفون: انطق أي جملة عربية الآن…');
   let finished = false;
   const finish = ()=>{ if(!finished){ finished = true; if(doneCb) doneCb(); } };
@@ -11640,7 +11803,7 @@ document.addEventListener('DOMContentLoaded', ()=>{
       cps.twoUp = !cps.twoUp;
       $$('.cp-twoup').forEach(x=> x.classList.toggle('on', cps.twoUp));
       markDirty();
-      toast(cps.twoUp ? 'فُعّل «صفحتان في ورقة»: كشفان في كل صفحة A4.' : 'أُلغي «صفحتان في ورقة» — كل كشف في صفحة A4 كاملة.');
+      toast(cps.twoUp ? 'فُعّل وضع A5: كل كشف بمقاس A5 حرفياً (148×210مم)، كشفان جنباً إلى جنب في ورقة A4 أفقية.' : 'أُلغي وضع A5 — كل كشف في صفحة A4 كاملة.');
     });
     $$('.cp-orient').forEach(s=> s.onchange = ()=>{
       cps.orient = s.value;
@@ -11669,6 +11832,349 @@ document.addEventListener('DOMContentLoaded', ()=>{
       toast('أُعيد إنجاز كشف «' + (live.name || '') + '» من آخر علامات الرقمنة وحُفظ في البنك.');
     });
   }catch(err){ console.warn('v8 init', err); }
+});
+</script>
+
+<script>
+/* ================= v9: تشخيص الصوت + المحرك البديل Gemini + مختبرات العروض =================
+   طبقة فوق محرك v8 دون مساس بمنطق الرقمنة: تُعيد تعريف معالج الأخطاء وموزّع الاستماع فقط. */
+const voiceDiag = { lastError:'', lastErrorAt:'', lastHeard:'', restarts:0, listening:false, fails:0, perm:'unknown' };
+function voiceEngine(){ try{ return (state.voice && state.voice.engine) || 'browser'; }catch(e){ return 'browser'; } }
+function voiceSetEngine(en){
+  if(!state.voice || typeof state.voice !== 'object') state.voice = {};
+  state.voice.engine = en; markDirty(); voiceDiagRender();
+}
+function voiceAnySupported(){
+  return DIG_VOICE_SUPPORTED || !!((navigator.mediaDevices && navigator.mediaDevices.getUserMedia) && window.MediaRecorder);
+}
+function voiceDiagHeard(t){ voiceDiag.lastHeard = t || ''; $$('.vd-heard').forEach(el=>{ el.textContent = voiceDiag.lastHeard || '—'; }); }
+function voiceDiagStampErr(e){
+  voiceDiag.lastError = String(e || '');
+  voiceDiag.lastErrorAt = new Date().toLocaleTimeString('ar-DZ', { hour:'2-digit', minute:'2-digit', second:'2-digit' });
+}
+/* معالج أخطاء شامل: كل رمز له رسالة عربية محددة — بما فيه service-not-allowed (خدمة Google
+   غائبة على بعض هواتف Realme بروم صيني) وlanguage-not-supported — ويُسجَّل في لوحة التشخيص */
+function digVoiceErrToast(err){
+  voiceDiagStampErr(err); voiceDiagRender();
+  if(err === 'network') toast('انقطع الاتصال — توقف التعرف الصوتي. أعد المحاولة عند عودة الإنترنت، أو أدخل العلامة يدوياً.', {error:true});
+  else if(err === 'not-allowed'){
+    toast('رُفض إذن الميكروفون — فعّله من إعدادات الموقع في Chrome ثم أعد المحاولة، أو أدخل العلامة يدوياً.', {error:true});
+    const note = $('#dig-voice-note'); if(note) note.textContent = 'رُفض إذن الميكروفون — فعّله من إعدادات الموقع في Chrome ثم أعد المحاولة، أو أدخل العلامة يدوياً.';
+  }
+  else if(err === 'service-not-allowed') toast('خدمة التعرف الصوتي من Google غير متاحة على هذا الجهاز (يحدث في بعض الهواتف بروم صيني) — من لوحة «تشخيص الصوت» فعّل المحرك البديل Gemini (يحتاج مفتاح الذكاء الاصطناعي وإنترنت)، أو أدخل يدوياً.', {error:true, ms:11000});
+  else if(err === 'language-not-supported') toast('لغة الإملاء العربية غير مدعومة في خدمة التعرف على هذا الجهاز — فعّل المحرك البديل Gemini من لوحة «تشخيص الصوت»، أو أدخل يدوياً.', {error:true, ms:11000});
+  else if(err === 'audio-capture') toast('الميكروفون مشغول أو غير متاح — أغلق أي تطبيق يستعمله ثم أعد المحاولة.', {error:true, ms:9000});
+  else if(err === 'no-speech') toast('لم أسمع شيئاً — أعد الإملاء بصوت أوضح.', {error:true});
+  else if(err === 'unsupported') toast('الإدخال الصوتي غير متاح في هذا المتصفح — استعمل Chrome على Android، والإدخال اليدوي يعمل كالمعتاد.', {error:true});
+  else if(err === 'aborted') return;
+  else toast('تعذّر التعرف الصوتي (' + String(err || 'خطأ') + ') — أدخل العلامة يدوياً أو أعد المحاولة، وراجع لوحة «تشخيص الصوت».', {error:true});
+}
+function voiceFixSteps(err){
+  switch(err){
+    case 'not-allowed': return 'خطوات الإصلاح: في Chrome افتح إعدادات الموقع (أيقونة القفل بجانب العنوان) ← الأذونات ← الميكروفون ← «سماح»، ثم أعد الاختبار.';
+    case 'service-not-allowed': return 'خدمة تعرف Google غير متاحة أصلاً على هذا الجهاز — بدّل إلى المحرك البديل Gemini من هذه اللوحة (يحتاج مفتاح الذكاء الاصطناعي وإنترنت).';
+    case 'network': return 'التعرف يحتاج إنترنت — تحقق من الاتصال وأعد الاختبار، أو بدّل إلى المحرك البديل Gemini.';
+    case 'audio-capture': return 'الميكروفون مشغول بتطبيق آخر أو غير متاح — أغلق التطبيق الآخر وأعد الاختبار.';
+    case 'language-not-supported': return 'العربية غير مدعومة في خدمة تعرف هذا الجهاز — بدّل إلى المحرك البديل Gemini.';
+    case 'no-speech': return 'لم يُسمع صوت واضح — قرّب الهاتف من فمك وتكلم بصوت أعلى وأعد الاختبار.';
+    case 'unsupported': return 'هذا المتصفح لا يدعم التعرف الصوتي — استعمل Chrome محدّثاً على الهاتف، أو المحرك البديل Gemini إن توفر التسجيل.';
+    default: return 'جرّب متصفح Chrome محدّثاً على الهاتف، أو بدّل إلى المحرك البديل Gemini من هذه اللوحة.';
+  }
+}
+/* المحرك البديل: تسجيل مقطع قصير بـ MediaRecorder ونسخه عبر Gemini بمفتاح الأستاذ على جهازه
+   (نفس سلسلة النماذج والمهلة في geminiCall) — يعمل حيث لا توجد خدمة تعرف Google أصلاً */
+function geminiListen(opts){
+  opts = opts || {};
+  let stopped = false, ended = false, stream = null, rec = null;
+  const chunks = [];
+  function cleanup(){ if(stream){ stream.getTracks().forEach(t=>{ try{ t.stop(); }catch(e){} }); stream = null; } }
+  function end(){ if(ended) return; ended = true; if(opts.onEnd) opts.onEnd(); }
+  const api = { stop(){ if(stopped) return; stopped = true; try{ if(rec && rec.state !== 'inactive') rec.stop(); }catch(e){} cleanup(); end(); } };
+  if(!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder)){
+    if(opts.onError) opts.onError('unsupported');
+    end();
+    return api;
+  }
+  navigator.mediaDevices.getUserMedia({ audio:true }).then(s=>{
+    if(stopped){ s.getTracks().forEach(t=>{ try{ t.stop(); }catch(e){} }); return; }
+    stream = s;
+    let mt = '';
+    ['audio/mp4','audio/aac','audio/ogg;codecs=opus','audio/webm;codecs=opus','audio/webm'].forEach(c=>{ if(!mt && window.MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(c)) mt = c; });
+    try{ rec = mt ? new MediaRecorder(s, { mimeType: mt }) : new MediaRecorder(s); }
+    catch(e){ if(opts.onError) opts.onError('audio-capture'); cleanup(); end(); return; }
+    rec.ondataavailable = e=>{ if(e.data && e.data.size) chunks.push(e.data); };
+    rec.onstop = ()=>{
+      cleanup();
+      if(stopped){ end(); return; }
+      const blob = new Blob(chunks, { type: rec.mimeType || mt || 'audio/webm' });
+      if(!blob.size){ if(opts.onError) opts.onError('no-speech'); end(); return; }
+      const rd = new FileReader();
+      rd.onload = ()=>{
+        const b64 = String(rd.result || '').split(',')[1] || '';
+        geminiCall([{ inlineData: { mimeType: blob.type || 'audio/webm', data: b64 } }, { text: 'انسخ بدقة ما قيل في هذا المقطع الصوتي بالعربية حرفياً. أعد النص المنطوق فقط، دون أي شرح أو تنسيق أو علامات اقتباس.' }])
+          .then(({ text })=>{
+            const t = String(text || '').trim();
+            if(t){ if(opts.onFinal) opts.onFinal(t, [t]); }
+            else if(opts.onError) opts.onError('no-speech');
+            end();
+          })
+          .catch(err=>{ if(opts.onError) opts.onError('network'); toast('تعذّر النسخ بالمحرك البديل: ' + err.message, {error:true, ms:8000}); end(); });
+      };
+      rd.onerror = ()=>{ if(opts.onError) opts.onError('error'); end(); };
+      rd.readAsDataURL(blob);
+    };
+    try{ rec.start(250); }catch(e){ if(opts.onError) opts.onError('audio-capture'); cleanup(); end(); return; }
+    voiceDiag.listening = true; voiceDiagRender();
+    setTimeout(()=>{ if(!stopped && rec && rec.state !== 'inactive'){ try{ rec.stop(); }catch(e){} } }, opts.continuous ? 4000 : 5000);
+  }).catch(err=>{
+    if(opts.onError) opts.onError(err && err.name === 'NotAllowedError' ? 'not-allowed' : 'audio-capture');
+    end();
+  });
+  return api;
+}
+/* موزّع الاستماع: يغلّف محرك المتصفح الأصلي (يغذّي لوحة التشخيص ويبدّل تلقائياً إلى Gemini
+   بعد فشلين متتاليين)، أو يوجّه إلى المحرك البديل عند اختياره */
+const __srListenOrig = digVoiceListen;
+digVoiceListen = function(opts){
+  opts = opts || {};
+  const w = Object.assign({}, opts);
+  w.onInterim = t=>{ voiceDiag.listening = true; voiceDiagHeard(t); if(opts.onInterim) opts.onInterim(t); };
+  w.onFinal = (t, alts)=>{ voiceDiag.fails = 0; voiceDiagHeard(t); if(opts.onFinal) opts.onFinal(t, alts); };
+  w.onError = e=>{
+    voiceDiagStampErr(e);
+    if(e === 'service-not-allowed' || e === 'network'){
+      voiceDiag.fails++;
+      if(voiceDiag.fails >= 2 && voiceEngine() === 'browser'){
+        if(state.apiKey){ voiceSetEngine('gemini'); toast('تعذّر محرك المتصفح مرتين متتاليتين — بُدّل تلقائياً إلى المحرك البديل Gemini. أعد بدء الاستماع.', {ms:10000}); }
+        else toast('محرك المتصفح يتعذّر على هذا الجهاز — أضف مفتاح Gemini من الإعدادات لتفعيل المحرك البديل من لوحة «تشخيص الصوت».', {error:true, ms:10000});
+      }
+    }
+    voiceDiagRender();
+    if(opts.onError) opts.onError(e);
+  };
+  w.onEnd = ()=>{ voiceDiag.listening = false; voiceDiagRender(); if(opts.onEnd) opts.onEnd(); };
+  if(voiceEngine() === 'gemini'){
+    if(state.apiKey){ voiceDiag.listening = true; voiceDiagRender(); return geminiListen(w); }
+    toast('المحرك البديل Gemini يحتاج مفتاح الذكاء الاصطناعي — أضفه من الإعدادات أو زر المفتاح في الترويسة. يُستعمل محرك المتصفح مؤقتاً.', {error:true, ms:9000});
+  }
+  const r = __srListenOrig(w);
+  if(r) voiceDiag.listening = true;
+  voiceDiagRender();
+  return r;
+};
+/* ---------- لوحة تشخيص الصوت ---------- */
+function voiceDiagPanelHTML(){
+  return '<div class="voice-diag-panel">' +
+    '<div class="flex items-center gap-2 flex-wrap mb-2"><b>🎙️ تشخيص الصوت</b><span class="chip vd-state">جاهز</span>' +
+    '<span class="mr-auto flex gap-2 flex-wrap"><button type="button" class="btn btn-soft vd-engine" style="min-height:40px;"></button>' +
+    '<button type="button" class="btn btn-brand vd-test" style="min-height:40px;">🔍 تشخيص الصوت — اختبار ذاتي</button></span></div>' +
+    '<div class="grid md:grid-cols-2 gap-1 text-sm">' +
+    '<div>دعم تعرف المتصفح: <b class="vd-support">—</b></div>' +
+    '<div>إذن الميكروفون: <b class="vd-perm">—</b></div>' +
+    '<div>المحرك الحالي: <b class="vd-engine-name">—</b></div>' +
+    '<div>حالة الاستماع: <b class="vd-listening">—</b></div>' +
+    '<div>آخر خطأ: <b class="vd-error" dir="ltr">—</b></div>' +
+    '<div>مرات إعادة تشغيل الاستماع: <b class="vd-restarts">0</b></div>' +
+    '<div style="grid-column:1/-1;">آخر نص مسموع: <b class="vd-heard">—</b></div>' +
+    '</div>' +
+    '<p class="text-sm mt-2 vd-result" style="font-weight:700;"></p>' +
+    '<p class="muted text-sm">المحرك البديل Gemini يرسل مقطعاً صوتياً قصيراً (ثوانٍ) إلى Gemini بمفتاحك المحفوظ على جهازك لنسخه نصاً — يحتاج مفتاحاً وإنترنت، ولا يُحفظ أي تسجيل في المنصة.</p></div>';
+}
+function voiceDiagRender(){
+  const eng = voiceEngine();
+  $$('.voice-diag-panel').forEach(p=>{
+    const q = s=> p.querySelector(s);
+    const set = (sel, txt)=>{ const el = q(sel); if(el) el.textContent = txt; };
+    set('.vd-support', DIG_VOICE_SUPPORTED ? 'متاح (SpeechRecognition)' : 'غير متاح في هذا المتصفح/هذه النسخة');
+    set('.vd-perm', { granted:'ممنوح ✓', denied:'مرفوض ✕', prompt:'غير ممنوح بعد — سيُطلب عند أول استعمال', unknown:'غير معروف في هذا المتصفح' }[voiceDiag.perm] || '—');
+    set('.vd-engine-name', eng === 'gemini' ? 'البديل Gemini (نسخ بالذكاء الاصطناعي)' : 'متصفح Chrome (خدمة Google)');
+    set('.vd-listening', voiceDiag.listening ? 'نشط — يستمع الآن' : 'متوقف');
+    set('.vd-error', voiceDiag.lastError ? voiceDiag.lastError + (voiceDiag.lastErrorAt ? ' — ' + voiceDiag.lastErrorAt : '') : 'لا أخطاء مسجلة');
+    set('.vd-restarts', String(voiceDiag.restarts));
+    set('.vd-heard', voiceDiag.lastHeard || '—');
+    set('.vd-state', voiceDiag.listening ? '● يستمع الآن' : 'جاهز');
+    const eb = q('.vd-engine');
+    if(eb) eb.textContent = eng === 'gemini' ? 'المحرك: Gemini البديل — بدّل إلى المتصفح' : 'المحرك: المتصفح — بدّل إلى Gemini البديل';
+  });
+}
+function voiceSelfTest(panel){
+  const res = panel ? panel.querySelector('.vd-result') : null;
+  const say = t=>{ if(res) res.textContent = t; };
+  if(voiceEngine() === 'gemini' && !state.apiKey){ say('المحرك البديل يحتاج مفتاح Gemini — أضفه من الإعدادات أولاً، أو بدّل إلى محرك المتصفح.'); return; }
+  if(voiceEngine() === 'browser' && !DIG_VOICE_SUPPORTED){ say('✖ تعرف المتصفح غير متاح هنا. ' + voiceFixSteps('unsupported')); return; }
+  say('جارٍ الاختبار: انطق جملة عربية واضحة الآن (حتى 10 ثوانٍ)…');
+  let heardAny = false, finished = false;
+  const t0 = Date.now();
+  const rec = digVoiceListen({ continuous:false,
+    onInterim: t=>{ heardAny = true; say('أسمع الآن: «' + t + '»…'); },
+    onFinal: t=>{ heardAny = true; finished = true; say('✔ نجح الاختبار في ' + (Math.round((Date.now() - t0) / 100) / 10) + ' ثوانٍ — سُمع: «' + t + '». التعرف يعمل على هذا الجهاز بهذا المحرك.'); },
+    onError: e=>{ if(e === 'aborted') return; finished = true; say('✖ فشل الاختبار — الخطأ: ' + e + '. ' + voiceFixSteps(e)); },
+    onEnd: ()=> setTimeout(()=>{ if(!finished && !heardAny){ finished = true; say('انتهى الاختبار دون سماع صوت واضح. ' + voiceFixSteps('no-speech')); } }, 120)
+  });
+  if(!rec){ say('✖ تعذّر بدء الاستماع أصلاً. ' + voiceFixSteps('unsupported')); return; }
+  setTimeout(()=>{ if(!finished && !heardAny){ try{ rec.stop(); }catch(e){} } }, 10000);
+}
+/* ---------- مختبرات العروض التفاعلية (باوهاوس) ---------- */
+const PRES_LABS = { '':'بدون مختبر', counter:'عدادات تفاعلية', checklist:'قائمة تحقق بتقدم', quiz:'سؤال تفاعلي', panels:'لوحات تفاصيل قابلة للفتح', keys:'مفاتيح اتجاه (شبكة)' };
+function presLabItems(s){
+  const t = (s.lab && s.lab.data) || '';
+  return String(t).split('\n').map(x=> x.trim()).filter(Boolean);
+}
+function presLabHTML(s){
+  if(!s || !s.lab || !s.lab.type) return '';
+  const type = s.lab.type;
+  const esc = escapeHtml;
+  if(type === 'checklist'){
+    const lines = (s.body || '').split('\n').map(x=> x.replace(/^[•\-–\d\)\.\s]+/, '').trim()).filter(Boolean);
+    if(!lines.length) return '';
+    return '<div class="bh-lab" data-lab="checklist"><div class="bh-lab-title"><span class="tag">مختبر</span> قائمة التحقق — انقر كل خطوة عند إنجازها</div>' +
+      '<div class="bh-prog"><div style="width:0%;"></div></div><div class="bh-lab-status" style="font-weight:800;">0 من ' + lines.length + ' خطوات</div>' +
+      lines.map(l=> '<button type="button" class="bh-check"><span class="box"></span><span>' + esc(l) + '</span></button>').join('') + '</div>';
+  }
+  if(type === 'counter'){
+    const items = presLabItems(s).map(l=>{ const parts = l.split('|'); return { name:(parts[0] || '').trim(), target: parseInt(parts[1], 10) || 0 }; }).filter(x=> x.name);
+    if(!items.length) return '';
+    return '<div class="bh-lab" data-lab="counter"><div class="bh-lab-title"><span class="tag">مختبر</span> عدّادات تفاعلية — زِد ونقّص باللمس</div>' +
+      items.map((it, i)=> '<div class="bh-counter"><span class="nm">' + esc(it.name) + (it.target ? ' <span style="color:#4a4a4a;">(الهدف ' + it.target + ')</span>' : '') + '</span><button type="button" class="bh-cbtn" data-cnt="' + i + ':-1" aria-label="إنقاص">−</button><span class="val" data-val="' + i + '">0</span><button type="button" class="bh-cbtn" data-cnt="' + i + ':1" aria-label="زيادة">+</button></div>').join('') +
+      '<button type="button" class="bh-choice" data-reset="1" style="text-align:center;">↺ تصفير العدّادات</button></div>';
+  }
+  if(type === 'quiz'){
+    const lines = presLabItems(s);
+    if(lines.length < 3) return '';
+    const q = lines[0];
+    let answer = 0;
+    const choices = lines.slice(1).map((l, i)=>{ let t = l; if(/^[✓*]/.test(t)){ answer = i; t = t.replace(/^[✓*]\s*/, ''); } return t; });
+    return '<div class="bh-lab" data-lab="quiz" data-answer="' + answer + '"><div class="bh-lab-title"><span class="tag">مختبر</span> سؤال تفاعلي — اختر الإجابة</div>' +
+      '<div class="bh-quiz-q">' + esc(q) + '</div>' +
+      choices.map((c, i)=> '<button type="button" class="bh-choice" data-choice="' + i + '">' + esc(c) + '</button>').join('') +
+      '<div class="bh-score" data-feedback=""></div></div>';
+  }
+  if(type === 'panels'){
+    const items = presLabItems(s).map(l=>{ const parts = l.split('|'); return { t:(parts[0] || '').trim(), d: parts.slice(1).join('|').trim() }; }).filter(x=> x.t);
+    if(!items.length) return '';
+    return '<div class="bh-lab" data-lab="panels"><div class="bh-lab-title"><span class="tag">مختبر</span> لوحات تفاصيل — انقر أي لوحة لفتحها</div>' +
+      items.map(it=> '<div class="bh-panel"><button type="button"><span>' + esc(it.t) + '</span><span>＋</span></button><div class="bd">' + esc(it.d || '—') + '</div></div>').join('') + '</div>';
+  }
+  if(type === 'keys'){
+    const dm = String((s.lab && s.lab.data) || '').match(/\d+/);
+    const n = Math.max(3, Math.min(5, dm ? parseInt(dm[0], 10) : 4));
+    const start = Math.floor(n * n / 2);
+    let cells = '';
+    for(let i = 0; i < n * n; i++) cells += '<div class="bh-cell" data-cell="' + i + '">' + (i === start ? '<span class="tok"></span>' : '') + '</div>';
+    return '<div class="bh-lab" data-lab="keys" data-n="' + n + '" data-pos="' + start + '"><div class="bh-lab-title"><span class="tag">مختبر</span> مفاتيح الاتجاه — حرّك القطعة الحمراء</div>' +
+      '<div class="bh-grid" style="grid-template-columns:repeat(' + n + ',1fr);">' + cells + '</div>' +
+      '<div class="bh-pad"><button type="button" data-move="left" aria-label="يسار">←</button><button type="button" data-move="up" aria-label="أعلى">↑</button><button type="button" data-move="down" aria-label="أسفل">↓</button><button type="button" data-move="right" aria-label="يمين">→</button></div>' +
+      '<p style="text-align:center;font-weight:800;margin:.5rem 0 0;">عدد الخطوات: <span data-steps="">0</span></p></div>';
+  }
+  return '';
+}
+function presLabBind(root){
+  if(!root) return;
+  root.querySelectorAll('[data-lab="checklist"]').forEach(lab=>{
+    const items = lab.querySelectorAll('.bh-check');
+    const bar = lab.querySelector('.bh-prog>div');
+    const st = lab.querySelector('.bh-lab-status');
+    const upd = ()=>{
+      const d = lab.querySelectorAll('.bh-check.done').length;
+      const pct = items.length ? Math.round(d / items.length * 100) : 0;
+      if(bar) bar.style.width = pct + '%';
+      if(st) st.textContent = d + ' من ' + items.length + ' خطوات — ' + pct + '٪' + (items.length && d === items.length ? ' — اكتملت كل الخطوات، أحسنتم!' : '');
+    };
+    items.forEach(b=>{ b.onclick = ()=>{ b.classList.toggle('done'); const box = b.querySelector('.box'); if(box) box.textContent = b.classList.contains('done') ? '✓' : ''; upd(); }; });
+    upd();
+  });
+  root.querySelectorAll('[data-lab="counter"]').forEach(lab=>{
+    const vals = {};
+    lab.addEventListener('click', e=>{
+      if(e.target.closest('[data-reset]')){ lab.querySelectorAll('[data-val]').forEach(v=>{ v.textContent = '0'; }); Object.keys(vals).forEach(k=>{ vals[k] = 0; }); return; }
+      const b = e.target.closest('[data-cnt]'); if(!b) return;
+      const parts = b.getAttribute('data-cnt').split(':');
+      const i = parts[0], d = +parts[1];
+      vals[i] = Math.max(0, (vals[i] || 0) + d);
+      const v = lab.querySelector('[data-val="' + i + '"]'); if(v) v.textContent = vals[i];
+    });
+  });
+  root.querySelectorAll('[data-lab="quiz"]').forEach(lab=>{
+    const ans = +lab.getAttribute('data-answer') || 0;
+    const fb = lab.querySelector('[data-feedback]');
+    lab.querySelectorAll('[data-choice]').forEach(b=>{ b.onclick = ()=>{
+      lab.querySelectorAll('[data-choice]').forEach(x=> x.classList.remove('correct', 'wrong'));
+      if(+b.getAttribute('data-choice') === ans){ b.classList.add('correct'); if(fb) fb.textContent = '✔ إجابة صحيحة — أحسنت!'; }
+      else { b.classList.add('wrong'); const c = lab.querySelector('[data-choice="' + ans + '"]'); if(c) c.classList.add('correct'); if(fb) fb.textContent = '✖ ليست الصحيحة — الإجابة الصحيحة مظللة بالأخضر.'; }
+    }; });
+  });
+  root.querySelectorAll('[data-lab="panels"]').forEach(lab=>{
+    lab.querySelectorAll('.bh-panel>button').forEach(b=>{ b.onclick = ()=>{
+      const p = b.parentElement;
+      const open = p.classList.toggle('open');
+      const sp = b.querySelector('span:last-child'); if(sp) sp.textContent = open ? '－' : '＋';
+    }; });
+  });
+  root.querySelectorAll('[data-lab="keys"]').forEach(lab=>{
+    const n = +lab.getAttribute('data-n') || 4;
+    let pos = +lab.getAttribute('data-pos') || 0, steps = 0;
+    const paint = ()=>{
+      lab.querySelectorAll('[data-cell]').forEach(c=>{ c.innerHTML = +c.getAttribute('data-cell') === pos ? '<span class="tok"></span>' : ''; });
+      const st = lab.querySelector('[data-steps]'); if(st) st.textContent = steps;
+    };
+    lab.querySelectorAll('[data-move]').forEach(b=>{ b.onclick = ()=>{
+      const row = Math.floor(pos / n), col = pos % n, m = b.getAttribute('data-move');
+      if(m === 'left' && col > 0) pos--;
+      else if(m === 'right' && col < n - 1) pos++;
+      else if(m === 'up' && row > 0) pos -= n;
+      else if(m === 'down' && row < n - 1) pos += n;
+      else return;
+      steps++; paint();
+    }; });
+    paint();
+  });
+}
+function renderPresDots(p){
+  const d = $('#pp-dots');
+  if(d) d.innerHTML = (p.slides || []).map((s, i)=> '<button type="button" class="bh-dot' + (i === presIdx ? ' on' : '') + '" data-pdot="' + i + '" aria-label="شريحة ' + (i + 1) + '"></button>').join('');
+  const ix = $('#pp-index');
+  if(ix && !ix.classList.contains('hidden-i')) ix.innerHTML = (p.slides || []).map((s, i)=> '<button type="button" class="bh-idx' + (i === presIdx ? ' on' : '') + '" data-pdot="' + i + '">' + (i + 1) + '. ' + escapeHtml(SLIDE_KINDS[s.kind] || 'شريحة') + '<small>' + escapeHtml(s.title || 'بدون عنوان') + '</small></button>').join('');
+}
+function presPrintAll(){
+  const p = findPres(presPlayId);
+  if(!p || !(p.slides || []).length) return toast('لا شرائح للطباعة.', {error:true});
+  const htmls = p.slides.map((s, i)=> '<div class="off-page" style="text-align:center;"><div style="font-weight:900;font-size:12px;">' + escapeHtml(SLIDE_KINDS[s.kind] || 'شريحة') + ' — ' + (i + 1) + ' من ' + p.slides.length + '</div><h2 style="font-size:22px;font-weight:900;margin:8px 0;">' + escapeHtml(s.title || '') + '</h2><div style="font-size:15px;line-height:2;white-space:pre-wrap;">' + escapeHtml(s.body || '') + '</div>' + (typeof slideDiagramHTML === 'function' ? slideDiagramHTML(s) : '') + '</div>');
+  printCards(htmls);
+  toast('تُطبع ' + htmls.length + ' شريحة — كل شريحة في صفحة، بلا صفحات فارغة.');
+}
+/* ---------- ربط واجهات v9 ---------- */
+document.addEventListener('DOMContentLoaded', ()=>{
+  try{
+    $$('.voice-diag-slot').forEach(slot=>{ slot.innerHTML = voiceDiagPanelHTML(); });
+    $$('.voice-diag-panel').forEach(p=>{
+      const eb = p.querySelector('.vd-engine');
+      if(eb) eb.onclick = ()=>{
+        voiceSetEngine(voiceEngine() === 'gemini' ? 'browser' : 'gemini');
+        toast(voiceEngine() === 'gemini' ? 'المحرك الحالي: البديل Gemini — تُنسخ مقاطع صوتية قصيرة بمفتاحك على جهازك.' : 'المحرك الحالي: متصفح Chrome (خدمة Google).');
+      };
+      const tb = p.querySelector('.vd-test');
+      if(tb) tb.onclick = ()=> voiceSelfTest(p);
+    });
+    if(navigator.permissions && navigator.permissions.query){
+      navigator.permissions.query({ name:'microphone' }).then(st=>{
+        voiceDiag.perm = st.state;
+        st.onchange = ()=>{ voiceDiag.perm = st.state; voiceDiagRender(); };
+        voiceDiagRender();
+      }).catch(()=>{ voiceDiag.perm = 'unknown'; voiceDiagRender(); });
+    }
+    voiceDiagRender();
+    const jump = e=>{
+      const b = e.target.closest('[data-pdot]'); if(!b) return;
+      const p = findPres(presPlayId); if(!p) return;
+      presIdx = Math.max(0, Math.min((p.slides || []).length - 1, +b.dataset.pdot));
+      renderSlideStage();
+    };
+    const dots = $('#pp-dots'); if(dots) dots.addEventListener('click', jump);
+    const idx = $('#pp-index'); if(idx) idx.addEventListener('click', jump);
+    const ib = $('#pp-index-btn');
+    if(ib) ib.onclick = ()=>{ const ix = $('#pp-index'); if(ix){ ix.classList.toggle('hidden-i'); const p = findPres(presPlayId); if(p) renderPresDots(p); } };
+    const pb = $('#pp-print'); if(pb) pb.onclick = ()=> presPrintAll();
+  }catch(err){ console.warn('v9 init', err); }
 });
 </script>
 </body>
