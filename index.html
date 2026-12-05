@@ -365,6 +365,19 @@ html.dark .voice-pending{ background:#4a3d12 !important; }
 .ind-row .ind-txt{ flex:1; min-width:200px; font-size:.92rem; line-height:1.8; }
 .pick-item input[type="checkbox"]{ width:20px; height:20px; accent-color:#1d7d57; }
 @media print{ .off-page{ padding:6mm 4mm; } }
+/* ===== v7: بنك الكشوف الفصلية + الملء الصوتي ===== */
+.rb-tabs{ display:flex; gap:.4rem; flex-wrap:wrap; }
+.rb-tab{ min-height:44px; padding:.45rem 1rem; border-radius:.75rem; border:1.5px solid var(--c-line); background:var(--c-surface); font-weight:800; cursor:pointer; font-family:inherit; font-size:.95rem; color:var(--c-text); }
+.rb-tab.active{ background:var(--c-brand); color:#fff; border-color:var(--c-brand); }
+.rb-row{ display:flex; gap:.6rem; align-items:center; flex-wrap:wrap; padding:.6rem .7rem; border:1px solid var(--c-line); border-radius:.9rem; background:var(--c-surface); }
+.rb-row .rb-name{ font-weight:800; flex:1; min-width:140px; }
+.rb-badge{ font-size:.75rem; font-weight:800; border-radius:999px; padding:.15rem .6rem; }
+.rb-badge.ok{ background:rgba(22,163,74,.14); color:var(--c-ok); }
+.rb-badge.todo{ background:rgba(217,119,6,.16); color:var(--c-warn); }
+.mic-on{ background:var(--c-danger) !important; color:#fff !important; border-color:var(--c-danger) !important; }
+.vf-panel{ border:2px solid var(--c-brand); border-radius:1rem; padding:1rem; background:var(--c-surface2); }
+.vf-cur{ font-size:1.25rem; font-weight:900; line-height:2; }
+.vf-heard{ min-height:1.6em; color:var(--c-muted); font-size:.9rem; }
 </style>
 </head>
 <body>
@@ -425,6 +438,9 @@ html.dark .voice-pending{ background:#4a3d12 !important; }
     <button class="tab-btn" role="tab" data-tab="reportcards" aria-selected="false">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 3h13l4 4v14H4z"/><path d="M17 3v4h4M8 12h8M8 16h5"/></svg>
       كشوف النقاط</button>
+    <button class="tab-btn" role="tab" data-tab="reportbank" aria-selected="false">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6M9 11h.01M15 11h.01"/></svg>
+      بنك الكشوف الفصلية</button>
     <button class="tab-btn" role="tab" data-tab="appreciations" aria-selected="false">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
       التقديرات</button>
@@ -470,6 +486,7 @@ html.dark .voice-pending{ background:#4a3d12 !important; }
     <button class="card text-right hover:shadow-md transition" data-goto="presentations"><div class="font-extrabold mb-1">العروض التفاعلية HTML</div><div class="muted text-sm">شرائح تفاعلية حسب النشاط يولّدها المساعد الذكي، للعرض داخل القسم أو التصدير.</div></button>
     <button class="card text-right hover:shadow-md transition" data-goto="year1"><div class="font-extrabold mb-1">السنة الأولى — مستويات التحكم</div><div class="muted text-sm">كشوف وصفية أ/ب/ج/د بمؤشرات تقويم وكشف نهائي رسمي لكل تلميذ.</div></button>
     <button class="card text-right hover:shadow-md transition" data-goto="reportcards"><div class="font-extrabold mb-1">كشوف النقاط الرسمية والمحاضر</div><div class="muted text-sm">كشف كل تلميذ، محضر النتائج الفصلية، ووثيقة المراقبة — من الرقمنة مباشرة.</div></button>
+    <button class="card text-right hover:shadow-md transition" data-goto="reportbank"><div class="font-extrabold mb-1">بنك الكشوف الفصلية</div><div class="muted text-sm">كل الكشوف المحفوظة في مكان واحد: بالمستوى والفصل والسنة الدراسية، مع بحث بالرقم التعريفي أو الاسم — نصياً أو صوتياً — وتعديل وطباعة لكل تلميذ.</div></button>
     <button class="card text-right hover:shadow-md transition" id="dash-backup"><div class="font-extrabold mb-1">نسخة احتياطية</div><div class="muted text-sm">تصدير بياناتك (دون مفتاح الذكاء الاصطناعي ودون كلمات المرور) أو استيرادها.</div></button>
   </div>
   <div class="card mt-4">
@@ -1179,6 +1196,37 @@ html.dark .voice-pending{ background:#4a3d12 !important; }
   <div id="rc-print-area" class="hidden-i"></div>
 </section>
 
+<!-- ================= بنك الكشوف الفصلية ================= -->
+<section id="section-reportbank" class="tab-section hidden-i">
+  <h1 class="text-xl font-extrabold mb-1">بنك الكشوف الفصلية</h1>
+  <p class="muted text-sm mb-4">كل كشوف تلاميذك المحفوظة في مكان واحد: اختر <b>المستوى</b> أولاً، ثم <b>السنة الدراسية</b> و<b>الفصل</b>، وابحث بالرقم التعريفي المدرسي أو بالاسم واللقب — كتابةً أو صوتاً. أمام كل تلميذ: تعديل ملفه وتحديث كشفه، حذف ملفه من البنك، وطباعة كشفه. كشوف السنوات الثانية إلى الخامسة تأتي من «رقمنة النقاط» وكشوف السنة الأولى من قسمها — والبنك لا يغيّر الرقمنة أبداً.</p>
+
+  <div class="card mb-4">
+    <div class="lbl mb-1">المستوى</div>
+    <div class="rb-tabs mb-3" id="rb-levels" role="tablist" aria-label="المستويات"></div>
+    <div class="grid md:grid-cols-3 gap-3 mb-3">
+      <div><label class="lbl" for="rb-year">السنة الدراسية</label>
+        <div class="flex gap-2"><select class="inp" id="rb-year" style="flex:1;"></select>
+        <button class="btn btn-soft" id="rb-year-add" style="min-height:44px;white-space:nowrap;">+ سنة جديدة</button></div>
+      </div>
+      <div class="md:col-span-2"><label class="lbl">الفصل</label>
+        <div class="rb-tabs" id="rb-terms" role="tablist" aria-label="الفصول"></div>
+      </div>
+    </div>
+    <div class="flex gap-2 flex-wrap items-end mb-2">
+      <div style="flex:1;min-width:220px;"><label class="lbl" for="rb-search">بحث بالرقم التعريفي المدرسي أو الاسم واللقب</label>
+        <input class="inp" id="rb-search" placeholder="مثال: غيث أو الرقم التعريفي كاملاً"></div>
+      <button class="btn btn-soft" id="rb-mic" style="min-height:44px;" title="بحث صوتي">🎙️ بحث صوتي</button>
+      <button class="btn btn-ghost" id="rb-clear" style="min-height:44px;">مسح البحث</button>
+      <button class="btn btn-danger mr-auto" id="rb-del-all" style="min-height:44px;">🗑️ حذف كشوف هذا المستوى والفصل</button>
+    </div>
+    <p class="muted text-sm mb-3" id="rb-voice-note"></p>
+    <div id="rb-status" class="muted text-sm mb-2"></div>
+    <div id="rb-list" class="grid gap-2"></div>
+  </div>
+  <div id="rb-print-area" class="hidden-i"></div>
+</section>
+
 <!-- ================= السنة الأولى — مستويات التحكم ================= -->
 <section id="section-year1" class="tab-section hidden-i">
   <h1 class="text-xl font-extrabold mb-1">⭐ تلاميذ السنة الأولى — كشف مستويات التحكم</h1>
@@ -1194,10 +1242,17 @@ html.dark .voice-pending{ background:#4a3d12 !important; }
       <label class="btn btn-soft" style="min-height:44px;display:inline-flex;align-items:center;cursor:pointer;">📥 استيراد ملف Excel بالتلاميذ<input type="file" id="y1-import" accept=".xlsx,.xls,.csv" class="hidden-i"></label>
     </div>
     <p class="muted text-sm mb-3">ملف الاستيراد: أعمدة «اللقب، الاسم، تاريخ الميلاد، مكان الميلاد، الرقم التعريفي، الفوج» — تُنشأ الأفواج المذكورة فيه آلياً إن لم توجد.</p>
-    <div class="grid md:grid-cols-3 gap-3 mb-3">
+    <div class="grid md:grid-cols-4 gap-3 mb-3">
+      <div><label class="lbl" for="y1-year">السنة الدراسية</label><select class="inp" id="y1-year"></select></div>
       <div><label class="lbl" for="y1-term">الفصل</label><select class="inp" id="y1-term"><option>الفصل الأول</option><option>الفصل الثاني</option><option>الفصل الثالث</option></select></div>
       <div><label class="lbl" for="y1-group">الفوج المعروض</label><select class="inp" id="y1-group"></select></div>
       <div><label class="lbl" for="y1-pupil">التلميذ</label><select class="inp" id="y1-pupil"></select></div>
+    </div>
+    <div class="flex gap-2 flex-wrap items-end mb-3">
+      <div style="flex:1;min-width:220px;"><label class="lbl" for="y1-search">استدعاء تلميذ بالبحث (الرقم التعريفي أو الاسم واللقب)</label>
+        <input class="inp" id="y1-search" placeholder="اكتب الاسم أو الرقم التعريفي ثم انقر «استدعاء»"></div>
+      <button class="btn btn-soft" id="y1-search-go" style="min-height:44px;">استدعاء</button>
+      <button class="btn btn-soft" id="y1-search-mic" style="min-height:44px;" title="بحث صوتي عن تلميذ">🎙️ بحث صوتي</button>
     </div>
     <div class="grid md:grid-cols-3 gap-3">
       <div><label class="lbl" for="y1-f-last">اللقب</label><input class="inp" id="y1-f-last"></div>
@@ -1223,6 +1278,12 @@ html.dark .voice-pending{ background:#4a3d12 !important; }
       <div><label class="lbl" for="y1-t-ar">أستاذ اللغة العربية</label><input class="inp" id="y1-t-ar" placeholder="اللقب والاسم"></div>
       <div><label class="lbl" for="y1-t-pe">أستاذ التربية البدنية</label><input class="inp" id="y1-t-pe" placeholder="اللقب والاسم"></div>
     </div>
+    <div class="flex gap-2 flex-wrap mb-3">
+      <button class="btn btn-brand" id="y1-voice-fill" style="min-height:44px;">🎙️ الملء الصوتي للمؤشرات (اختياري)</button>
+      <button class="btn btn-soft" id="y1-save-card" style="min-height:44px;">💾 حفظ الكشف</button>
+    </div>
+    <p class="muted text-sm mb-3">الملء الصوتي اختياري ويعمل من ميكروفون الهاتف أو الحاسوب: انطق حرف التقدير (أ / ب / ج / د أو «أقصى / مقبول / جزئي / أدنى») فيُعتمد للمؤشر المعروض وينتقل آلياً للمؤشر التالي عبر كل المواد. قل «عدّل المؤشر …» للقفز إلى أي مؤشر، و«حفظ» للإنهاء والحفظ — وإن بقيت مؤشرات بلا تقدير نُبّهت إليها قبل الحفظ. يحتاج متصفح كروم واتصالاً بالإنترنت؛ والملء اليدوي أعلاه يعمل دائماً.</p>
+    <div id="y1-voice-panel" class="hidden-i mb-3"></div>
     <div id="y1-indicators"><p class="muted text-sm">اختر تلميذاً لبدء ملء مؤشراته.</p></div>
   </div>
 
@@ -2281,6 +2342,7 @@ function switchTab(tab){
   if(tab==='bulk') renderBulkRows();
   if(tab==='contests') renderContests();
   if(tab==='presentations') renderPresentations();
+  if(tab==='reportbank' && typeof rbRender === 'function') rbRender();
   window.scrollTo({top:0, behavior:'smooth'});
 }
 
@@ -10045,8 +10107,9 @@ let y1Sel = new Set();
 let y1Uid = 0;
 function y1(){
   if(!state.y1 || typeof state.y1 !== 'object')
-    state.y1 = { groups:[{id:'g1', name:'فوج 1'}], pupils:[], marks:{}, abs:{}, teachers:{ar:'', pe:''}, term:'الفصل الأول', groupId:'g1', pupilId:'' };
+    state.y1 = { groups:[{id:'g1', name:'فوج 1'}], pupils:[], marks:{}, abs:{}, teachers:{ar:'', pe:''}, term:'الفصل الأول', groupId:'g1', pupilId:'', year:'2026/2027' };
   const s = state.y1;
+  if(!s.year) s.year = '2026/2027';
   if(!Array.isArray(s.groups) || !s.groups.length) s.groups = [{id:'g1', name:'فوج 1'}];
   if(!Array.isArray(s.pupils)) s.pupils = [];
   if(!s.marks) s.marks = {}; if(!s.abs) s.abs = {}; if(!s.teachers) s.teachers = {ar:'', pe:''};
@@ -10055,7 +10118,7 @@ function y1(){
   return s;
 }
 function y1GroupName(id){ const g = y1().groups.find(x=> x.id === id); return g ? g.name : ''; }
-function y1PupilsOf(groupId){ return y1().pupils.filter(p=> p.groupId === groupId); }
+function y1PupilsOf(groupId){ const s = y1(); return s.pupils.filter(p=> p.groupId === groupId && (p.schoolYear || '2026/2027') === (s.year || '2026/2027')); }
 function y1Mark(pupilId, term, subject){
   const s = y1();
   if(!s.marks[pupilId]) s.marks[pupilId] = {};
@@ -10087,6 +10150,8 @@ function y1Render(){
   const opts = s.groups.map(g=> '<option value="' + g.id + '"' + (g.id === s.groupId ? ' selected' : '') + '>' + escapeHtml(g.name) + '</option>').join('');
   gSel.innerHTML = opts; fSel.innerHTML = opts;
   tSel.value = s.term;
+  const yrSel = $('#y1-year');
+  if(yrSel && typeof rbYearsList === 'function') yrSel.innerHTML = rbYearsList().map(y=> '<option value="' + escapeHtml(y) + '"' + (y === s.year ? ' selected' : '') + '>' + escapeHtml(y) + '</option>').join('');
   const pupils = y1PupilsOf(s.groupId);
   if(!pupils.some(p=> p.id === s.pupilId)) s.pupilId = pupils.length ? pupils[0].id : '';
   pSel.innerHTML = pupils.length ? pupils.map(p=> '<option value="' + p.id + '"' + (p.id === s.pupilId ? ' selected' : '') + '>' + escapeHtml(p.last + ' ' + p.first) + '</option>').join('') : '<option value="">— لا تلاميذ في هذا الفوج —</option>';
@@ -10208,7 +10273,7 @@ function y1ImportExcel(file){
           sid: cols.sid >= 0 ? String(row[cols.sid] == null ? '' : row[cols.sid]).trim() : '',
           birth: cols.birth >= 0 ? cellDate(row[cols.birth]) : '',
           bplace: cols.bplace >= 0 ? String(row[cols.bplace] == null ? '' : row[cols.bplace]).trim() : '',
-          groupId: g.id });
+          groupId: g.id, schoolYear: s.year || '2026/2027' });
         added++;
       }
       markDirty(); y1Render();
@@ -10636,7 +10701,7 @@ document.addEventListener('DOMContentLoaded', ()=>{
       const last = $('#y1-f-last').value.trim(), first = $('#y1-f-first').value.trim();
       if(!last || !first) return toast('أدخل لقب التلميذ واسمه على الأقل.', {error:true});
       const s = y1();
-      const p = { id:'y' + Date.now().toString(36) + (y1Uid++), last, first, sid: $('#y1-f-sid').value.trim(), birth: $('#y1-f-birth').value || '', bplace: $('#y1-f-bplace').value.trim(), groupId: $('#y1-f-group').value || s.groupId };
+      const p = { id:'y' + Date.now().toString(36) + (y1Uid++), last, first, sid: $('#y1-f-sid').value.trim(), birth: $('#y1-f-birth').value || '', bplace: $('#y1-f-bplace').value.trim(), groupId: $('#y1-f-group').value || s.groupId, schoolYear: s.year || '2026/2027' };
       s.pupils.push(p); s.groupId = p.groupId; s.pupilId = p.id; markDirty(); y1Render();
       toast('أُضيف التلميذ «' + last + ' ' + first + '».');
     };
@@ -10755,5 +10820,521 @@ document.addEventListener('DOMContentLoaded', ()=>{
 });
 </script>
 
+<script>
+/* ================= v7: بنك الكشوف الفصلية (مستوى ← سنة دراسية ← فصل) + البحث الصوتي + الملء الصوتي للمؤشرات ================= */
+/* تطبيع عربي للمطابقة: إزالة التشكيل والتطويل، توحيد الألف والياء والتاء المربوطة */
+function normArText(s){
+  return String(s == null ? '' : s)
+    .replace(/[ً-ٰٟ]/g, '')
+    .replace(/ـ/g, '')
+    .replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي')
+    .replace(/\s+/g, ' ').trim();
+}
+/* السنوات الدراسية المحفوظة + إضافة سنوات مستقبلية */
+function schoolYears(){
+  if(!Array.isArray(state.schoolYears) || !state.schoolYears.length) state.schoolYears = ['2026/2027'];
+  return state.schoolYears;
+}
+function rbYearsList(){
+  const set = new Set(schoolYears());
+  try{ rcCohorts().forEach(c=>{ if(c.year) set.add(c.year); }); }catch(e){}
+  try{ y1().pupils.forEach(p=> set.add(p.schoolYear || '2026/2027')); set.add(y1().year || '2026/2027'); }catch(e){}
+  return [...set];
+}
+/* مطابقة تلاميذ: الرقم التعريفي أولاً (تطابق تام بالأرقام)، ثم الاسم (احتواء بعد التطبيع) */
+function matchPupils(cands, query){
+  const qDigits = normalizeDigits(query).replace(/\D/g, '');
+  const q = normArText(normalizeDigits(query));
+  if(qDigits.length >= 4){
+    const bySid = cands.filter(c=> normalizeDigits(c.sid || '').replace(/\D/g, '') === qDigits);
+    if(bySid.length) return bySid;
+    const bySidPart = cands.filter(c=> normalizeDigits(c.sid || '').replace(/\D/g, '').includes(qDigits));
+    if(bySidPart.length) return bySidPart;
+  }
+  if(!q) return [];
+  const toks = q.split(' ').filter(Boolean);
+  return cands.filter(c=>{
+    const n = normArText(c.name || '');
+    return n.includes(q) || toks.every(t=> n.includes(t));
+  });
+}
+/* نطق عربي آمن: لا ينطق أبداً بصوت غير عربي (إن غاب الصوت العربي يبقى التأكيد مرئياً فقط) */
+function speakAr(text){
+  try{
+    if(!('speechSynthesis' in window)) return;
+    const vs = speechSynthesis.getVoices().filter(v=> /^ar/i.test(v.lang || ''));
+    if(!vs.length) return;
+    const u = new SpeechSynthesisUtterance(text);
+    u.voice = vs[0]; u.lang = vs[0].lang; u.rate = 1.05;
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
+  }catch(e){}
+}
+if('speechSynthesis' in window){ try{ speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = ()=>{ try{ speechSynthesis.getVoices(); }catch(e){} }; }catch(e){} }
+
+/* ---------- حالة البنك ---------- */
+const RB_LEVELS = ['السنة الأولى','السنة الثانية','السنة الثالثة','السنة الرابعة','السنة الخامسة'];
+const RB_TERMS = ['الفصل الأول','الفصل الثاني','الفصل الثالث'];
+let rbState = { level:'السنة الأولى', term:'الفصل الأول', year:'2026/2027', query:'' };
+
+function y1HasAnyMark(pid, term){
+  const pm = ((y1().marks || {})[pid] || {})[term] || {};
+  return Object.values(pm).some(m=> m && m.ind && Object.values(m.ind).some(Boolean));
+}
+function rbEntries(){
+  const { level, term, year } = rbState;
+  if(level === 'السنة الأولى'){
+    return y1().pupils.filter(p=> (p.schoolYear || '2026/2027') === year).map(p=> ({
+      kind:'y1', id:p.id, name:((p.last || '') + ' ' + (p.first || '')).trim(), sid:p.sid || '',
+      group:y1GroupName(p.groupId), saved:y1HasAnyMark(p.id, term), pupil:p
+    }));
+  }
+  const out = [];
+  rcCohorts().filter(c=> c.level === level && c.year === year).forEach(c=>{
+    const snap = rcBank()[rcBankKey(term, c.key)];
+    const snapMap = new Map(((snap && snap.items) || []).map(it=> [String(it.rowId), it]));
+    const seen = new Set();
+    (state.dig.rows || []).filter(r=> digRowInCohort(r, c.key)).forEach(row=>{
+      seen.add(String(row.id));
+      out.push({ kind:'rc', id:row.id, name:row.name || '', sid:row.sid || '', group:c.group, cohort:c, saved:snapMap.has(String(row.id)), row });
+    });
+    snapMap.forEach((it, rid)=>{
+      if(!seen.has(rid)) out.push({ kind:'rc', id:it.rowId, name:(it.row && it.row.name) || '', sid:(it.row && it.row.sid) || '', group:c.group, cohort:c, saved:true, row:it.row });
+    });
+  });
+  return out;
+}
+function rbRender(){
+  const lv = $('#rb-levels'), tm = $('#rb-terms'), yr = $('#rb-year');
+  if(!lv || !tm || !yr) return;
+  const years = rbYearsList();
+  if(!years.includes(rbState.year)) rbState.year = years.includes('2026/2027') ? '2026/2027' : years[0];
+  lv.innerHTML = RB_LEVELS.map(l=> '<button type="button" class="rb-tab' + (rbState.level === l ? ' active' : '') + '" data-rb-level="' + l + '">' + l + '</button>').join('');
+  tm.innerHTML = RB_TERMS.map(t=> '<button type="button" class="rb-tab' + (rbState.term === t ? ' active' : '') + '" data-rb-term="' + t + '">' + t + '</button>').join('');
+  yr.innerHTML = years.map(y=> '<option value="' + escapeHtml(y) + '"' + (y === rbState.year ? ' selected' : '') + '>' + escapeHtml(y) + '</option>').join('');
+  const note = $('#rb-voice-note');
+  if(note) note.textContent = DIG_VOICE_SUPPORTED ? '' : 'البحث الصوتي غير متاح في هذه النسخة — استعمل متصفح كروم على الهاتف؛ البحث الكتابي يعمل كالمعتاد.';
+  rbRenderList();
+}
+function rbRenderList(){
+  const box = $('#rb-list'), st = $('#rb-status'); if(!box) return;
+  const all = rbEntries();
+  const q = rbState.query || '';
+  const shown = q ? matchPupils(all, q) : all;
+  const savedCount = all.filter(e=> e.saved).length;
+  let when = '';
+  if(rbState.level !== 'السنة الأولى'){
+    rcCohorts().filter(c=> c.level === rbState.level && c.year === rbState.year).forEach(c=>{
+      const snap = rcBank()[rcBankKey(rbState.term, c.key)];
+      if(snap && snap.builtAt && snap.builtAt > when) when = snap.builtAt;
+    });
+  }
+  if(st) st.innerHTML = 'المعروض: <b>' + shown.length + '</b> من <b>' + all.length + '</b> تلميذاً — ' + escapeHtml(rbState.level) + ' — ' + escapeHtml(rbState.year) + ' — ' + escapeHtml(rbState.term) +
+    ' — الكشوف المحفوظة: <b>' + savedCount + '</b>' + (when ? ' — آخر حفظ: <b>' + escapeHtml(fmtDateAr(when.slice(0, 10))) + '</b>' : '');
+  if(!all.length){ box.innerHTML = '<p class="muted text-sm p-2">لا تلاميذ لهذا المستوى في هذه السنة الدراسية بعد — أضفهم من ' + (rbState.level === 'السنة الأولى' ? 'قسم «السنة الأولى»' : 'قسم «رقمنة النقاط»') + ' وستظهر كشوفهم هنا.</p>'; return; }
+  if(!shown.length){ box.innerHTML = '<p class="muted text-sm p-2">لا نتائج مطابقة للبحث «' + escapeHtml(q) + '» — جرّب الرقم التعريفي كاملاً أو جزءاً من الاسم.</p>'; return; }
+  box.innerHTML = shown.map((e, i)=>{
+    const key = e.kind + ':' + e.id;
+    return '<div class="rb-row">' +
+      '<span class="rb-name">' + (i + 1) + '. ' + escapeHtml(e.name || '—') + '</span>' +
+      '<span class="muted text-sm" dir="ltr">' + escapeHtml(e.sid || 'بدون رقم تعريفي') + '</span>' +
+      '<span class="muted text-sm">' + escapeHtml(e.group || '') + '</span>' +
+      '<span class="rb-badge ' + (e.saved ? 'ok' : 'todo') + '">' + (e.saved ? 'الكشف محفوظ' : 'غير منجز') + '</span>' +
+      '<span class="flex gap-2 flex-wrap">' +
+      (e.kind === 'rc' && !e.saved ? '<button type="button" class="btn btn-brand" data-rb-act="build" data-rb-key="' + escapeHtml(key) + '" style="min-height:40px;">أنجز كشفه</button>' : '') +
+      '<button type="button" class="btn btn-soft" data-rb-act="edit" data-rb-key="' + escapeHtml(key) + '" style="min-height:40px;">✏️ تعديل ملفه وتحديث</button>' +
+      '<button type="button" class="btn btn-ghost" data-rb-act="print" data-rb-key="' + escapeHtml(key) + '" style="min-height:40px;">🖨️ طباعة الكشف</button>' +
+      '<button type="button" class="btn btn-danger" data-rb-act="del" data-rb-key="' + escapeHtml(key) + '" style="min-height:40px;">🗑️ حذف ملفه</button>' +
+      '</span></div>';
+  }).join('');
+  rbShown = shown;
+}
+let rbShown = [];
+function rbFindEntry(key){
+  const i = String(key).indexOf(':');
+  const kind = String(key).slice(0, i), id = String(key).slice(i + 1);
+  return rbShown.find(e=> e.kind === kind && String(e.id) === String(id)) || rbEntries().find(e=> e.kind === kind && String(e.id) === String(id));
+}
+function rbAfterModal(fn){
+  let n = 0;
+  const iv = setInterval(()=>{
+    n++;
+    const root = $('#modal-root');
+    if(n > 120 || !root || !root.children.length){ clearInterval(iv); fn(); }
+  }, 300);
+}
+/* تجهيز rcBuilt من البنك (لقطة محفوظة أو بناء من الرقمنة) دون مساس بالرقمنة */
+function rbSetupBuilt(entry){
+  const c = entry.cohort, term = rbState.term;
+  const snap = rcBank()[rcBankKey(term, c.key)];
+  let items = [];
+  if(snap && Array.isArray(snap.items)) items = snap.items.map(s2=>{
+    const live = (state.dig.rows || []).find(r=> String(r.id) === String(s2.rowId));
+    return { row: live || s2.row, data: s2.data };
+  });
+  if(!items.some(it=> String(it.row.id) === String(entry.id))) items.push({ row: entry.row, data: rcPupilTermData(entry.row, c.key, term) });
+  rcBuilt = { term, cohort: c, items };
+  return items.find(it=> String(it.row.id) === String(entry.id));
+}
+function rbRcBuildOne(entry){
+  rbSetupBuilt(entry); rcSaveBank(); rbRender();
+  toast('أُنجز كشف «' + (entry.name || '') + '» وحُفظ في بنك الكشوف الفصلية.');
+}
+function rbRcEdit(entry){
+  rbSetupBuilt(entry);
+  rcEditPupil(entry.id);
+  rbAfterModal(()=> rbRender());
+}
+function rbRcDelete(entry){
+  rbSetupBuilt(entry);
+  rcDeletePupil(entry.id);
+  rbAfterModal(()=> rbRender());
+}
+function rbRcPrint(entry){
+  const it = rbSetupBuilt(entry);
+  rcSaveBank();
+  rbRender();
+  if(it) rcPrintItems([it]);
+}
+function rbY1Open(entry){
+  const s = y1();
+  s.year = rbState.year; s.term = rbState.term; s.groupId = entry.pupil.groupId; s.pupilId = entry.pupil.id;
+  markDirty();
+  switchTab('year1');
+  setTimeout(()=>{ y1Render(); const ind = $('#y1-indicators'); if(ind) ind.scrollIntoView({behavior:'smooth', block:'start'}); }, 80);
+  toast('فُتح ملف «' + entry.name + '» في قسم السنة الأولى — عدّل مؤشراته وسيُحدَّث كشفه في البنك آلياً.');
+}
+function rbY1Print(entry){
+  const s = y1();
+  s.year = rbState.year; s.term = rbState.term;
+  y1Print([entry.pupil]);
+}
+async function rbY1Delete(entry){
+  if(!await confirmAction('حذف ملف التلميذ من البنك', entry.name + ' — ' + rbState.term + ' — تُحذف تقديرات هذا الفصل وغياباته فقط', 'حذف الملف')) return;
+  if(!await confirmAction('تأكيد أخير', 'حذف تقديرات هذا الفصل نهائياً؟ هوية التلميذ وفصوله الأخرى تبقى كما هي.', 'نعم، احذف نهائياً')) return;
+  const s = y1();
+  if(s.marks[entry.id]) delete s.marks[entry.id][rbState.term];
+  delete s.abs[entry.id + '|' + rbState.term];
+  markDirty(); rbRender();
+  toast('حُذف ملف التلميذ من بنك الكشوف لهذا الفصل — هويته وباقي فصوله لم تُمسّ.');
+}
+async function rbDeleteAll(){
+  const { level, term, year } = rbState;
+  if(level === 'السنة الأولى'){
+    if(!await confirmAction('حذف كشوف هذا المستوى والفصل', 'السنة الأولى — ' + year + ' — ' + term + ' — تقديرات كل التلاميذ في هذا الفصل', 'حذف الكشوف')) return;
+    const s = y1();
+    s.pupils.filter(p=> (p.schoolYear || '2026/2027') === year).forEach(p=>{ if(s.marks[p.id]) delete s.marks[p.id][term]; delete s.abs[p.id + '|' + term]; });
+    markDirty(); rbRender(); toast('حُذفت تقديرات هذا الفصل من البنك.'); return;
+  }
+  const cohorts = rcCohorts().filter(c=> c.level === level && c.year === year);
+  const keys = cohorts.map(c=> rcBankKey(term, c.key)).filter(k=> rcBank()[k]);
+  if(!keys.length) return toast('لا كشوف محفوظة لهذا المستوى والفصل في البنك.', {error:true});
+  if(!await confirmAction('حذف كشوف هذا المستوى والفصل', level + ' — ' + year + ' — ' + term + ' — كل الكشوف المحفوظة (' + keys.length + ' فوج)', 'حذف الكشوف')) return;
+  keys.forEach(k=> delete rcBank()[k]);
+  markDirty(); rbRender(); toast('حُذفت كشوف هذا المستوى والفصل من البنك — الرقمنة لم تُمسّ.');
+}
+function rbAddYear(){
+  const bg = openModal(
+    '<div class="font-extrabold text-lg mb-2">إضافة سنة دراسية جديدة</div>' +
+    '<p class="text-sm muted mb-3">تُنشأ سنة مستقبلية فارغة تظهر في محدد السنوات في البنك وقسم السنة الأولى — مثال: 2027/2028</p>' +
+    '<div class="mb-3"><label class="lbl" for="rb-ny">السنة الدراسية</label><input class="inp" id="rb-ny" dir="ltr" placeholder="2027/2028"></div>' +
+    '<div class="flex gap-2 flex-wrap"><button class="btn btn-brand" id="rb-ny-ok" style="min-height:44px;">إضافة السنة</button><button class="btn btn-ghost" id="rb-ny-no" style="min-height:44px;">إلغاء</button></div>'
+  );
+  $('#rb-ny-no', bg).onclick = ()=> closeModal();
+  $('#rb-ny-ok', bg).onclick = ()=>{
+    const v = normalizeDigits($('#rb-ny', bg).value).replace(/\s/g, '');
+    if(!/^\d{4}\/\d{4}$/.test(v)) return toast('صيغة غير صحيحة — اكتب السنة هكذا: 2027/2028', {error:true});
+    if(schoolYears().includes(v)) return toast('هذه السنة موجودة في القائمة من قبل.', {error:true});
+    schoolYears().push(v); rbState.year = v; markDirty(); closeModal(); rbRender();
+    toast('أُضيفت السنة الدراسية ' + v + ' — فارغة وجاهزة لكشوفها.');
+  };
+}
+
+/* ---------- البحث الصوتي عن تلميذ (مشترك: البنك + السنة الأولى) ---------- */
+const VOICE_ORDINALS = { 'الاول':1, 'الأول':1, 'الثاني':2, 'الثالث':3, 'الرابع':4, 'الخامس':5, 'السادس':6, 'السابع':7, 'الثامن':8, 'التاسع':9, 'العاشر':10, 'واحد':1, 'اثنان':2, 'اثنين':2, 'ثلاثة':3, 'ثلاث':3, 'اربعة':4, 'خمسة':5, 'ستة':6, 'سبعة':7, 'ثمانية':8, 'تسعة':9, 'عشرة':10 };
+function voicePickShowList(matches, onPick){
+  let done = false;
+  const bg = openModal(
+    '<div class="font-extrabold text-lg mb-2">وجدت ' + matches.length + ' تلاميذ مطابقين</div>' +
+    '<p class="text-sm muted mb-3">انقر التلميذ المقصود، أو انطق ترتيبه: «الأول»، «الثاني»…</p>' +
+    '<div class="grid gap-2 mb-3">' + matches.map((m, i)=> '<button type="button" class="btn btn-soft" data-vpick="' + i + '" style="min-height:48px;text-align:right;">' + (i + 1) + '. ' + escapeHtml(m.name || '—') + ' <span class="muted" dir="ltr">' + escapeHtml(m.sid || '') + '</span></button>').join('') + '</div>' +
+    '<button type="button" class="btn btn-ghost" id="vpick-cancel" style="min-height:44px;">إلغاء</button>'
+  );
+  const finish = m=>{ if(done) return; done = true; closeModal(); onPick(m); };
+  $$('[data-vpick]', bg).forEach(b=> b.onclick = ()=> finish(matches[+b.dataset.vpick]));
+  $('#vpick-cancel', bg).onclick = ()=>{ done = true; closeModal(); };
+  const rec = digVoiceListen({ onFinal: txt=>{
+    const t = normArText(normalizeDigits(txt));
+    let n = null;
+    const dm = t.match(/\d+/); if(dm) n = parseInt(dm[0], 10);
+    if(n === null) for(const w of t.split(' ')) if(VOICE_ORDINALS[w] != null){ n = VOICE_ORDINALS[w]; break; }
+    if(n !== null && matches[n - 1]) finish(matches[n - 1]);
+  }, onError: ()=>{} });
+  if(!rec) return;
+  const iv = setInterval(()=>{ if(done || !document.body.contains(bg)){ clearInterval(iv); try{ rec.stop(); }catch(e){} } }, 400);
+}
+function voiceSearchPupils(cands, onPick, btn){
+  if(!DIG_VOICE_SUPPORTED){ toast('البحث الصوتي غير متاح في هذه النسخة — استعمل متصفح كروم على الهاتف أو نسخة المتصفح من المنصة؛ البحث الكتابي يعمل كالمعتاد.', {error:true, ms:9000}); return; }
+  if(btn) btn.classList.add('mic-on');
+  toast('🎙️ انطق اسم التلميذ ولقبه أو رقمه التعريفي…');
+  digVoiceListen({
+    onFinal: txt=>{
+      if(btn) btn.classList.remove('mic-on');
+      const matches = matchPupils(cands, txt);
+      if(!matches.length) return toast('لم أجد تلميذاً مطابقاً لما سمعته: «' + txt + '» — أعد النطق بوضوح أو اكتب الاسم.', {error:true, ms:8000});
+      if(matches.length === 1) onPick(matches[0]);
+      else voicePickShowList(matches, onPick);
+    },
+    onError: e=>{ if(btn) btn.classList.remove('mic-on'); digVoiceErrToast(e); },
+    onEnd: ()=>{ if(btn) btn.classList.remove('mic-on'); }
+  });
+}
+
+/* ---------- السنة الأولى: استدعاء تلميذ بالبحث ---------- */
+function y1SelectPupil(p){
+  const s = y1();
+  s.groupId = p.groupId; s.pupilId = p.id; markDirty(); y1Render();
+  toast('استُدعي التلميذ «' + ((p.last || '') + ' ' + (p.first || '')).trim() + '» — كشفه ومؤشراته أدناه.');
+  const ind = $('#y1-indicators'); if(ind) ind.scrollIntoView({behavior:'smooth', block:'start'});
+}
+function y1SearchGo(){
+  const inp = $('#y1-search'); if(!inp) return;
+  const q = inp.value.trim(); if(!q) return toast('اكتب الاسم أو الرقم التعريفي أولاً.', {error:true});
+  const s = y1();
+  const cands = s.pupils.filter(p=> (p.schoolYear || '2026/2027') === (s.year || '2026/2027')).map(p=> ({ id:p.id, name:((p.last || '') + ' ' + (p.first || '')).trim(), sid:p.sid || '', pupil:p }));
+  const matches = matchPupils(cands, q);
+  if(!matches.length) return toast('لا تلميذ مطابق في هذه السنة الدراسية.', {error:true});
+  if(matches.length === 1) y1SelectPupil(matches[0].pupil);
+  else voicePickShowList(matches, m=> y1SelectPupil(m.pupil));
+}
+
+/* ---------- تنبيه المؤشرات المنسية + حفظ كشف السنة الأولى ---------- */
+function y1Missing(pupilId, term){
+  const out = [];
+  const pm = ((y1().marks || {})[pupilId] || {})[term] || {};
+  Y1_SUBJECTS.forEach(sub=>{
+    const c = y1Comp(term, sub); const m = pm[sub];
+    c.ind.forEach((txt, i)=>{ if(!m || !(m.ind || {})[i]) out.push({ sub, idx:i, txt }); });
+  });
+  return out;
+}
+function y1DoSave(){
+  markDirty();
+  const ok = saveState();
+  const s = y1(); const cur = s.pupils.find(p=> p.id === s.pupilId);
+  toast(ok ? 'حُفظ كشف «' + (cur ? ((cur.last || '') + ' ' + (cur.first || '')).trim() : '') + '» — ' + s.term + ' — نهائياً على هذا الجهاز.' : 'تعذّر الحفظ — تحقق من مساحة التخزين.', {error:!ok});
+}
+function y1SaveWithCheck(){
+  const s = y1(); const cur = s.pupils.find(p=> p.id === s.pupilId);
+  if(!cur) return toast('اختر تلميذاً أولاً.', {error:true});
+  const miss = y1Missing(cur.id, s.term);
+  if(!miss.length){ y1DoSave(); return; }
+  const shown = miss.slice(0, 12);
+  const bg = openModal(
+    '<div class="font-extrabold text-lg mb-2">⚠️ مؤشرات لم تُقدَّر بعد (' + miss.length + ')</div>' +
+    '<p class="text-sm mb-2">قبل حفظ كشف «' + escapeHtml(((cur.last || '') + ' ' + (cur.first || '')).trim()) + '» — ' + escapeHtml(s.term) + ' — بقيت هذه المؤشرات بلا تقدير:</p>' +
+    '<div class="surface2 rounded-lg p-3 mb-3 text-sm" style="max-height:240px;overflow:auto;">' + shown.map(m=> '<div>• <b>' + escapeHtml(m.sub) + '</b> — المؤشر ' + (m.idx + 1) + ': ' + escapeHtml(m.txt) + '</div>').join('') + (miss.length > shown.length ? '<div class="muted">… و' + (miss.length - shown.length) + ' مؤشرات أخرى.</div>' : '') + '</div>' +
+    '<div class="flex gap-2 flex-wrap">' +
+    (DIG_VOICE_SUPPORTED ? '<button class="btn btn-brand" id="ym-voice" style="min-height:44px;">🎙️ أكملها صوتيًا</button>' : '') +
+    '<button class="btn btn-soft" id="ym-save" style="min-height:44px;">احفظ كما هو</button>' +
+    '<button class="btn btn-ghost" id="ym-cancel" style="min-height:44px;">إلغاء</button></div>'
+  );
+  $('#ym-cancel', bg).onclick = ()=> closeModal();
+  $('#ym-save', bg).onclick = ()=>{ closeModal(); y1DoSave(); };
+  const vb = $('#ym-voice', bg); if(vb) vb.onclick = ()=>{ closeModal(); vfStart(); };
+}
+
+/* ---------- الملء الصوتي الموجَّه لمؤشرات السنة الأولى ---------- */
+let vf = null;
+let vfSessionSeq = 0;
+function vfFlatList(pupilId, term){
+  const out = [];
+  Y1_SUBJECTS.forEach(sub=> y1Comp(term, sub).ind.forEach((txt, i)=> out.push({ sub, idx:i, txt })));
+  return out;
+}
+function vfParseLevel(t){
+  /* الكلمات بصيغتها بعد التطبيع (normArText): أقصى←اقصي، جزئي←جزيي، أدنى←ادني */
+  const words = [['اقصي','أ'],['مقبول','ب'],['جزيي','ج'],['ادني','د'],['الف','أ'],['جيم','ج'],['دال','د'],['باء','ب']];
+  for(const [w, l] of words) if(new RegExp('(^|\\s)' + w + '(\\s|$)').test(t)) return l;
+  const toks = t.split(/\s+/);
+  if(toks.includes('ا')) return 'أ';
+  if(toks.includes('ب')) return 'ب';
+  if(toks.includes('ج')) return 'ج';
+  if(toks.includes('د')) return 'د';
+  return '';
+}
+function vfFindIndicator(phrase){
+  const stop = ['عدل','المؤشر','مؤشر','الى','إلى','رقم','انطق','قل'];
+  const toks = normArText(phrase).split(/\s+/).filter(w=> w.length > 1 && !stop.includes(w) && !vfParseLevel(w));
+  let best = -1, bestScore = 0;
+  vf.flat.forEach((f, i)=>{
+    const it = normArText(f.txt); let sc = 0;
+    toks.forEach(w=>{ if(it.includes(w)) sc += w.length; });
+    if(sc > bestScore){ bestScore = sc; best = i; }
+  });
+  if(bestScore >= 3) return best;
+  const dm = normArText(normalizeDigits(phrase)).match(/\d+/);
+  if(dm){ const n = parseInt(dm[0], 10); if(n >= 1 && n <= vf.flat.length) return n - 1; }
+  return -1;
+}
+function vfStart(){
+  if(!DIG_VOICE_SUPPORTED) return toast('الملء الصوتي غير متاح في هذه النسخة — استعمل متصفح كروم على الهاتف أو نسخة المتصفح من المنصة؛ الملء اليدوي بالنقر يعمل كالمعتاد.', {error:true, ms:9000});
+  const s = y1(); const cur = s.pupils.find(p=> p.id === s.pupilId);
+  if(!cur) return toast('اختر تلميذاً أولاً ثم ابدأ الملء الصوتي.', {error:true});
+  vfStop(true);
+  const flat = vfFlatList(cur.id, s.term);
+  if(!flat.length) return toast('لا مؤشرات في هذا الفصل.', {error:true});
+  const pm = ((s.marks || {})[cur.id] || {})[s.term] || {};
+  let start = flat.findIndex(f=>{ const m = pm[f.sub]; return !m || !(m.ind || {})[f.idx]; });
+  if(start < 0) start = 0;
+  vf = { pupilId: cur.id, pupilName: ((cur.last || '') + ' ' + (cur.first || '')).trim(), term: s.term, flat, pos: start, active: true, editing: false, rec: null, heard: '', netErrShown: false, session: ++vfSessionSeq };
+  vfRenderPanel();
+  vfListen();
+  speakAr('ابدأ: انطق تقدير المؤشر الأول');
+  toast('🎙️ بدأ الملء الصوتي — انطق حرف التقدير لكل مؤشر، وسينتقل آلياً للتالي.');
+}
+function vfListen(){
+  if(!vf || !vf.active) return;
+  const sess = vf.session;
+  const alive = ()=> !!(vf && vf.active && vf.session === sess);
+  vf.rec = digVoiceListen({
+    continuous: true,
+    onInterim: txt=>{ if(alive()){ vf.heard = txt; const h = $('#vf-heard'); if(h) h.textContent = 'أسمع: ' + txt; } },
+    onFinal: txt=>{ if(alive()) vfHandle(txt); },
+    onError: e=>{
+      if(!alive()) return;
+      if(e === 'not-allowed'){ vfStop(true); digVoiceErrToast(e); }
+      else if(e === 'network' && !vf.netErrShown){ vf.netErrShown = true; toast('انقطع الاتصال — التعرف الصوتي يحتاج إنترنت. أعد المحاولة عند عودته، أو أكمل يدوياً.', {error:true}); }
+    },
+    onEnd: ()=>{ if(alive()) setTimeout(()=>{ if(alive()) vfListen(); }, 350); }
+  });
+  if(!vf.rec){ vf.active = false; toast('تعذّر تشغيل الميكروفون.', {error:true}); }
+}
+function vfStop(silent){
+  if(vf){ vf.active = false; if(vf.rec){ try{ vf.rec.stop(); }catch(e){} } }
+  if(!silent){ const p = $('#y1-voice-panel'); if(p){ p.classList.add('hidden-i'); p.innerHTML = ''; } }
+  if(!silent) vf = null;
+}
+function vfRenderPanel(){
+  const p = $('#y1-voice-panel'); if(!p || !vf) return;
+  p.classList.remove('hidden-i');
+  const cur = vf.flat[vf.pos];
+  const s = y1(); const m = ((s.marks[vf.pupilId] || {})[vf.term] || {})[cur.sub] || {};
+  const curLvl = (m.ind || {})[cur.idx] || '';
+  const doneCount = vf.flat.filter(f=>{ const mm = ((s.marks[vf.pupilId] || {})[vf.term] || {})[f.sub] || {}; return (mm.ind || {})[f.idx]; }).length;
+  p.innerHTML = '<div class="vf-panel">' +
+    '<div class="flex items-center gap-2 flex-wrap mb-2"><b>🎙️ الملء الصوتي — ' + escapeHtml(vf.pupilName) + ' — ' + escapeHtml(vf.term) + '</b>' +
+    '<span class="chip">المؤشر ' + (vf.pos + 1) + ' من ' + vf.flat.length + ' — قُدّر ' + doneCount + '</span>' +
+    '<span class="chip" style="background:var(--c-danger);color:#fff;">● يستمع الآن</span></div>' +
+    '<div class="vf-cur">' + escapeHtml(cur.sub) + ' — المؤشر ' + (cur.idx + 1) + ': ' + escapeHtml(cur.txt) + (curLvl ? ' <span class="lvl-' + ({'أ':'A','ب':'B','ج':'C','د':'D'}[curLvl]) + '">(المعتمد الآن: ' + curLvl + ' — ' + Y1_LEVEL_NAMES[curLvl] + ')</span>' : '') + '</div>' +
+    '<div class="vf-heard" id="vf-heard">' + (vf.heard ? 'سُمع: ' + escapeHtml(vf.heard) : 'انطق حرف التقدير: أ / ب / ج / د — أو «أقصى / مقبول / جزئي / أدنى»') + '</div>' +
+    '<div class="flex gap-2 flex-wrap mt-2">' +
+    '<button type="button" class="btn btn-ghost" id="vf-prev" style="min-height:44px;">→ السابق</button>' +
+    '<button type="button" class="btn btn-ghost" id="vf-next" style="min-height:44px;">التالي ←</button>' +
+    '<button type="button" class="btn btn-brand" id="vf-save" style="min-height:44px;">💾 حفظ</button>' +
+    '<button type="button" class="btn btn-danger" id="vf-stop" style="min-height:44px;">⏹ إيقاف</button></div>' +
+    '<p class="muted text-sm mt-2">أوامر إضافية: «عدّل المؤشر …» (اذكر كلمات من نص المؤشر أو رقمه) للقفز إليه في أي مادة — «حفظ» للإنهاء مع تنبيه بالمؤشرات المنسية — «إيقاف» للإنهاء دون حفظ إضافي (ما اعتُمد محفوظ آلياً).</p></div>';
+  $('#vf-prev', p).onclick = ()=>{ if(vf.pos > 0){ vf.pos--; vfRenderPanel(); } };
+  $('#vf-next', p).onclick = ()=> vfAdvance();
+  $('#vf-save', p).onclick = ()=>{ vfStop(); y1SaveWithCheck(); };
+  $('#vf-stop', p).onclick = ()=>{ vfStop(); toast('أُوقف الملء الصوتي — كل ما اعتمدته محفوظ آلياً.'); };
+}
+function vfAdvance(){
+  if(!vf) return;
+  if(vf.pos < vf.flat.length - 1){ vf.pos++; vfRenderPanel(); }
+  else vfComplete();
+}
+function vfComplete(){
+  const wasActive = vf && vf.active;
+  if(vf){ vf.active = false; if(vf.rec){ try{ vf.rec.stop(); }catch(e){} } }
+  const p = $('#y1-voice-panel');
+  if(p && vf){
+    p.classList.remove('hidden-i');
+    p.innerHTML = '<div class="vf-panel"><div class="vf-cur">✔ اكتملت جميع المؤشرات — ' + escapeHtml(vf.pupilName) + ' — ' + escapeHtml(vf.term) + '</div>' +
+      '<p class="text-sm mb-2">راجع الكشف أدناه، ثم احفظ — وإن بقي مؤشر بلا تقدير سيُنبَّهك قبل الحفظ.</p>' +
+      '<div class="flex gap-2 flex-wrap"><button type="button" class="btn btn-brand" id="vf-done-save" style="min-height:44px;">💾 حفظ الكشف</button>' +
+      '<button type="button" class="btn btn-ghost" id="vf-done-close" style="min-height:44px;">إغلاق</button></div></div>';
+    $('#vf-done-save', p).onclick = ()=>{ vfStop(); y1SaveWithCheck(); };
+    $('#vf-done-close', p).onclick = ()=> vfStop();
+  }
+  if(wasActive) speakAr('اكتملت جميع المؤشرات');
+}
+function vfApplyLevel(lvl){
+  const cur = vf.flat[vf.pos]; if(!cur) return;
+  const m = y1Mark(vf.pupilId, vf.term, cur.sub);
+  m.ind[cur.idx] = lvl;
+  if(!m.lock){ const a = y1AutoEst(m); if(a && !m.note) m.note = Y1_NOTES[a]; }
+  markDirty();
+  y1RenderIndicators(); y1RenderPreview();
+  speakAr(lvl + ' — ' + Y1_LEVEL_NAMES[lvl]);
+  if(vf.editing){ vf.editing = false; vf.heard = 'عُدّل المؤشر واعتُمد التقدير ' + lvl; vfRenderPanel(); toast('عُدّل المؤشر واعتُمد: ' + lvl + ' — ' + Y1_LEVEL_NAMES[lvl]); return; }
+  if(vf.pos < vf.flat.length - 1){ vf.pos++; vfRenderPanel(); }
+  else vfComplete();
+}
+function vfHandle(raw){
+  if(!vf || !vf.active) return;
+  const t = normArText(normalizeDigits(raw));
+  vf.heard = raw;
+  if(/(^|\s)(احفظ|حفظ)(\s|$)/.test(t) || t.includes('احفظ')){ vfStop(); y1SaveWithCheck(); return; }
+  if(t.includes('ايقاف') || t.includes('الغاء') || t.includes('توقف') || t.includes('انهاء')){ vfStop(); toast('أُوقف الملء الصوتي — كل ما اعتمدته محفوظ آلياً.'); return; }
+  if(t.includes('عدل')){
+    const lvl = vfParseLevel(t);
+    const target = vfFindIndicator(t);
+    if(target >= 0){
+      vf.pos = target;
+      if(lvl){ vf.editing = true; vfApplyLevel(lvl); }
+      else { vf.editing = true; vfRenderPanel(); speakAr('اذكر التقدير الجديد لهذا المؤشر'); toast('انتقلت إلى المؤشر المطلوب — انطق التقدير الجديد.'); }
+    } else { vfRenderPanel(); toast('لم أتعرف على المؤشر المقصود — اذكر كلمات من نصه أو رقمه.', {error:true}); }
+    return;
+  }
+  if(t.includes('التالي')){ vfAdvance(); return; }
+  if(t.includes('السابق')){ if(vf.pos > 0) vf.pos--; vfRenderPanel(); return; }
+  const lvl = vfParseLevel(t);
+  if(lvl){ vfApplyLevel(lvl); return; }
+  const h = $('#vf-heard'); if(h) h.textContent = 'سُمع: «' + raw + '» — لم أفهم الأمر؛ انطق حرف التقدير أو: التالي / السابق / عدّل المؤشر / حفظ / إيقاف.';
+}
+
+/* ---------- ربط الواجهات ---------- */
+document.addEventListener('DOMContentLoaded', ()=>{
+  try{
+    const lvBox = $('#rb-levels'); if(lvBox) lvBox.addEventListener('click', e=>{ const b = e.target.closest('[data-rb-level]'); if(b){ rbState.level = b.dataset.rbLevel; rbRender(); } });
+    const tmBox = $('#rb-terms'); if(tmBox) tmBox.addEventListener('click', e=>{ const b = e.target.closest('[data-rb-term]'); if(b){ rbState.term = b.dataset.rbTerm; rbRender(); } });
+    const yrSel = $('#rb-year'); if(yrSel) yrSel.onchange = ()=>{ rbState.year = yrSel.value; rbRenderList(); };
+    const yrAdd = $('#rb-year-add'); if(yrAdd) yrAdd.onclick = rbAddYear;
+    const search = $('#rb-search'); if(search) search.addEventListener('input', ()=>{ rbState.query = search.value.trim(); rbRenderList(); });
+    const clear = $('#rb-clear'); if(clear) clear.onclick = ()=>{ rbState.query = ''; if(search) search.value = ''; rbRenderList(); };
+    const mic = $('#rb-mic'); if(mic) mic.onclick = ()=>{
+      const cands = rbEntries();
+      if(!cands.length) return toast('لا تلاميذ في هذا المستوى والسنة بعد.', {error:true});
+      voiceSearchPupils(cands, m=>{
+        const e = rbEntries().find(x=> x.kind === m.kind && String(x.id) === String(m.id)) || m;
+        if(e.kind === 'y1') rbY1Open(e); else rbRcEdit(e);
+      }, mic);
+    };
+    const delAll = $('#rb-del-all'); if(delAll) delAll.onclick = rbDeleteAll;
+    const list = $('#rb-list');
+    if(list) list.addEventListener('click', e=>{
+      const b = e.target.closest('[data-rb-act]'); if(!b) return;
+      const entry = rbFindEntry(b.dataset.rbKey); if(!entry) return;
+      const act = b.dataset.rbAct;
+      if(act === 'build') rbRcBuildOne(entry);
+      else if(act === 'edit'){ if(entry.kind === 'y1') rbY1Open(entry); else rbRcEdit(entry); }
+      else if(act === 'print'){ if(entry.kind === 'y1') rbY1Print(entry); else rbRcPrint(entry); }
+      else if(act === 'del'){ if(entry.kind === 'y1') rbY1Delete(entry); else rbRcDelete(entry); }
+    });
+
+    const y1yr = $('#y1-year'); if(y1yr) y1yr.onchange = ()=>{ const s = y1(); s.year = y1yr.value; s.pupilId = ''; markDirty(); y1Render(); };
+    const y1go = $('#y1-search-go'); if(y1go) y1go.onclick = y1SearchGo;
+    const y1search = $('#y1-search'); if(y1search) y1search.addEventListener('keydown', e=>{ if(e.key === 'Enter'){ e.preventDefault(); y1SearchGo(); } });
+    const y1mic = $('#y1-search-mic'); if(y1mic) y1mic.onclick = ()=>{
+      const s = y1();
+      const cands = s.pupils.filter(p=> (p.schoolYear || '2026/2027') === (s.year || '2026/2027')).map(p=> ({ id:p.id, name:((p.last || '') + ' ' + (p.first || '')).trim(), sid:p.sid || '', pupil:p }));
+      if(!cands.length) return toast('لا تلاميذ في هذه السنة الدراسية بعد.', {error:true});
+      voiceSearchPupils(cands, m=> y1SelectPupil(m.pupil), y1mic);
+    };
+    const vfill = $('#y1-voice-fill'); if(vfill) vfill.onclick = vfStart;
+    const ysave = $('#y1-save-card'); if(ysave) ysave.onclick = y1SaveWithCheck;
+  }catch(err){ console.warn('v7 init', err); }
+});
+</script>
 </body>
 </html>
