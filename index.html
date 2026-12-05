@@ -378,6 +378,16 @@ html.dark .voice-pending{ background:#4a3d12 !important; }
 .vf-panel{ border:2px solid var(--c-brand); border-radius:1rem; padding:1rem; background:var(--c-surface2); }
 .vf-cur{ font-size:1.25rem; font-weight:900; line-height:2; }
 .vf-heard{ min-height:1.6em; color:var(--c-muted); font-size:.9rem; }
+/* ===== v8: طباعة الكشوف الموحّدة A4 + ربط الرقمنة بالبنك ===== */
+@media print{ .off-page{ max-width:100% !important; } }
+#cprint-area{ background:#fff; }
+.cpr-measuring{ position:absolute !important; left:-10000px !important; top:0 !important; visibility:hidden !important; }
+.cpr-measuring .off-page{ padding:1mm 0 !important; max-width:none !important; }
+.cp-panel{ border:1.5px dashed var(--c-line); border-radius:.9rem; padding:.7rem .8rem; background:var(--c-surface2); }
+.cp-toggle{ min-height:44px; padding:.4rem .9rem; border-radius:.75rem; border:1.5px solid var(--c-line); background:var(--c-surface); font-weight:800; cursor:pointer; font-family:inherit; font-size:.9rem; color:var(--c-text); }
+.cp-toggle.on{ background:var(--c-brand); color:#fff; border-color:var(--c-brand); }
+.cp-range{ flex:1; min-width:130px; accent-color:var(--c-brand); height:44px; }
+.rb-badge.stale{ background:rgba(185,28,28,.13); color:var(--c-danger); }
 </style>
 </head>
 <body>
@@ -1152,11 +1162,13 @@ html.dark .voice-pending{ background:#4a3d12 !important; }
     <div class="flex gap-2 flex-wrap mb-3">
       <button class="btn btn-brand" id="rc-build" style="min-height:44px;">⚙️ إنجاز الكشوف</button>
       <button class="btn btn-danger" id="rc-bank-del" style="min-height:44px;">🗑️ حذف كشوف هذا الفوج والفصل</button>
+      <button class="btn btn-soft" id="rc-sync" style="min-height:44px;">🔄 مزامنة مع الرقمنة</button>
       <button class="btn btn-soft" id="rc-print-one" style="min-height:44px;">🖨️ طباعة كشف المعروض</button>
       <button class="btn btn-soft" id="rc-print-sel" style="min-height:44px;">🖨️ طباعة المحددين (<span id="rc-sel-count">0</span>)</button>
       <button class="btn btn-ghost" id="rc-print-section" style="min-height:44px;">🖨️ طباعة القسم (الفوج)</button>
       <button class="btn btn-ghost" id="rc-print-all" style="min-height:44px;">🖨️ طباعة الكل</button>
     </div>
+    <div class="cp-panel-slot mb-3"></div>
     <div id="rc-status" class="muted text-sm mb-2">اختر الفترة والفوج ثم انقر «إنجاز الكشوف».</div>
     <div class="grid lg:grid-cols-3 gap-4">
       <div>
@@ -1218,8 +1230,10 @@ html.dark .voice-pending{ background:#4a3d12 !important; }
         <input class="inp" id="rb-search" placeholder="مثال: غيث أو الرقم التعريفي كاملاً"></div>
       <button class="btn btn-soft" id="rb-mic" style="min-height:44px;" title="بحث صوتي">🎙️ بحث صوتي</button>
       <button class="btn btn-ghost" id="rb-clear" style="min-height:44px;">مسح البحث</button>
+      <button class="btn btn-soft" id="rb-sync" style="min-height:44px;">🔄 مزامنة مع الرقمنة</button>
       <button class="btn btn-danger mr-auto" id="rb-del-all" style="min-height:44px;">🗑️ حذف كشوف هذا المستوى والفصل</button>
     </div>
+    <div class="cp-panel-slot mb-3"></div>
     <p class="muted text-sm mb-3" id="rb-voice-note"></p>
     <div id="rb-status" class="muted text-sm mb-2"></div>
     <div id="rb-list" class="grid gap-2"></div>
@@ -1280,6 +1294,7 @@ html.dark .voice-pending{ background:#4a3d12 !important; }
     </div>
     <div class="flex gap-2 flex-wrap mb-3">
       <button class="btn btn-brand" id="y1-voice-fill" style="min-height:44px;">🎙️ الملء الصوتي للمؤشرات (اختياري)</button>
+      <button class="btn btn-ghost" id="y1-mic-test" style="min-height:44px;">🎙️ اختبر الميكروفون</button>
       <button class="btn btn-soft" id="y1-save-card" style="min-height:44px;">💾 حفظ الكشف</button>
     </div>
     <p class="muted text-sm mb-3">الملء الصوتي اختياري ويعمل من ميكروفون الهاتف أو الحاسوب: انطق حرف التقدير (أ / ب / ج / د أو «أقصى / مقبول / جزئي / أدنى») فيُعتمد للمؤشر المعروض وينتقل آلياً للمؤشر التالي عبر كل المواد. قل «عدّل المؤشر …» للقفز إلى أي مؤشر، و«حفظ» للإنهاء والحفظ — وإن بقيت مؤشرات بلا تقدير نُبّهت إليها قبل الحفظ. يحتاج متصفح كروم واتصالاً بالإنترنت؛ والملء اليدوي أعلاه يعمل دائماً.</p>
@@ -1297,6 +1312,7 @@ html.dark .voice-pending{ background:#4a3d12 !important; }
       <button class="btn btn-ghost" id="y1-sel-all" style="min-height:44px;">تحديد الكل</button>
       <button class="btn btn-ghost" id="y1-sel-none" style="min-height:44px;">إلغاء التحديد</button>
     </div>
+    <div class="cp-panel-slot mb-3"></div>
     <div id="y1-preview" class="surface rounded-2xl p-2" style="overflow:auto;"><p class="muted text-sm p-3">معاينة كشف التلميذ الحالي تظهر هنا.</p></div>
   </div>
 
@@ -3907,6 +3923,7 @@ function printCurrent(){
   if(currentTab === 'certificates'){ rootEl = $('#cert-print-area'); orient = (typeof v5CertOrient === 'function') ? v5CertOrient() : 'landscape'; }
   else if(currentTab === 'pupilcards'){ rootEl = $('#cards-print-area'); }
   else if(currentTab === 'reportcards'){ if(window.__rcPrintCurrent) window.__rcPrintCurrent(); else toast('أنجز الكشوف أولاً من زر «إنجاز الكشوف».', {error:true}); return; }
+  else if(currentTab === 'reportbank'){ if(typeof rbPrintShown === 'function') rbPrintShown(); else toast('لا كشوف معروضة للطباعة.', {error:true}); return; }
   else if(currentTab === 'year1'){ if(window.__y1PrintCurrent) window.__y1PrintCurrent(); else toast('اختر تلميذاً أولاً لطباعة كشفه.', {error:true}); return; }
   else if(currentTab === 'exams' && state.exam){
     if(examTotal(state.exam.data) !== 10){
@@ -4725,11 +4742,15 @@ function digParseSpokenNumber(text){
   if(base === null) return null;
   return neg ? base - frac : base + frac;
 }
-/* محرك تعرف مشترك — كل جلسة تبدأ بنقرة مستخدم صريحة */
+/* محرك تعرف مشترك — كل جلسة تبدأ بنقرة مستخدم صريحة.
+   حارس عالمي: لا يعمل إلا معرّف واحد في اللحظة نفسها — بدء جلسة جديدة يوقف السابقة أولاً،
+   فلا ينهار الاستماع بصمت بخطأ InvalidStateError كما كان يحدث. */
+let __voiceActiveRec = null;
 function digVoiceListen(opts){
   opts = opts || {};
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   if(!SR){ if(opts.onError) opts.onError('unsupported'); return null; }
+  if(__voiceActiveRec){ try{ __voiceActiveRec.stop(); }catch(e){} __voiceActiveRec = null; }
   const rec = new SR();
   rec.lang = 'ar-SA'; rec.interimResults = true; rec.maxAlternatives = 3; rec.continuous = !!opts.continuous;
   rec.onresult = e=>{
@@ -4741,8 +4762,9 @@ function digVoiceListen(opts){
     }
   };
   rec.onerror = e=>{ if(opts.onError) opts.onError(e.error || 'error'); };
-  rec.onend = ()=>{ if(opts.onEnd) opts.onEnd(); };
-  try{ rec.start(); }catch(e){ if(opts.onError) opts.onError('aborted'); return null; }
+  rec.onend = ()=>{ if(__voiceActiveRec === rec) __voiceActiveRec = null; if(opts.onEnd) opts.onEnd(); };
+  __voiceActiveRec = rec;
+  try{ rec.start(); }catch(e){ if(__voiceActiveRec === rec) __voiceActiveRec = null; if(opts.onError) opts.onError('aborted'); return null; }
   return rec;
 }
 /* بطاقة تأكيد موحّدة قبل أي تطبيق صوتي — بلا استثناء */
@@ -4893,9 +4915,9 @@ function digRowVoiceListen(){
   st.rec = digVoiceListen({ continuous: true,
     onFinal: txt=> digRowVoiceHandle(txt),
     onError: err=>{
-      if(err === 'aborted') return;
+      if(err === 'aborted' || err === 'no-speech') return; /* صامت: onEnd يعيد التشغيل */
       digVoiceErrToast(err);
-      if(err === 'not-allowed' || err === 'network'){ const s2 = digRowVoice; if(s2) s2.stopped = true; }
+      if(err === 'not-allowed' || err === 'network' || err === 'audio-capture'){ const s2 = digRowVoice; if(s2) s2.stopped = true; }
     },
     onEnd: ()=>{ if(digRowVoice && !digRowVoice.stopped) setTimeout(()=> digRowVoiceListen(), 300); }
   });
@@ -10356,6 +10378,7 @@ function rcSaveBank(){
   const key = rcBankKey(rcBuilt.term, rcBuilt.cohort.key);
   if(!rcBuilt.items.length){ delete bank[key]; markDirty(); return; }
   bank[key] = { term: rcBuilt.term, cohortKey: rcBuilt.cohort.key, cohort: rcBuilt.cohort, builtAt: new Date().toISOString(),
+    source: { builtAt: new Date().toISOString(), from: 'رقمنة النقاط', fingerprint: rcDataFP(rcBuilt.items.map(it=> it.data)) },
     items: rcBuilt.items.map(it=> ({ rowId: it.row.id, row: rcRowSnapshot(it.row), data: it.data })) };
   markDirty();
 }
@@ -10525,8 +10548,10 @@ function rcRenderList(){
   const m = rcMeta();
   list.innerHTML = rcBuilt.items.map(({row, data})=>{
     const k = row.id + '|' + rcBuilt.term;
+    const stale = (typeof rcItemStale === 'function') && rcItemStale(rcBuilt.term, rcBuilt.cohort.key, data, row.id);
     return '<div class="pick-item" style="align-items:flex-start;"><input type="checkbox" data-rc-pick="' + row.id + '"' + (rcSel.has(row.id) ? ' checked' : '') + '>' +
       '<button type="button" class="btn btn-ghost" data-rc-view="' + row.id + '" style="min-height:38px;flex:1;text-align:right;">' + escapeHtml(row.name || '—') + ' <span class="muted">(' + (data.overall !== null ? fmt(data.overall) : '—') + ')</span></button></div>' +
+      (stale ? '<div class="flex gap-2 flex-wrap items-center" style="padding:0 .4rem .3rem;"><span class="rb-badge stale">⚠ قديم — تغيّرت الرقمنة</span><button type="button" class="btn btn-soft" data-rc-rebuild="' + row.id + '" style="min-height:36px;">🔄 أعد الإنجاز من الرقمنة</button></div>' : '') +
       '<div class="flex gap-2 flex-wrap" style="padding:0 .4rem .4rem;"><label class="text-sm flex items-center gap-1">الغيابات <input type="number" min="0" class="inp" data-rc-abs="' + row.id + '" value="' + (m.abs[k] != null ? m.abs[k] : '') + '" style="width:76px;min-height:38px;"></label>' +
       '<label class="text-sm flex items-center gap-1">قرار مجلس القسم <select class="inp" data-rc-dec="' + row.id + '" style="min-height:38px;"><option value="">—</option>' +
       ['ينتقل إلى القسم الأعلى','يكرر السنة','يوجَّه إلى قسم خاص'].map(o=> '<option' + (m.decision[k] === o ? ' selected' : '') + '>' + o + '</option>').join('') + '</select></label></div>' +
@@ -10895,10 +10920,12 @@ function rbEntries(){
     const seen = new Set();
     (state.dig.rows || []).filter(r=> digRowInCohort(r, c.key)).forEach(row=>{
       seen.add(String(row.id));
-      out.push({ kind:'rc', id:row.id, name:row.name || '', sid:row.sid || '', group:c.group, cohort:c, saved:snapMap.has(String(row.id)), row });
+      const sit = snapMap.get(String(row.id));
+      out.push({ kind:'rc', id:row.id, name:row.name || '', sid:row.sid || '', group:c.group, cohort:c, saved:!!sit,
+        stale: !!(sit && typeof rcItemStale === 'function' && rcItemStale(term, c.key, sit.data, row.id)), row });
     });
     snapMap.forEach((it, rid)=>{
-      if(!seen.has(rid)) out.push({ kind:'rc', id:it.rowId, name:(it.row && it.row.name) || '', sid:(it.row && it.row.sid) || '', group:c.group, cohort:c, saved:true, row:it.row });
+      if(!seen.has(rid)) out.push({ kind:'rc', id:it.rowId, name:(it.row && it.row.name) || '', sid:(it.row && it.row.sid) || '', group:c.group, cohort:c, saved:true, stale:false, row:it.row });
     });
   });
   return out;
@@ -10939,8 +10966,10 @@ function rbRenderList(){
       '<span class="muted text-sm" dir="ltr">' + escapeHtml(e.sid || 'بدون رقم تعريفي') + '</span>' +
       '<span class="muted text-sm">' + escapeHtml(e.group || '') + '</span>' +
       '<span class="rb-badge ' + (e.saved ? 'ok' : 'todo') + '">' + (e.saved ? 'الكشف محفوظ' : 'غير منجز') + '</span>' +
+      (e.stale ? '<span class="rb-badge stale">⚠ قديم — تغيّرت الرقمنة</span>' : '') +
       '<span class="flex gap-2 flex-wrap">' +
       (e.kind === 'rc' && !e.saved ? '<button type="button" class="btn btn-brand" data-rb-act="build" data-rb-key="' + escapeHtml(key) + '" style="min-height:40px;">أنجز كشفه</button>' : '') +
+      (e.kind === 'rc' && e.stale ? '<button type="button" class="btn btn-soft" data-rb-act="sync1" data-rb-key="' + escapeHtml(key) + '" style="min-height:40px;">🔄 أعد الإنجاز</button>' : '') +
       '<button type="button" class="btn btn-soft" data-rb-act="edit" data-rb-key="' + escapeHtml(key) + '" style="min-height:40px;">✏️ تعديل ملفه وتحديث</button>' +
       '<button type="button" class="btn btn-ghost" data-rb-act="print" data-rb-key="' + escapeHtml(key) + '" style="min-height:40px;">🖨️ طباعة الكشف</button>' +
       '<button type="button" class="btn btn-danger" data-rb-act="del" data-rb-key="' + escapeHtml(key) + '" style="min-height:40px;">🗑️ حذف ملفه</button>' +
@@ -11076,16 +11105,21 @@ function voiceSearchPupils(cands, onPick, btn){
   if(!DIG_VOICE_SUPPORTED){ toast('البحث الصوتي غير متاح في هذه النسخة — استعمل متصفح كروم على الهاتف أو نسخة المتصفح من المنصة؛ البحث الكتابي يعمل كالمعتاد.', {error:true, ms:9000}); return; }
   if(btn) btn.classList.add('mic-on');
   toast('🎙️ انطق اسم التلميذ ولقبه أو رقمه التعريفي…');
+  let gotFinal = false;
   digVoiceListen({
     onFinal: txt=>{
+      gotFinal = true;
       if(btn) btn.classList.remove('mic-on');
       const matches = matchPupils(cands, txt);
-      if(!matches.length) return toast('لم أجد تلميذاً مطابقاً لما سمعته: «' + txt + '» — أعد النطق بوضوح أو اكتب الاسم.', {error:true, ms:8000});
+      if(!matches.length) return toast('لم أجد تلميذاً بهذا الاسم — سُمع: «' + txt + '» — أعد النطق بوضوح أو اكتب الاسم.', {error:true, ms:9000});
       if(matches.length === 1) onPick(matches[0]);
       else voicePickShowList(matches, onPick);
     },
-    onError: e=>{ if(btn) btn.classList.remove('mic-on'); digVoiceErrToast(e); },
-    onEnd: ()=>{ if(btn) btn.classList.remove('mic-on'); }
+    onError: e=>{ if(btn) btn.classList.remove('mic-on'); if(e !== 'aborted' && e !== 'no-speech') digVoiceErrToast(e); },
+    onEnd: ()=>{
+      if(btn) btn.classList.remove('mic-on');
+      if(!gotFinal) toast('لم أسمع شيئاً — أعد النطق بصوت أوضح، أو اكتب الاسم في حقل البحث.', {error:true, ms:7000});
+    }
   });
 }
 
@@ -11152,14 +11186,14 @@ function vfFlatList(pupilId, term){
   return out;
 }
 function vfParseLevel(t){
-  /* الكلمات بصيغتها بعد التطبيع (normArText): أقصى←اقصي، جزئي←جزيي، أدنى←ادني */
-  const words = [['اقصي','أ'],['مقبول','ب'],['جزيي','ج'],['ادني','د'],['الف','أ'],['جيم','ج'],['دال','د'],['باء','ب']];
+  /* الكلمات بصيغتها بعد التطبيع (normArText): أقصى←اقصي، جزئي←جزيي، أدنى←ادني، همزة←همزه */
+  const words = [['اقصي','أ'],['مقبول','ب'],['جزيي','ج'],['ادني','د'],['الالف','أ'],['الف','أ'],['الهمزه','أ'],['همزه','أ'],['همزة','أ'],['جيم','ج'],['دال','د'],['باء','ب']];
   for(const [w, l] of words) if(new RegExp('(^|\\s)' + w + '(\\s|$)').test(t)) return l;
   const toks = t.split(/\s+/);
-  if(toks.includes('ا')) return 'أ';
-  if(toks.includes('ب')) return 'ب';
-  if(toks.includes('ج')) return 'ج';
-  if(toks.includes('د')) return 'د';
+  if(toks.includes('ا') || toks.includes('1')) return 'أ';
+  if(toks.includes('ب') || toks.includes('2')) return 'ب';
+  if(toks.includes('ج') || toks.includes('3')) return 'ج';
+  if(toks.includes('د') || toks.includes('4')) return 'د';
   return '';
 }
 function vfFindIndicator(phrase){
@@ -11186,31 +11220,58 @@ function vfStart(){
   const pm = ((s.marks || {})[cur.id] || {})[s.term] || {};
   let start = flat.findIndex(f=>{ const m = pm[f.sub]; return !m || !(m.ind || {})[f.idx]; });
   if(start < 0) start = 0;
-  vf = { pupilId: cur.id, pupilName: ((cur.last || '') + ' ' + (cur.first || '')).trim(), term: s.term, flat, pos: start, active: true, editing: false, rec: null, heard: '', netErrShown: false, session: ++vfSessionSeq };
+  vf = { pupilId: cur.id, pupilName: ((cur.last || '') + ' ' + (cur.first || '')).trim(), term: s.term, flat, pos: start, active: true, editing: false, rec: null, heard: '', lastMsg: '', netErrShown: false, session: ++vfSessionSeq, listening: false, holdRestart: false, retry: 0, errStreak: 0, lastHeardAt: Date.now(), watchTimer: null };
   vfRenderPanel();
-  vfListen();
+  /* النطق التمهيدي أولاً، ولا يبدأ الاستماع إلا بعد انتهائه حتى لا يتداخل الصوتان */
   speakAr('ابدأ: انطق تقدير المؤشر الأول');
+  const sess = vf.session;
+  setTimeout(()=>{ if(vf && vf.active && vf.session === sess) vfListen(); }, 700);
   toast('🎙️ بدأ الملء الصوتي — انطق حرف التقدير لكل مؤشر، وسينتقل آلياً للتالي.');
 }
 function vfListen(){
-  if(!vf || !vf.active) return;
+  if(!vf || !vf.active || vf.listening) return;
   const sess = vf.session;
   const alive = ()=> !!(vf && vf.active && vf.session === sess);
+  vf.listening = true;
   vf.rec = digVoiceListen({
     continuous: true,
-    onInterim: txt=>{ if(alive()){ vf.heard = txt; const h = $('#vf-heard'); if(h) h.textContent = 'أسمع: ' + txt; } },
-    onFinal: txt=>{ if(alive()) vfHandle(txt); },
+    onInterim: txt=>{ if(alive()){ vf.lastHeardAt = Date.now(); vf.retry = 0; vf.heard = txt; const h = $('#vf-heard'); if(h) h.textContent = 'أسمع: ' + txt; } },
+    onFinal: txt=>{ if(alive()){ vf.lastHeardAt = Date.now(); vf.retry = 0; vf.errStreak = 0; vfHandle(txt); } },
     onError: e=>{
       if(!alive()) return;
-      if(e === 'not-allowed'){ vfStop(true); digVoiceErrToast(e); }
-      else if(e === 'network' && !vf.netErrShown){ vf.netErrShown = true; toast('انقطع الاتصال — التعرف الصوتي يحتاج إنترنت. أعد المحاولة عند عودته، أو أكمل يدوياً.', {error:true}); }
+      if(e === 'aborted' || e === 'no-speech') return; /* صامت: onEnd يعيد التشغيل بتراجع */
+      vf.errStreak = (vf.errStreak || 0) + 1;
+      if(e === 'not-allowed'){ vfStop(true); digVoiceErrToast(e); toast('أُوقف الملء الصوتي — فعّل إذن الميكروفون ثم أعد البدء.', {error:true}); return; }
+      if(e === 'audio-capture'){ vfStop(true); toast('الميكروفون مشغول أو غير متاح — أغلق أي تطبيق يستعمله ثم أعد بدء الملء الصوتي.', {error:true, ms:9000}); return; }
+      if(e === 'network' && !vf.netErrShown){ vf.netErrShown = true; toast('انقطع الاتصال — التعرف الصوتي يحتاج إنترنت. أعد المحاولة عند عودته، أو أكمل يدوياً.', {error:true}); }
+      if(vf.errStreak >= 3){ vfStop(true); toast('تكررت أخطاء التعرف الصوتي فأُوقفت الجلسة — تحقق من الميكروفون والإنترنت ثم أعد البدء، أو أكمل يدوياً.', {error:true, ms:9000}); }
     },
-    onEnd: ()=>{ if(alive()) setTimeout(()=>{ if(alive()) vfListen(); }, 350); }
+    onEnd: ()=>{
+      if(vf && vf.session === sess) vf.listening = false;
+      if(!alive() || vf.holdRestart) return;
+      const delays = [350, 700, 1500];
+      const d = delays[Math.min(vf.retry || 0, 2)];
+      vf.retry = (vf.retry || 0) + 1;
+      setTimeout(()=>{ if(alive() && !vf.holdRestart) vfListen(); }, d);
+    }
   });
-  if(!vf.rec){ vf.active = false; toast('تعذّر تشغيل الميكروفون.', {error:true}); }
+  if(!vf.rec){ vf.listening = false; vf.active = false; toast('تعذّر تشغيل الميكروفون.', {error:true}); return; }
+  /* مراقب الصمت: 8 ثوانٍ بلا أي صوت مسموع ← تنبيه مرئي وإعادة تشغيل للمعرّف */
+  if(!vf.watchTimer){
+    vf.watchTimer = setInterval(()=>{
+      if(!vf || !vf.active || vf.session !== sess){ if(vf && vf.watchTimer){ clearInterval(vf.watchTimer); vf.watchTimer = null; } return; }
+      if(vf.holdRestart) return;
+      if(Date.now() - (vf.lastHeardAt || 0) > 8000){
+        vf.lastHeardAt = Date.now();
+        const h = $('#vf-heard'); if(h) h.textContent = 'لم أسمع شيئاً — أعد النطق بصوت أوضح…';
+        if(vf.rec){ vf.listening = false; try{ vf.rec.stop(); }catch(e){} }
+        setTimeout(()=>{ if(vf && vf.active && vf.session === sess && !vf.holdRestart) vfListen(); }, 450);
+      }
+    }, 1000);
+  }
 }
 function vfStop(silent){
-  if(vf){ vf.active = false; if(vf.rec){ try{ vf.rec.stop(); }catch(e){} } }
+  if(vf){ vf.active = false; vf.listening = false; if(vf.watchTimer){ clearInterval(vf.watchTimer); vf.watchTimer = null; } if(vf.rec){ try{ vf.rec.stop(); }catch(e){} } }
   if(!silent){ const p = $('#y1-voice-panel'); if(p){ p.classList.add('hidden-i'); p.innerHTML = ''; } }
   if(!silent) vf = null;
 }
@@ -11226,16 +11287,23 @@ function vfRenderPanel(){
     '<span class="chip">المؤشر ' + (vf.pos + 1) + ' من ' + vf.flat.length + ' — قُدّر ' + doneCount + '</span>' +
     '<span class="chip" style="background:var(--c-danger);color:#fff;">● يستمع الآن</span></div>' +
     '<div class="vf-cur">' + escapeHtml(cur.sub) + ' — المؤشر ' + (cur.idx + 1) + ': ' + escapeHtml(cur.txt) + (curLvl ? ' <span class="lvl-' + ({'أ':'A','ب':'B','ج':'C','د':'D'}[curLvl]) + '">(المعتمد الآن: ' + curLvl + ' — ' + Y1_LEVEL_NAMES[curLvl] + ')</span>' : '') + '</div>' +
-    '<div class="vf-heard" id="vf-heard">' + (vf.heard ? 'سُمع: ' + escapeHtml(vf.heard) : 'انطق حرف التقدير: أ / ب / ج / د — أو «أقصى / مقبول / جزئي / أدنى»') + '</div>' +
+    '<div class="vf-heard" id="vf-heard">' + (vf.lastMsg ? escapeHtml(vf.lastMsg) : (vf.heard ? 'سُمع: ' + escapeHtml(vf.heard) : 'انطق حرف التقدير: أ / ب / ج / د — أو «أقصى / مقبول / جزئي / أدنى» — أو الأرقام 1 إلى 4')) + '</div>' +
     '<div class="flex gap-2 flex-wrap mt-2">' +
     '<button type="button" class="btn btn-ghost" id="vf-prev" style="min-height:44px;">→ السابق</button>' +
     '<button type="button" class="btn btn-ghost" id="vf-next" style="min-height:44px;">التالي ←</button>' +
+    '<button type="button" class="btn btn-ghost" id="vf-mictest" style="min-height:44px;">🎙️ اختبر الميكروفون</button>' +
     '<button type="button" class="btn btn-brand" id="vf-save" style="min-height:44px;">💾 حفظ</button>' +
     '<button type="button" class="btn btn-danger" id="vf-stop" style="min-height:44px;">⏹ إيقاف</button></div>' +
     '<p class="muted text-sm mt-2">أوامر إضافية: «عدّل المؤشر …» (اذكر كلمات من نص المؤشر أو رقمه) للقفز إليه في أي مادة — «حفظ» للإنهاء مع تنبيه بالمؤشرات المنسية — «إيقاف» للإنهاء دون حفظ إضافي (ما اعتُمد محفوظ آلياً).</p></div>';
   $('#vf-prev', p).onclick = ()=>{ if(vf.pos > 0){ vf.pos--; vfRenderPanel(); } };
   $('#vf-next', p).onclick = ()=> vfAdvance();
   $('#vf-save', p).onclick = ()=>{ vfStop(); y1SaveWithCheck(); };
+  const mt = $('#vf-mictest', p); if(mt) mt.onclick = ()=>{
+    if(typeof voiceMicTest !== 'function' || !vf) return;
+    vf.holdRestart = true; vf.listening = false; if(vf.rec){ try{ vf.rec.stop(); }catch(e){} }
+    const sess = vf.session;
+    voiceMicTest(()=> setTimeout(()=>{ if(vf && vf.active && vf.session === sess){ vf.holdRestart = false; vf.lastHeardAt = Date.now(); vfListen(); } }, 400));
+  };
   $('#vf-stop', p).onclick = ()=>{ vfStop(); toast('أُوقف الملء الصوتي — كل ما اعتمدته محفوظ آلياً.'); };
 }
 function vfAdvance(){
@@ -11265,8 +11333,14 @@ function vfApplyLevel(lvl){
   if(!m.lock){ const a = y1AutoEst(m); if(a && !m.note) m.note = Y1_NOTES[a]; }
   markDirty();
   y1RenderIndicators(); y1RenderPreview();
-  speakAr(lvl + ' — ' + Y1_LEVEL_NAMES[lvl]);
-  if(vf.editing){ vf.editing = false; vf.heard = 'عُدّل المؤشر واعتُمد التقدير ' + lvl; vfRenderPanel(); toast('عُدّل المؤشر واعتُمد: ' + lvl + ' — ' + Y1_LEVEL_NAMES[lvl]); return; }
+  vf.lastMsg = 'سُمع: «' + (vf.heard || lvl) + '» ← اعتُمد: ' + lvl + ' — ' + Y1_LEVEL_NAMES[lvl];
+  /* إيقاف الاستماع أثناء نطق التأكيد حتى لا يسمع المعرّف صوت المنصة نفسه، ثم استئناف بعد انتهائه */
+  const sess = vf.session;
+  vf.holdRestart = true; vf.listening = false;
+  if(vf.rec){ try{ vf.rec.stop(); }catch(e){} }
+  const resume = ()=> setTimeout(()=>{ if(vf && vf.active && vf.session === sess){ vf.holdRestart = false; vf.lastHeardAt = Date.now(); vfListen(); } }, 400);
+  if(typeof speakArCb === 'function') speakArCb(lvl + ' — ' + Y1_LEVEL_NAMES[lvl], resume); else { speakAr(lvl + ' — ' + Y1_LEVEL_NAMES[lvl]); resume(); }
+  if(vf.editing){ vf.editing = false; vfRenderPanel(); toast('عُدّل المؤشر واعتُمد: ' + lvl + ' — ' + Y1_LEVEL_NAMES[lvl]); return; }
   if(vf.pos < vf.flat.length - 1){ vf.pos++; vfRenderPanel(); }
   else vfComplete();
 }
@@ -11317,6 +11391,7 @@ document.addEventListener('DOMContentLoaded', ()=>{
       const entry = rbFindEntry(b.dataset.rbKey); if(!entry) return;
       const act = b.dataset.rbAct;
       if(act === 'build') rbRcBuildOne(entry);
+      else if(act === 'sync1'){ if(typeof rbRcSyncOne === 'function') rbRcSyncOne(entry); }
       else if(act === 'edit'){ if(entry.kind === 'y1') rbY1Open(entry); else rbRcEdit(entry); }
       else if(act === 'print'){ if(entry.kind === 'y1') rbY1Print(entry); else rbRcPrint(entry); }
       else if(act === 'del'){ if(entry.kind === 'y1') rbY1Delete(entry); else rbRcDelete(entry); }
@@ -11334,6 +11409,266 @@ document.addEventListener('DOMContentLoaded', ()=>{
     const vfill = $('#y1-voice-fill'); if(vfill) vfill.onclick = vfStart;
     const ysave = $('#y1-save-card'); if(ysave) ysave.onclick = y1SaveWithCheck;
   }catch(err){ console.warn('v7 init', err); }
+});
+</script>
+
+<script>
+/* ================= v8: محرك طباعة الكشوف الموحّد A4 + ربط الرقمنة → الكشوف → البنك + أدوات الصوت ================= */
+/* إعدادات طباعة الكشوف — محفوظة في state وتسري على الكشوف وبنك الكشوف والسنة الأولى */
+function cardPrintSettings(){
+  if(!state.cardPrint || typeof state.cardPrint !== 'object') state.cardPrint = { scalePct:100, smart:true, twoUp:false, orient:'portrait' };
+  const c = state.cardPrint;
+  if(!(+c.scalePct >= 70 && +c.scalePct <= 130)) c.scalePct = 100;
+  if(typeof c.smart !== 'boolean') c.smart = true;
+  if(typeof c.twoUp !== 'boolean') c.twoUp = false;
+  if(c.orient !== 'portrait' && c.orient !== 'landscape') c.orient = 'portrait';
+  return c;
+}
+function cpPanelHTML(){
+  const cps = cardPrintSettings();
+  return '<div class="cp-panel">' +
+    '<div class="font-extrabold mb-2">🖨️ إعدادات طباعة الكشوف — A4 (تسري على الكشوف وبنك الكشوف والسنة الأولى)</div>' +
+    '<div class="flex gap-3 flex-wrap items-center mb-2">' +
+    '<label class="text-sm font-bold">مقاس الطباعة (تكبير/تصغير)</label>' +
+    '<input type="range" class="cp-range" min="70" max="130" step="1" value="' + cps.scalePct + '" aria-label="مقاس الطباعة">' +
+    '<span class="chip cp-scale-val">' + cps.scalePct + '٪</span>' +
+    '<button type="button" class="cp-toggle cp-smart' + (cps.smart ? ' on' : '') + '">🧠 ملء ذكي للصفحة</button>' +
+    '<button type="button" class="cp-toggle cp-twoup' + (cps.twoUp ? ' on' : '') + '">🗐 صفحتان في ورقة</button>' +
+    '</div>' +
+    '<div class="flex gap-3 flex-wrap items-center">' +
+    '<label class="text-sm font-bold">الهوامش</label><select class="inp" data-ps="margin" style="width:auto;min-height:44px;"><option value="narrow">ضيقة (10مم)</option><option value="normal">عادية (15مم)</option><option value="wide">واسعة (20مم)</option></select>' +
+    '<label class="text-sm font-bold">الاتجاه</label><select class="inp cp-orient" style="width:auto;min-height:44px;"><option value="portrait"' + (cps.orient === 'portrait' ? ' selected' : '') + '>عمودي</option><option value="landscape"' + (cps.orient === 'landscape' ? ' selected' : '') + '>أفقي</option></select>' +
+    '<span class="muted text-sm">نطاق الطباعة من أزرار الطباعة: المعروض / المحددون / القسم / الكل — كل كشف في صفحته وبلا صفحات فارغة. «الملء الذكي» يحسب المقاس آلياً ليملأ الكشف الصفحة دون فيض، ويُخفَّض المقاس اليدوي تلقائياً عند الحاجة لمنع الفيض.</span>' +
+    '</div></div>';
+}
+/* محرك الطباعة الموحّد: يُبنى من الكشوف المطلوبة فقط، يقيس كل كشف، ويضبط المقاس لملء صفحة A4 دون فيض */
+function printCards(htmlItems, opts){
+  opts = opts || {};
+  if(!htmlItems || !htmlItems.length) return;
+  const cps = cardPrintSettings();
+  const orient = opts.orient || cps.orient || 'portrait';
+  const margins = printMarginsMM();
+  const land = orient === 'landscape';
+  const pageW = land ? 297 : 210, pageH = land ? 210 : 297;
+  const PXMM = 3.7795275591;
+  const availW = Math.max(60, pageW - margins.l - margins.r) * PXMM;
+  const availH = Math.max(60, pageH - margins.t - margins.b) * PXMM;
+  let area = document.getElementById('cprint-area');
+  if(!area){ area = document.createElement('div'); area.id = 'cprint-area'; area.className = 'hidden-i'; document.body.appendChild(area); }
+  area.innerHTML = htmlItems.map(h=> '<div class="cpr-item">' + h + '</div>').join('');
+  area.classList.remove('hidden-i');
+  area.classList.add('cpr-measuring');
+  area.style.width = availW + 'px';
+  const pages = Array.from(area.querySelectorAll('.cpr-item .off-page'));
+  if(!pages.length){ area.classList.add('hidden-i'); area.classList.remove('cpr-measuring'); return; }
+  pages.forEach(pg=>{ pg.style.maxWidth = 'none'; pg.style.width = '100%'; pg.style.margin = '0'; pg.style.zoom = '1'; });
+  let maxH = 0;
+  pages.forEach(pg=>{ maxH = Math.max(maxH, pg.getBoundingClientRect().height || pg.offsetHeight || 0); });
+  const targetH = cps.twoUp ? Math.max(80, (availH - 5 * PXMM) / 2) : availH;
+  const fitZ = maxH > 0 ? targetH / maxH : 1;
+  let z;
+  if(cps.smart) z = Math.min(1.3, Math.max(0.1, fitZ));
+  else z = Math.min(Math.max((+cps.scalePct || 100) / 100, 0.1), Math.max(fitZ, 0.1));
+  for(let iter = 0; iter < 2; iter++){
+    pages.forEach(pg=>{ pg.style.width = (100 / z) + '%'; pg.style.zoom = String(z); });
+    let over = 0;
+    pages.forEach(pg=>{ over = Math.max(over, pg.getBoundingClientRect().height || 0); });
+    if(over <= targetH + 2 || z <= 0.1) break;
+    z = Math.max(0.1, z * (targetH / over) * 0.995);
+  }
+  const oldCss = document.getElementById('cprint-css'); if(oldCss) oldCss.remove();
+  const st = document.createElement('style'); st.id = 'cprint-css';
+  const breakRule = cps.twoUp
+    ? '.cpr-item{ break-after:auto; page-break-after:auto; } .cpr-item:nth-child(2n){ break-after:page; page-break-after:always; } .cpr-item:last-child{ break-after:auto !important; page-break-after:auto !important; }'
+    : '.cpr-item{ break-after:page; page-break-after:always; } .cpr-item:last-child{ break-after:auto; page-break-after:auto; }';
+  st.textContent = '@media print{ @page{ size:A4 ' + orient + '; margin:' + margins.t + 'mm ' + margins.r + 'mm ' + margins.b + 'mm ' + margins.l + 'mm; }' +
+    ' #cprint-area, #cprint-area *{ visibility:visible !important; }' +
+    ' #cprint-area{ position:absolute !important; inset:0 !important; width:auto !important; background:#fff !important; }' +
+    ' .cpr-item{ break-inside:avoid !important; page-break-inside:avoid !important;' + (cps.twoUp ? ' margin-bottom:5mm;' : '') + ' } ' + breakRule +
+    ' #cprint-area .off-page{ padding:1mm 0 !important; max-width:none !important; box-shadow:none !important; } }';
+  document.head.appendChild(st);
+  $$('.print-root').forEach(e=> e.classList.remove('print-root'));
+  area.classList.remove('cpr-measuring');
+  area.style.width = '';
+  area.classList.add('print-root');
+  window.print();
+  setTimeout(()=>{ area.classList.remove('print-root'); area.classList.add('hidden-i'); area.innerHTML = ''; st.remove(); }, 700);
+}
+/* توجيه كل طباعات الكشوف والمحاضر إلى المحرك الموحّد */
+rcPrintItems = function(items){
+  if(!items || !items.length) return toast('لا كشوف للطباعة.', {error:true});
+  printCards(items.map(it=> rcCardHTML(it.row, it.data, rcBuilt.cohort, rcBuilt.term)));
+  toast('تُطبع ' + items.length + ' كشفاً — كل تلميذ في صفحة A4، بلا صفحات فارغة.');
+};
+y1Print = function(pupils){
+  if(!pupils || !pupils.length) return toast('لا كشوف للطباعة — حدّد تلميذاً واحداً على الأقل.', {error:true});
+  const s = y1();
+  printCards(pupils.map(p=> y1CardHTML(p, s.term)));
+  toast('تُطبع ' + pupils.length + ' كشفاً — كل تلميذ في صفحة A4، بلا صفحات فارغة.');
+};
+mnPrint = function(){
+  const pv = $('#mn-preview');
+  if(!pv || !pv.querySelector('.off-page')) return toast('أنجز المحضر أولاً.', {error:true});
+  printCards([pv.querySelector('.off-page').outerHTML], {orient:'landscape'});
+};
+mn2Print = function(){
+  const pv = $('#mn2-preview');
+  if(!pv || !pv.querySelector('.off-page')) return toast('أنجز وثيقة المراقبة أولاً.', {error:true});
+  printCards([pv.querySelector('.off-page').outerHTML], {orient:'portrait'});
+};
+/* طباعة كشوف البنك المعروضة (من زر الطباعة العام أو من البنك) */
+function rbPrintEntries(entries){
+  const htmls = [];
+  (entries || []).forEach(e=>{
+    if(e.kind === 'y1'){ htmls.push(y1CardHTML(e.pupil, rbState.term)); return; }
+    const snap = rcBank()[rcBankKey(rbState.term, e.cohort.key)];
+    const sit = snap && (snap.items || []).find(x=> String(x.rowId) === String(e.id));
+    const data = sit ? sit.data : rcPupilTermData(e.row, e.cohort.key, rbState.term);
+    htmls.push(rcCardHTML(e.row, data, e.cohort, rbState.term));
+  });
+  if(!htmls.length) return toast('لا كشوف للطباعة.', {error:true});
+  printCards(htmls);
+  toast('تُطبع ' + htmls.length + ' كشفاً من البنك — كل تلميذ في صفحة A4.');
+}
+function rbPrintShown(){
+  const entries = (typeof rbShown !== 'undefined' && rbShown && rbShown.length) ? rbShown : rbEntries();
+  if(!entries.length) return toast('لا كشوف معروضة للطباعة في البنك.', {error:true});
+  rbPrintEntries(entries);
+}
+/* ---------- ربط الرقمنة → الكشوف → البنك: بصمة البيانات وكشف القدم والمزامنة ---------- */
+function rcDataFP(v){
+  const s = JSON.stringify(v == null ? null : v);
+  let h = 0;
+  for(let i = 0; i < s.length; i++){ h = ((h << 5) - h + s.charCodeAt(i)) | 0; }
+  return 'h' + (h >>> 0).toString(36) + ':' + s.length;
+}
+function rcItemStale(term, cohortKey, storedData, rowId){
+  try{
+    const live = (state.dig.rows || []).find(r=> String(r.id) === String(rowId));
+    if(!live) return false;
+    return rcDataFP(rcPupilTermData(live, cohortKey, term)) !== rcDataFP(storedData);
+  }catch(e){ return false; }
+}
+function rcSyncCurrent(){
+  if(!rcBuilt) return toast('أنجز الكشوف أو افتح فوجاً محفوظاً في البنك أولاً.', {error:true});
+  let n = 0;
+  rcBuilt.items.forEach(it=>{
+    const live = (state.dig.rows || []).find(r=> String(r.id) === String(it.row.id));
+    if(!live) return;
+    const fresh = rcPupilTermData(live, rcBuilt.cohort.key, rcBuilt.term);
+    if(rcDataFP(fresh) !== rcDataFP(it.data)){ it.data = fresh; it.row = live; n++; }
+  });
+  rcSaveBank(); rcRenderList();
+  const cur = $('#rc-preview') && $('#rc-preview').dataset.cur; if(cur) rcPreview(cur);
+  toast(n ? 'حُدّث ' + n + ' كشفاً من آخر علامات الرقمنة المعتمدة وحُفظ في البنك.' : 'الكشوف محدّثة أصلاً — لم تتغير الرقمنة منذ آخر إنجاز.');
+}
+function rbRcSyncOne(entry){
+  const it = rbSetupBuilt(entry);
+  if(!it) return;
+  const live = (state.dig.rows || []).find(r=> String(r.id) === String(entry.id));
+  if(live){ it.data = rcPupilTermData(live, entry.cohort.key, rbState.term); it.row = live; }
+  rcSaveBank(); rbRender();
+  toast('أُعيد إنجاز كشف «' + (entry.name || '') + '» من آخر علامات الرقمنة وحُفظ في البنك.');
+}
+function rbSyncBank(){
+  if(rbState.level === 'السنة الأولى') return toast('كشوف السنة الأولى مصدرها قسم السنة الأولى مباشرة — تُحدَّث آلياً عند أي تعديل هناك.', {error:true});
+  let n = 0, total = 0;
+  rcCohorts().filter(c=> c.level === rbState.level && c.year === rbState.year).forEach(c=>{
+    const key = rcBankKey(rbState.term, c.key);
+    const snap = rcBank()[key];
+    if(!snap || !Array.isArray(snap.items)) return;
+    snap.items.forEach(sit=>{
+      total++;
+      const live = (state.dig.rows || []).find(r=> String(r.id) === String(sit.rowId));
+      if(!live) return;
+      const fresh = rcPupilTermData(live, c.key, rbState.term);
+      if(rcDataFP(fresh) !== rcDataFP(sit.data)){ sit.data = fresh; sit.row = rcRowSnapshot(live); n++; }
+    });
+    snap.builtAt = new Date().toISOString();
+    snap.source = { builtAt: snap.builtAt, from: 'رقمنة النقاط', fingerprint: rcDataFP(snap.items.map(x=> x.data)) };
+  });
+  if(!total) return toast('لا كشوف محفوظة لهذا المستوى والفصل في البنك بعد.', {error:true});
+  markDirty(); rbRender();
+  toast(n ? 'حُدّث ' + n + ' كشفاً من آخر علامات الرقمنة المعتمدة.' : 'كل الكشوف محدّثة أصلاً (' + total + ' كشفاً) — لم تتغير الرقمنة.');
+}
+/* ---------- أدوات الصوت: نطق مع ردّ عند الانتهاء + اختبار الميكروفون ---------- */
+function speakArCb(text, cb){
+  let done = false;
+  const fin = ()=>{ if(!done){ done = true; if(cb) cb(); } };
+  try{
+    if(!('speechSynthesis' in window)) return fin();
+    const vs = speechSynthesis.getVoices().filter(v=> /^ar/i.test(v.lang || ''));
+    if(!vs.length) return fin();
+    const u = new SpeechSynthesisUtterance(text);
+    u.voice = vs[0]; u.lang = vs[0].lang; u.rate = 1.05;
+    u.onend = fin; u.onerror = fin;
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
+    setTimeout(fin, 4000);
+  }catch(e){ fin(); }
+}
+function voiceMicTest(doneCb){
+  if(!DIG_VOICE_SUPPORTED){ toast('التعرف الصوتي غير متاح في هذه النسخة — استعمل متصفح كروم على الهاتف أو نسخة المتصفح من المنصة.', {error:true, ms:9000}); if(doneCb) doneCb(); return; }
+  toast('🎙️ اختبار الميكروفون: انطق أي جملة عربية الآن…');
+  let finished = false;
+  const finish = ()=>{ if(!finished){ finished = true; if(doneCb) doneCb(); } };
+  const rec = digVoiceListen({
+    onFinal: txt=>{ toast('🎙️ سمعك الجهاز هكذا: «' + txt + '» — إن طابق النص ما قلته فالميكروفون والتعرف يعملان.', {ms:10000}); finish(); },
+    onError: e=>{ if(e !== 'aborted' && e !== 'no-speech') digVoiceErrToast(e); finish(); },
+    onEnd: ()=> setTimeout(finish, 60)
+  });
+  if(!rec) finish();
+}
+/* ---------- ربط الواجهات ---------- */
+document.addEventListener('DOMContentLoaded', ()=>{
+  try{
+    $$('.cp-panel-slot').forEach(slot=>{ slot.innerHTML = cpPanelHTML(); });
+    if(typeof syncPrintSetupControls === 'function') syncPrintSetupControls();
+    const cps = cardPrintSettings();
+    $$('.cp-range').forEach(r=> r.addEventListener('input', ()=>{
+      cps.scalePct = +r.value;
+      $$('.cp-range').forEach(x=>{ x.value = r.value; });
+      $$('.cp-scale-val').forEach(x=>{ x.textContent = r.value + '٪'; });
+      markDirty();
+    }));
+    $$('.cp-smart').forEach(b=> b.onclick = ()=>{
+      cps.smart = !cps.smart;
+      $$('.cp-smart').forEach(x=> x.classList.toggle('on', cps.smart));
+      markDirty();
+      toast(cps.smart ? 'فُعّل «الملء الذكي»: يُحسب مقاس كل كشف آلياً ليملأ صفحة A4 دون فيض.' : 'أُلغي «الملء الذكي» — يُستعمل مقاس المنزلق (مع منع الفيض تلقائياً).');
+    });
+    $$('.cp-twoup').forEach(b=> b.onclick = ()=>{
+      cps.twoUp = !cps.twoUp;
+      $$('.cp-twoup').forEach(x=> x.classList.toggle('on', cps.twoUp));
+      markDirty();
+      toast(cps.twoUp ? 'فُعّل «صفحتان في ورقة»: كشفان في كل صفحة A4.' : 'أُلغي «صفحتان في ورقة» — كل كشف في صفحة A4 كاملة.');
+    });
+    $$('.cp-orient').forEach(s=> s.onchange = ()=>{
+      cps.orient = s.value;
+      $$('.cp-orient').forEach(x=>{ x.value = s.value; });
+      markDirty();
+    });
+    const rs = $('#rc-sync'); if(rs) rs.onclick = rcSyncCurrent;
+    const bs = $('#rb-sync'); if(bs) bs.onclick = rbSyncBank;
+    const mt = $('#y1-mic-test'); if(mt) mt.onclick = ()=> voiceMicTest();
+    const pAll = $('#rc-print-all');
+    if(pAll) pAll.onclick = ()=>{
+      const term = $('#rc-term').value; if(!term) return toast('اختر الفترة أولاً.', {error:true});
+      const htmls = [];
+      rcCohorts().forEach(c=> (state.dig.rows || []).filter(r=> digRowInCohort(r, c.key)).forEach(row=> htmls.push(rcCardHTML(row, rcPupilTermData(row, c.key, term), c, term))));
+      if(!htmls.length) return toast('لا تلاميذ في الرقمنة.', {error:true});
+      printCards(htmls);
+      toast('تُطبع كشوف كل الأفواج (' + htmls.length + ') — كل تلميذ في صفحة A4.');
+    };
+    const rcList = $('#rc-list');
+    if(rcList) rcList.addEventListener('click', e=>{
+      const b = e.target.closest('[data-rc-rebuild]'); if(!b || !rcBuilt) return;
+      const it = rcBuilt.items.find(x=> String(x.row.id) === String(b.dataset.rcRebuild)); if(!it) return;
+      const live = (state.dig.rows || []).find(r=> String(r.id) === String(it.row.id)); if(!live) return;
+      it.data = rcPupilTermData(live, rcBuilt.cohort.key, rcBuilt.term); it.row = live;
+      rcSaveBank(); rcRenderList(); rcPreview(it.row.id);
+      toast('أُعيد إنجاز كشف «' + (live.name || '') + '» من آخر علامات الرقمنة وحُفظ في البنك.');
+    });
+  }catch(err){ console.warn('v8 init', err); }
 });
 </script>
 </body>
